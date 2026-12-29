@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vòng quay may mắn — Toán 7 · Bài 29. Làm quen với biến cố</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,7 +208,7 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Gieo một con xúc xắc cân đối, biến cố “xuất hiện mặt 7 chấm” là:`,
   opts:[`Biến cố không thể`, `Biến cố chắc chắn`, `Biến cố ngẫu nhiên`, `Không phải biến cố`], ans:0,
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cân bằng hoàn hảo — Toán 7 · Bài 33. Quan hệ giữa ba cạnh của một tam giác</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,7 +208,7 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Bất đẳng thức tam giác phát biểu điều gì?`,
   opts:[`Cạnh lớn nhất bằng tổng hai cạnh còn lại`, `Ba cạnh luôn bằng nhau`, `Tổng hai cạnh bất kì lớn hơn cạnh còn lại`, `Tổng hai cạnh bất kì nhỏ hơn cạnh còn lại`], ans:2,
@@ -286,7 +287,7 @@ const BANK = [
   why:`Cạnh thứ ba nguyên lớn nhất là 10 cm (vì &lt; 11); chu vi lớn nhất = 3 + 8 + 10 = 21 cm.`},
  {q:`Một tam giác đều cạnh 9 cm có chu vi bằng bao nhiêu?`,
   opts:[`36 cm`, `27 cm`, `81 cm`, `18 cm`], ans:1,
-  why:`Chu vi tam giác đều = 3 × 9 = 27 cm.`},
+  why:`Chu vi tam giác đều = 3 \(\times\) 9 = 27 cm.`},
  {q:`Cho tam giác ABC, biết AB = 6 cm, AC = 10 cm, BC = 8 cm. Bất đẳng thức nào sau đây đúng?`,
   opts:[`AB + AC &lt; BC`, `BC + AC &lt; AB`, `AB &gt; AC + BC`, `AB + BC &gt; AC`], ans:3,
   why:`6 + 8 = 14 &gt; 10.`},
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

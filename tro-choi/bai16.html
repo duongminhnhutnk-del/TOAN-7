@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cân bằng hoàn hảo — Toán 7 · Bài 16. Tam giác cân. Đường trung trực của đoạn thẳng</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,31 +208,31 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Tam giác cân là tam giác có tính chất nào sau đây?`,
   opts:[`Hai cạnh bằng nhau`, `Ba cạnh đôi một khác nhau`, `Một góc vuông`, `Ba góc đều nhọn`], ans:0,
   why:`Tam giác cân là tam giác có hai cạnh bằng nhau.`},
- {q:`Cho △ABC cân tại A. Khi đó AB bằng cạnh nào?`,
+ {q:`Cho \(\triangle ABC\) cân tại A. Khi đó AB bằng cạnh nào?`,
   opts:[`BC`, `AC`, `BC/2`, `AB + BC`], ans:1,
-  why:`△ABC cân tại A nên hai cạnh bên AB và AC bằng nhau.`},
- {q:`Cho △ABC cân tại A. Hai góc ở đáy của tam giác là hai góc nào?`,
-  opts:[`∠A và ∠B`, `∠A và ∠C`, `∠B và ∠C`, `Chỉ có ∠A`], ans:2,
-  why:`Cạnh đáy là BC nên hai góc ở đáy là ∠B và ∠C.`},
- {q:`Cho △ABC cân tại A và ∠A = 50°. Số đo ∠B bằng bao nhiêu?`,
-  opts:[`50°`, `60°`, `70°`, `65°`], ans:3,
-  why:`∠B = (180° − 50°)/2 = 65°.`},
- {q:`Cho △ABC cân tại A và ∠B = 70°. Số đo ∠A bằng bao nhiêu?`,
-  opts:[`40°`, `55°`, `70°`, `110°`], ans:0,
-  why:`∠C = ∠B = 70° nên ∠A = 180° − 70° − 70° = 40°.`},
- {q:`Cho △MNP cân tại M, biết MN = MP = 5 cm và NP = 6 cm. Chu vi của △MNP bằng bao nhiêu?`,
+  why:`\(\triangle ABC\) cân tại A nên hai cạnh bên AB và AC bằng nhau.`},
+ {q:`Cho \(\triangle ABC\) cân tại A. Hai góc ở đáy của tam giác là hai góc nào?`,
+  opts:[`\(\angle A\) và \(\angle B\)`, `\(\angle A\) và \(\angle C\)`, `\(\angle B\) và \(\angle C\)`, `Chỉ có \(\angle A\)`], ans:2,
+  why:`Cạnh đáy là BC nên hai góc ở đáy là \(\angle B\) và \(\angle C\).`},
+ {q:`Cho \(\triangle ABC\) cân tại A và \(\angle A\) = \(50^{\circ}\). Số đo \(\angle B\) bằng bao nhiêu?`,
+  opts:[`\(50^{\circ}\)`, `\(60^{\circ}\)`, `\(70^{\circ}\)`, `\(65^{\circ}\)`], ans:3,
+  why:`\(\angle B\) = (\(180^{\circ}\) − \(50^{\circ}\))/2 = \(65^{\circ}\).`},
+ {q:`Cho \(\triangle ABC\) cân tại A và \(\angle B\) = \(70^{\circ}\). Số đo \(\angle A\) bằng bao nhiêu?`,
+  opts:[`\(40^{\circ}\)`, `\(55^{\circ}\)`, `\(70^{\circ}\)`, `\(110^{\circ}\)`], ans:0,
+  why:`\(\angle C\) = \(\angle B\) = \(70^{\circ}\) nên \(\angle A\) = \(180^{\circ}\) − \(70^{\circ}\) − \(70^{\circ}\) = \(40^{\circ}\).`},
+ {q:`Cho \(\triangle MNP\) cân tại M, biết MN = MP = 5 cm và NP = 6 cm. Chu vi của \(\triangle MNP\) bằng bao nhiêu?`,
   opts:[`15 cm`, `16 cm`, `17 cm`, `30 cm`], ans:1,
   why:`Chu vi bằng 5 + 5 + 6 = 16 cm.`},
- {q:`Cho △ABC cân tại A, biết AB = 6 cm và BC = 4 cm. Chu vi của △ABC bằng bao nhiêu?`,
+ {q:`Cho \(\triangle ABC\) cân tại A, biết AB = 6 cm và BC = 4 cm. Chu vi của \(\triangle ABC\) bằng bao nhiêu?`,
   opts:[`10 cm`, `12 cm`, `16 cm`, `20 cm`], ans:2,
   why:`AC = AB = 6 cm nên chu vi bằng 6 + 6 + 4 = 16 cm.`},
- {q:`Cho △ABC cân tại A, M là trung điểm của BC. Đường thẳng AM có tính chất nào sau đây?`,
-  opts:[`AM là đường trung tuyến của △ABC`, `AM là đường cao của △ABC`, `AM là đường phân giác của ∠A`, `Cả ba tính chất trên đều đúng`], ans:3,
+ {q:`Cho \(\triangle ABC\) cân tại A, M là trung điểm của BC. Đường thẳng AM có tính chất nào sau đây?`,
+  opts:[`AM là đường trung tuyến của \(\triangle ABC\)`, `AM là đường cao của \(\triangle ABC\)`, `AM là đường phân giác của \(\angle A\)`, `Cả ba tính chất trên đều đúng`], ans:3,
   why:`Trong tam giác cân, đường trung tuyến ứng với cạnh đáy đồng thời là đường cao và đường phân giác.`},
  {q:`Điểm M nằm trên đường trung trực của đoạn thẳng AB. Kết luận nào sau đây đúng?`,
   opts:[`MA = MB`, `MA &gt; MB`, `MA &lt; MB`, `MA = AB`], ans:0,
@@ -242,63 +243,63 @@ const BANK = [
  {q:`Điểm M thỏa mãn MA = MB. Điểm M nằm trên đường nào sau đây?`,
   opts:[`Đường thẳng AB`, `Đường vuông góc với AB tại A`, `Đường trung trực của đoạn thẳng AB`, `Đường song song với AB qua M`], ans:2,
   why:`Điểm cách đều hai đầu đoạn thẳng thì nằm trên đường trung trực của đoạn thẳng đó.`},
- {q:`Cho △ABC cân tại A, tia phân giác của ∠A cắt BC tại D. Kết luận nào sau đây đúng?`,
+ {q:`Cho \(\triangle ABC\) cân tại A, tia phân giác của \(\angle A\) cắt BC tại D. Kết luận nào sau đây đúng?`,
   opts:[`DB &gt; DC`, `DB &lt; DC`, `D trùng với B`, `DB = DC`], ans:3,
   why:`Đường phân giác xuất phát từ đỉnh của tam giác cân đồng thời là đường trung tuyến ứng với cạnh đáy.`},
  {q:`Mỗi góc của một tam giác đều có số đo bằng bao nhiêu?`,
-  opts:[`60°`, `45°`, `90°`, `120°`], ans:0,
-  why:`Ba góc của tam giác đều bằng nhau và có tổng 180° nên mỗi góc bằng 60°.`},
+  opts:[`\(60^{\circ}\)`, `\(45^{\circ}\)`, `\(90^{\circ}\)`, `\(120^{\circ}\)`], ans:0,
+  why:`Ba góc của tam giác đều bằng nhau và có tổng \(180^{\circ}\) nên mỗi góc bằng \(60^{\circ}\).`},
  {q:`Khẳng định nào sau đây đúng về tam giác đều?`,
   opts:[`Tam giác đều không phải là tam giác cân`, `Tam giác đều cân tại mỗi đỉnh của nó`, `Tam giác đều chỉ có một cặp cạnh bằng nhau`, `Tam giác đều có một góc vuông`], ans:1,
   why:`Tam giác đều có ba cạnh bằng nhau nên cân tại cả ba đỉnh.`},
  {q:`Một tam giác vuông cân có hai góc nhọn, mỗi góc có số đo bằng bao nhiêu?`,
-  opts:[`30°`, `60°`, `45°`, `90°`], ans:2,
-  why:`Hai góc nhọn bằng nhau và có tổng 90° nên mỗi góc bằng 45°.`},
- {q:`Cho △ABC có ∠B = ∠C. Tam giác ABC cân tại đỉnh nào?`,
+  opts:[`\(30^{\circ}\)`, `\(60^{\circ}\)`, `\(45^{\circ}\)`, `\(90^{\circ}\)`], ans:2,
+  why:`Hai góc nhọn bằng nhau và có tổng \(90^{\circ}\) nên mỗi góc bằng \(45^{\circ}\).`},
+ {q:`Cho \(\triangle ABC\) có \(\angle B\) = \(\angle C\). Tam giác ABC cân tại đỉnh nào?`,
   opts:[`Đỉnh B`, `Đỉnh C`, `Không cân tại đỉnh nào`, `Đỉnh A`], ans:3,
   why:`Hai góc B và C bằng nhau nên hai cạnh đối diện AC và AB bằng nhau, tam giác cân tại A.`},
- {q:`Cho △ABC cân tại A, biết AB = 7 cm và BC = 9 cm. Độ dài AC bằng bao nhiêu?`,
+ {q:`Cho \(\triangle ABC\) cân tại A, biết AB = 7 cm và BC = 9 cm. Độ dài AC bằng bao nhiêu?`,
   opts:[`7 cm`, `9 cm`, `16 cm`, `2 cm`], ans:0,
   why:`Hai cạnh bên của tam giác cân tại A bằng nhau nên AC = AB = 7 cm.`},
- {q:`Cho △ABC cân tại A và ∠B = 55°. Số đo ∠A bằng bao nhiêu?`,
-  opts:[`55°`, `70°`, `80°`, `125°`], ans:1,
-  why:`∠A = 180° − 55° − 55° = 70°.`},
- {q:`Cho △ABC cân tại A, AH là đường cao kẻ từ A xuống BC tại H và BH = 4 cm. Độ dài BC bằng bao nhiêu?`,
+ {q:`Cho \(\triangle ABC\) cân tại A và \(\angle B\) = \(55^{\circ}\). Số đo \(\angle A\) bằng bao nhiêu?`,
+  opts:[`\(55^{\circ}\)`, `\(70^{\circ}\)`, `\(80^{\circ}\)`, `\(125^{\circ}\)`], ans:1,
+  why:`\(\angle A\) = \(180^{\circ}\) − \(55^{\circ}\) − \(55^{\circ}\) = \(70^{\circ}\).`},
+ {q:`Cho \(\triangle ABC\) cân tại A, AH là đường cao kẻ từ A xuống BC tại H và BH = 4 cm. Độ dài BC bằng bao nhiêu?`,
   opts:[`4 cm`, `6 cm`, `8 cm`, `12 cm`], ans:2,
-  why:`Đường cao từ đỉnh đồng thời là đường trung tuyến nên BC = 2 × BH = 8 cm.`},
+  why:`Đường cao từ đỉnh đồng thời là đường trung tuyến nên BC = 2 \(\times\) BH = 8 cm.`},
  {q:`Điểm M nằm trên đường trung trực của đoạn thẳng AB và MA = 8 cm. Độ dài MB bằng bao nhiêu?`,
   opts:[`4 cm`, `16 cm`, `Không xác định được`, `8 cm`], ans:3,
   why:`M cách đều A và B nên MB = MA = 8 cm.`},
  {q:`Ba đường trung trực của một tam giác có tính chất nào sau đây?`,
   opts:[`Cùng đi qua một điểm cách đều ba đỉnh của tam giác`, `Đôi một song song với nhau`, `Cùng đi qua một đỉnh của tam giác`, `Không có điểm chung nào`], ans:0,
   why:`Ba đường trung trực của tam giác đồng quy tại một điểm cách đều ba đỉnh.`},
- {q:`Điểm O là giao điểm của ba đường trung trực của △ABC. Kết luận nào sau đây đúng?`,
+ {q:`Điểm O là giao điểm của ba đường trung trực của \(\triangle ABC\). Kết luận nào sau đây đúng?`,
   opts:[`OA = AB`, `OA = OB = OC`, `OA &gt; OB &gt; OC`, `O là trung điểm của BC`], ans:1,
   why:`O nằm trên các đường trung trực nên cách đều ba đỉnh A, B, C.`},
- {q:`Cho △ABC cân tại A và ∠A = 80°. Số đo góc ngoài tại đỉnh B của tam giác bằng bao nhiêu?`,
-  opts:[`50°`, `100°`, `130°`, `160°`], ans:2,
-  why:`∠B = (180° − 80°)/2 = 50° nên góc ngoài tại B bằng 180° − 50° = 130°.`},
- {q:`Cho △ABC cân tại A, biết góc ngoài tại đỉnh A bằng 120°. Số đo ∠B bằng bao nhiêu?`,
-  opts:[`30°`, `40°`, `50°`, `60°`], ans:3,
-  why:`Góc ngoài tại A bằng ∠B + ∠C = 2∠B nên ∠B = 120°/2 = 60°.`},
- {q:`Một tam giác có hai góc cùng bằng 50°. Tam giác đó là tam giác gì?`,
+ {q:`Cho \(\triangle ABC\) cân tại A và \(\angle A\) = \(80^{\circ}\). Số đo góc ngoài tại đỉnh B của tam giác bằng bao nhiêu?`,
+  opts:[`\(50^{\circ}\)`, `\(100^{\circ}\)`, `\(130^{\circ}\)`, `\(160^{\circ}\)`], ans:2,
+  why:`\(\angle B\) = (\(180^{\circ}\) − \(80^{\circ}\))/2 = \(50^{\circ}\) nên góc ngoài tại B bằng \(180^{\circ}\) − \(50^{\circ}\) = \(130^{\circ}\).`},
+ {q:`Cho \(\triangle ABC\) cân tại A, biết góc ngoài tại đỉnh A bằng \(120^{\circ}\). Số đo \(\angle B\) bằng bao nhiêu?`,
+  opts:[`\(30^{\circ}\)`, `\(40^{\circ}\)`, `\(50^{\circ}\)`, `\(60^{\circ}\)`], ans:3,
+  why:`Góc ngoài tại A bằng \(\angle B\) + \(\angle C\) = 2\(\angle B\) nên \(\angle B\) = \(120^{\circ}\)/2 = \(60^{\circ}\).`},
+ {q:`Một tam giác có hai góc cùng bằng \(50^{\circ}\). Tam giác đó là tam giác gì?`,
   opts:[`Tam giác cân`, `Tam giác vuông`, `Tam giác đều`, `Tam giác tù`], ans:0,
   why:`Tam giác có hai góc bằng nhau là tam giác cân.`},
  {q:`Số đo nào sau đây không thể là số đo của một góc ở đáy của tam giác cân?`,
-  opts:[`30°`, `95°`, `60°`, `80°`], ans:1,
-  why:`Hai góc ở đáy bằng nhau, tổng của chúng nhỏ hơn 180° nên mỗi góc ở đáy nhỏ hơn 90°.`},
+  opts:[`\(30^{\circ}\)`, `\(95^{\circ}\)`, `\(60^{\circ}\)`, `\(80^{\circ}\)`], ans:1,
+  why:`Hai góc ở đáy bằng nhau, tổng của chúng nhỏ hơn \(180^{\circ}\) nên mỗi góc ở đáy nhỏ hơn \(90^{\circ}\).`},
  {q:`Có tồn tại tam giác ABC cân tại A với AB = 5 cm và BC = 11 cm hay không?`,
   opts:[`Có, vì 5 + 11 &gt; 5`, `Có, vì BC là cạnh dài nhất`, `Không, vì AC = 5 cm và 5 + 5 &lt; 11`, `Không, vì tam giác cân không có cạnh đáy dài hơn cạnh bên`], ans:2,
   why:`AC = AB = 5 cm, mà 5 + 5 &lt; 11 nên vi phạm bất đẳng thức tam giác.`},
  {q:`Hai điểm M và N cùng nằm trên đường trung trực của đoạn thẳng AB. Kết luận nào sau đây đúng?`,
   opts:[`MA = NA`, `MB = NB`, `MN = AB`, `MA = MB và NA = NB`], ans:3,
   why:`M và N đều cách đều hai đầu A, B của đoạn thẳng.`},
- {q:`Cho △ABC cân tại A và M là trung điểm của BC. Đường thẳng AM là đường gì đối với đoạn thẳng BC?`,
+ {q:`Cho \(\triangle ABC\) cân tại A và M là trung điểm của BC. Đường thẳng AM là đường gì đối với đoạn thẳng BC?`,
   opts:[`Đường trung trực của BC`, `Đường song song với BC`, `Đường thẳng không cắt BC`, `Chỉ là đường thẳng qua A, không có tính chất đặc biệt`], ans:0,
   why:`AM vuông góc với BC tại trung điểm M nên AM là đường trung trực của BC.`},
- {q:`Cho △ABC cân tại A và ∠A = 36°. Tia phân giác của ∠B cắt AC tại D. Số đo ∠ABD bằng bao nhiêu?`,
-  opts:[`18°`, `36°`, `72°`, `54°`], ans:1,
-  why:`∠B = (180° − 36°)/2 = 72° nên ∠ABD = 72°/2 = 36°.`}
+ {q:`Cho \(\triangle ABC\) cân tại A và \(\angle A\) = \(36^{\circ}\). Tia phân giác của \(\angle B\) cắt AC tại D. Số đo \(\widehat{ABD}\) bằng bao nhiêu?`,
+  opts:[`\(18^{\circ}\)`, `\(36^{\circ}\)`, `\(72^{\circ}\)`, `\(54^{\circ}\)`], ans:1,
+  why:`\(\angle B\) = (\(180^{\circ}\) − \(36^{\circ}\))/2 = \(72^{\circ}\) nên \(\widehat{ABD}\) = \(72^{\circ}\)/2 = \(36^{\circ}\).`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

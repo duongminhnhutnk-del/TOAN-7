@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đua xe tốc độ — Toán 7 · Bài 22. Đại lượng tỉ lệ thuận</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,98 +208,98 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Đại lượng y tỉ lệ thuận với x theo hệ số k. Biết x = 2 thì y = 10. Hệ số k là:`,
-  opts:[`5`, `6`, `4`, `<span class="frac"><span>1</span><span>5</span></span>`], ans:0,
-  why:`k = y/x = <span class="frac"><span>10</span><span>2</span></span> = 5.`},
+  opts:[`5`, `6`, `4`, `\(\dfrac{1}{5}\)`], ans:0,
+  why:`k = y/x = \(\dfrac{10}{2}\) = 5.`},
  {q:`Đại lượng y tỉ lệ thuận với x theo hệ số k. Biết x = 3 thì y = 18. Hệ số k là:`,
-  opts:[`7`, `6`, `5`, `<span class="frac"><span>1</span><span>6</span></span>`], ans:1,
-  why:`k = y/x = <span class="frac"><span>18</span><span>3</span></span> = 6.`},
+  opts:[`7`, `6`, `5`, `\(\dfrac{1}{6}\)`], ans:1,
+  why:`k = y/x = \(\dfrac{18}{3}\) = 6.`},
  {q:`Đại lượng y tỉ lệ thuận với x theo hệ số k. Biết x = 4 thì y = 28. Hệ số k là:`,
-  opts:[`8`, `6`, `7`, `<span class="frac"><span>1</span><span>7</span></span>`], ans:2,
-  why:`k = y/x = <span class="frac"><span>28</span><span>4</span></span> = 7.`},
+  opts:[`8`, `6`, `7`, `\(\dfrac{1}{7}\)`], ans:2,
+  why:`k = y/x = \(\dfrac{28}{4}\) = 7.`},
  {q:`Đại lượng y tỉ lệ thuận với x theo hệ số k. Biết x = 5 thì y = 45. Hệ số k là:`,
-  opts:[`10`, `8`, `<span class="frac"><span>1</span><span>9</span></span>`, `9`], ans:3,
-  why:`k = y/x = <span class="frac"><span>45</span><span>5</span></span> = 9.`},
+  opts:[`10`, `8`, `\(\dfrac{1}{9}\)`, `9`], ans:3,
+  why:`k = y/x = \(\dfrac{45}{5}\) = 9.`},
  {q:`Đại lượng y tỉ lệ thuận với x theo hệ số k. Biết x = 6 thì y = 42. Hệ số k là:`,
-  opts:[`7`, `8`, `6`, `<span class="frac"><span>1</span><span>7</span></span>`], ans:0,
-  why:`k = y/x = <span class="frac"><span>42</span><span>6</span></span> = 7.`},
+  opts:[`7`, `8`, `6`, `\(\dfrac{1}{7}\)`], ans:0,
+  why:`k = y/x = \(\dfrac{42}{6}\) = 7.`},
  {q:`Cho y tỉ lệ thuận với x theo công thức y = 3x. Khi x = 7, giá trị của y là:`,
   opts:[`24`, `21`, `18`, `10`], ans:1,
-  why:`y = 3·7 = 21.`},
+  why:`y = 3\(\cdot\)7 = 21.`},
  {q:`Cho y tỉ lệ thuận với x theo công thức y = 5x. Khi x = 9, giá trị của y là:`,
   opts:[`50`, `40`, `45`, `14`], ans:2,
-  why:`y = 5·9 = 45.`},
+  why:`y = 5\(\cdot\)9 = 45.`},
  {q:`Cho y tỉ lệ thuận với x theo công thức y = 4x. Khi x = 12, giá trị của y là:`,
   opts:[`52`, `44`, `16`, `48`], ans:3,
-  why:`y = 4·12 = 48.`},
+  why:`y = 4\(\cdot\)12 = 48.`},
  {q:`Cho y tỉ lệ thuận với x theo công thức y = 6x. Khi x = 8, giá trị của y là:`,
   opts:[`48`, `54`, `42`, `14`], ans:0,
-  why:`y = 6·8 = 48.`},
+  why:`y = 6\(\cdot\)8 = 48.`},
  {q:`Cho y tỉ lệ thuận với x theo công thức y = 9x. Khi x = 7, giá trị của y là:`,
   opts:[`72`, `63`, `54`, `16`], ans:1,
-  why:`y = 9·7 = 63.`},
+  why:`y = 9\(\cdot\)7 = 63.`},
  {q:`Cho y = 4x. Khi y = 36, giá trị của x là:`,
   opts:[`10`, `8`, `9`, `32`], ans:2,
-  why:`x = y/4 = <span class="frac"><span>36</span><span>4</span></span> = 9.`},
+  why:`x = y/4 = \(\dfrac{36}{4}\) = 9.`},
  {q:`Cho y = 5x. Khi y = 60, giá trị của x là:`,
   opts:[`13`, `11`, `55`, `12`], ans:3,
-  why:`x = y/5 = <span class="frac"><span>60</span><span>5</span></span> = 12.`},
+  why:`x = y/5 = \(\dfrac{60}{5}\) = 12.`},
  {q:`Cho y = 7x. Khi y = 56, giá trị của x là:`,
   opts:[`8`, `9`, `7`, `49`], ans:0,
-  why:`x = y/7 = <span class="frac"><span>56</span><span>7</span></span> = 8.`},
+  why:`x = y/7 = \(\dfrac{56}{7}\) = 8.`},
  {q:`Cho y = 8x. Khi y = 72, giá trị của x là:`,
   opts:[`10`, `9`, `8`, `64`], ans:1,
-  why:`x = y/8 = <span class="frac"><span>72</span><span>8</span></span> = 9.`},
+  why:`x = y/8 = \(\dfrac{72}{8}\) = 9.`},
  {q:`Cho y = 9x. Khi y = 108, giá trị của x là:`,
   opts:[`13`, `11`, `12`, `99`], ans:2,
-  why:`x = y/9 = <span class="frac"><span>108</span><span>9</span></span> = 12.`},
+  why:`x = y/9 = \(\dfrac{108}{9}\) = 12.`},
  {q:`Một quyển vở giá 12000 đồng. Mua 5 quyển vở như thế hết bao nhiêu tiền?`,
   opts:[`72000 đồng`, `48000 đồng`, `12005 đồng`, `60000 đồng`], ans:3,
-  why:`Số tiền tỉ lệ thuận với số vở: 12000·5 = 60000 đồng.`},
+  why:`Số tiền tỉ lệ thuận với số vở: 12000\(\cdot\)5 = 60000 đồng.`},
  {q:`Một quyển vở giá 15000 đồng. Mua 4 quyển vở như thế hết bao nhiêu tiền?`,
   opts:[`60000 đồng`, `75000 đồng`, `45000 đồng`, `15004 đồng`], ans:0,
-  why:`Số tiền tỉ lệ thuận với số vở: 15000·4 = 60000 đồng.`},
+  why:`Số tiền tỉ lệ thuận với số vở: 15000\(\cdot\)4 = 60000 đồng.`},
  {q:`Một quyển vở giá 8000 đồng. Mua 7 quyển vở như thế hết bao nhiêu tiền?`,
   opts:[`64000 đồng`, `56000 đồng`, `48000 đồng`, `8007 đồng`], ans:1,
-  why:`Số tiền tỉ lệ thuận với số vở: 8000·7 = 56000 đồng.`},
+  why:`Số tiền tỉ lệ thuận với số vở: 8000\(\cdot\)7 = 56000 đồng.`},
  {q:`Một quyển vở giá 20000 đồng. Mua 6 quyển vở như thế hết bao nhiêu tiền?`,
   opts:[`140000 đồng`, `100000 đồng`, `120000 đồng`, `20006 đồng`], ans:2,
-  why:`Số tiền tỉ lệ thuận với số vở: 20000·6 = 120000 đồng.`},
+  why:`Số tiền tỉ lệ thuận với số vở: 20000\(\cdot\)6 = 120000 đồng.`},
  {q:`Một quyển vở giá 25000 đồng. Mua 3 quyển vở như thế hết bao nhiêu tiền?`,
   opts:[`100000 đồng`, `50000 đồng`, `25003 đồng`, `75000 đồng`], ans:3,
-  why:`Số tiền tỉ lệ thuận với số vở: 25000·3 = 75000 đồng.`},
+  why:`Số tiền tỉ lệ thuận với số vở: 25000\(\cdot\)3 = 75000 đồng.`},
  {q:`Một xe đi với vận tốc không đổi 40 km/h trong 3 giờ. Quãng đường xe đi được là:`,
   opts:[`120 km`, `160 km`, `80 km`, `43 km`], ans:0,
-  why:`Quãng đường tỉ lệ thuận với thời gian: 40·3 = 120 km.`},
+  why:`Quãng đường tỉ lệ thuận với thời gian: 40\(\cdot\)3 = 120 km.`},
  {q:`Một xe đi với vận tốc không đổi 50 km/h trong 4 giờ. Quãng đường xe đi được là:`,
   opts:[`250 km`, `200 km`, `150 km`, `54 km`], ans:1,
-  why:`Quãng đường tỉ lệ thuận với thời gian: 50·4 = 200 km.`},
+  why:`Quãng đường tỉ lệ thuận với thời gian: 50\(\cdot\)4 = 200 km.`},
  {q:`Một xe đi với vận tốc không đổi 60 km/h trong 5 giờ. Quãng đường xe đi được là:`,
   opts:[`360 km`, `240 km`, `300 km`, `65 km`], ans:2,
-  why:`Quãng đường tỉ lệ thuận với thời gian: 60·5 = 300 km.`},
+  why:`Quãng đường tỉ lệ thuận với thời gian: 60\(\cdot\)5 = 300 km.`},
  {q:`Một xe đi với vận tốc không đổi 45 km/h trong 6 giờ. Quãng đường xe đi được là:`,
   opts:[`315 km`, `225 km`, `51 km`, `270 km`], ans:3,
-  why:`Quãng đường tỉ lệ thuận với thời gian: 45·6 = 270 km.`},
+  why:`Quãng đường tỉ lệ thuận với thời gian: 45\(\cdot\)6 = 270 km.`},
  {q:`Một xe đi với vận tốc không đổi 70 km/h trong 2 giờ. Quãng đường xe đi được là:`,
   opts:[`140 km`, `210 km`, `70 km`, `72 km`], ans:0,
-  why:`Quãng đường tỉ lệ thuận với thời gian: 70·2 = 140 km.`},
+  why:`Quãng đường tỉ lệ thuận với thời gian: 70\(\cdot\)2 = 140 km.`},
  {q:`Biết y tỉ lệ thuận với x; khi x = 2 thì y = 14. Khi x = 5 thì y bằng:`,
   opts:[`37`, `35`, `33`, `19`], ans:1,
-  why:`Hệ số tỉ lệ k = <span class="frac"><span>14</span><span>2</span></span> = 7, nên y = 7·5 = 35.`},
+  why:`Hệ số tỉ lệ k = \(\dfrac{14}{2}\) = 7, nên y = 7\(\cdot\)5 = 35.`},
  {q:`Biết y tỉ lệ thuận với x; khi x = 3 thì y = 21. Khi x = 7 thì y bằng:`,
   opts:[`52`, `46`, `49`, `28`], ans:2,
-  why:`Hệ số tỉ lệ k = <span class="frac"><span>21</span><span>3</span></span> = 7, nên y = 7·7 = 49.`},
+  why:`Hệ số tỉ lệ k = \(\dfrac{21}{3}\) = 7, nên y = 7\(\cdot\)7 = 49.`},
  {q:`Biết y tỉ lệ thuận với x; khi x = 4 thì y = 20. Khi x = 9 thì y bằng:`,
   opts:[`49`, `41`, `29`, `45`], ans:3,
-  why:`Hệ số tỉ lệ k = <span class="frac"><span>20</span><span>4</span></span> = 5, nên y = 5·9 = 45.`},
+  why:`Hệ số tỉ lệ k = \(\dfrac{20}{4}\) = 5, nên y = 5\(\cdot\)9 = 45.`},
  {q:`Biết y tỉ lệ thuận với x; khi x = 6 thì y = 30. Khi x = 11 thì y bằng:`,
   opts:[`55`, `61`, `49`, `41`], ans:0,
-  why:`Hệ số tỉ lệ k = <span class="frac"><span>30</span><span>6</span></span> = 5, nên y = 5·11 = 55.`},
+  why:`Hệ số tỉ lệ k = \(\dfrac{30}{6}\) = 5, nên y = 5\(\cdot\)11 = 55.`},
  {q:`Biết y tỉ lệ thuận với x; khi x = 5 thì y = 40. Khi x = 8 thì y bằng:`,
   opts:[`69`, `64`, `59`, `48`], ans:1,
-  why:`Hệ số tỉ lệ k = <span class="frac"><span>40</span><span>5</span></span> = 8, nên y = 8·8 = 64.`}
+  why:`Hệ số tỉ lệ k = \(\dfrac{40}{5}\) = 8, nên y = 8\(\cdot\)8 = 64.`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

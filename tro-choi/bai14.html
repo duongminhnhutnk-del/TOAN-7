@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leo núi chinh phục — Toán 7 · Bài 14. Trường hợp bằng nhau thứ hai của tam giác</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,96 +208,96 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Trường hợp bằng nhau thứ hai của tam giác (cạnh − góc − cạnh) yêu cầu hai tam giác có điều kiện nào?`,
   opts:[`Hai cạnh và góc xen giữa hai cạnh ấy tương ứng bằng nhau`, `Ba cạnh tương ứng bằng nhau`, `Hai góc và một cạnh bất kì tương ứng bằng nhau`, `Một cạnh và hai góc kề cạnh ấy tương ứng bằng nhau`], ans:0,
   why:`Trường hợp thứ hai là cạnh − góc − cạnh, trong đó góc phải xen giữa hai cạnh.`},
- {q:`Trong △ABC, góc xen giữa hai cạnh AB và AC là góc nào?`,
-  opts:[`∠ABC`, `∠BAC`, `∠ACB`, `∠BCA`], ans:1,
-  why:`Hai cạnh AB và AC cùng xuất phát từ A nên góc xen giữa chúng là ∠BAC.`},
- {q:`Cho △ABC và △DEF có AB = DE, AC = DF. Để kết luận hai tam giác bằng nhau theo trường hợp cạnh − góc − cạnh, cần thêm điều kiện nào?`,
-  opts:[`∠B = ∠E`, `∠C = ∠F`, `∠A = ∠D`, `BC = EF`], ans:2,
-  why:`∠A xen giữa AB và AC, ∠D xen giữa DE và DF nên cần ∠A = ∠D.`},
- {q:`Cho △ABC và △DEF có AB = DE, ∠A = ∠D, ∠B = ∠E. Hai tam giác bằng nhau theo trường hợp nào?`,
+ {q:`Trong \(\triangle ABC\), góc xen giữa hai cạnh AB và AC là góc nào?`,
+  opts:[`\(\widehat{ABC}\)`, `\(\widehat{BAC}\)`, `\(\widehat{ACB}\)`, `\(\widehat{BCA}\)`], ans:1,
+  why:`Hai cạnh AB và AC cùng xuất phát từ A nên góc xen giữa chúng là \(\widehat{BAC}\).`},
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có AB = DE, AC = DF. Để kết luận hai tam giác bằng nhau theo trường hợp cạnh − góc − cạnh, cần thêm điều kiện nào?`,
+  opts:[`\(\angle B\) = \(\angle E\)`, `\(\angle C\) = \(\angle F\)`, `\(\angle A\) = \(\angle D\)`, `BC = EF`], ans:2,
+  why:`\(\angle A\) xen giữa AB và AC, \(\angle D\) xen giữa DE và DF nên cần \(\angle A\) = \(\angle D\).`},
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có AB = DE, \(\angle A\) = \(\angle D\), \(\angle B\) = \(\angle E\). Hai tam giác bằng nhau theo trường hợp nào?`,
   opts:[`Cạnh − cạnh − cạnh`, `Cạnh − góc − cạnh`, `Cạnh huyền − góc nhọn`, `Góc − cạnh − góc`], ans:3,
   why:`Cạnh AB nằm giữa hai góc A và B; cạnh DE nằm giữa hai góc D và E nên đây là trường hợp góc − cạnh − góc.`},
- {q:`Cho △ABC = △MNP theo trường hợp cạnh − góc − cạnh, với AB = MN và ∠B = ∠N. Cặp cạnh nào nữa phải bằng nhau?`,
+ {q:`Cho \(\triangle ABC\) = \(\triangle MNP\) theo trường hợp cạnh − góc − cạnh, với AB = MN và \(\angle B\) = \(\angle N\). Cặp cạnh nào nữa phải bằng nhau?`,
   opts:[`BC = NP`, `AC = MN`, `BC = MP`, `AB = NP`], ans:0,
-  why:`∠B xen giữa AB và BC, ∠N xen giữa MN và NP nên BC = NP.`},
- {q:`Cho △ABC và △DEF có AB = DE = 6 cm, AC = DF = 8 cm và ∠A = ∠D = 50°. Độ dài cạnh EF bằng bao nhiêu?`,
+  why:`\(\angle B\) xen giữa AB và BC, \(\angle N\) xen giữa MN và NP nên BC = NP.`},
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có AB = DE = 6 cm, AC = DF = 8 cm và \(\angle A\) = \(\angle D\) = \(50^{\circ}\). Độ dài cạnh EF bằng bao nhiêu?`,
   opts:[`6 cm`, `Bằng độ dài cạnh BC`, `8 cm`, `14 cm`], ans:1,
   why:`Hai tam giác bằng nhau theo cạnh − góc − cạnh nên cạnh tương ứng EF = BC.`},
- {q:`Cho △ABC = △DEF, biết ∠A = 50° và ∠B = 60°. Số đo ∠F bằng bao nhiêu?`,
-  opts:[`50°`, `60°`, `70°`, `110°`], ans:2,
-  why:`∠C = 180° − 50° − 60° = 70°, mà ∠F tương ứng với ∠C nên ∠F = 70°.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\), biết \(\angle A\) = \(50^{\circ}\) và \(\angle B\) = \(60^{\circ}\). Số đo \(\angle F\) bằng bao nhiêu?`,
+  opts:[`\(50^{\circ}\)`, `\(60^{\circ}\)`, `\(70^{\circ}\)`, `\(110^{\circ}\)`], ans:2,
+  why:`\(\angle C\) = \(180^{\circ}\) − \(50^{\circ}\) − \(60^{\circ}\) = \(70^{\circ}\), mà \(\angle F\) tương ứng với \(\angle C\) nên \(\angle F\) = \(70^{\circ}\).`},
  {q:`Cặp điều kiện nào sau đây chưa đủ để kết luận hai tam giác bằng nhau theo trường hợp cạnh − góc − cạnh?`,
-  opts:[`AB = DE, AC = DF, ∠A = ∠D`, `AB = DE, BC = EF, ∠B = ∠E`, `AC = DF, BC = EF, ∠C = ∠F`, `AB = DE, AC = DF, ∠B = ∠E`], ans:3,
+  opts:[`AB = DE, AC = DF, \(\angle A\) = \(\angle D\)`, `AB = DE, BC = EF, \(\angle B\) = \(\angle E\)`, `AC = DF, BC = EF, \(\angle C\) = \(\angle F\)`, `AB = DE, AC = DF, \(\angle B\) = \(\angle E\)`], ans:3,
   why:`Ở phương án cuối, góc B không xen giữa hai cạnh AB và AC nên chưa đủ điều kiện cạnh − góc − cạnh.`},
- {q:`Hai đường thẳng AC và BD cắt nhau tại O. Biết OA = OC và OB = OD. Vì sao △AOB = △COD?`,
-  opts:[`Theo trường hợp cạnh − góc − cạnh, vì ∠AOB = ∠COD là hai góc đối đỉnh`, `Theo trường hợp cạnh − cạnh − cạnh`, `Theo trường hợp góc − cạnh − góc`, `Vì hai tam giác có cùng chu vi`], ans:0,
+ {q:`Hai đường thẳng AC và BD cắt nhau tại O. Biết OA = OC và OB = OD. Vì sao \(\triangle AOB\) = \(\triangle COD\)?`,
+  opts:[`Theo trường hợp cạnh − góc − cạnh, vì \(\widehat{AOB}\) = \(\widehat{COD}\) là hai góc đối đỉnh`, `Theo trường hợp cạnh − cạnh − cạnh`, `Theo trường hợp góc − cạnh − góc`, `Vì hai tam giác có cùng chu vi`], ans:0,
   why:`OA = OC, OB = OD và hai góc đối đỉnh AOB, COD bằng nhau nên hai tam giác bằng nhau theo cạnh − góc − cạnh.`},
- {q:`Cho điểm M là trung điểm của đoạn thẳng BC. Biết AB = AC. Để chứng minh △ABM = △ACM theo trường hợp cạnh − góc − cạnh, còn cần điều kiện nào về góc?`,
-  opts:[`∠AMB = ∠AMC`, `∠BAM = ∠CAM`, `∠ABM = ∠ACM`, `∠B = ∠C`], ans:1,
-  why:`Với AB = AC và cạnh chung AM, góc xen giữa cần bằng nhau là ∠BAM = ∠CAM.`},
- {q:`Trong △ABC, cạnh AB nằm giữa hai góc nào?`,
-  opts:[`∠A và ∠C`, `∠B và ∠C`, `∠A và ∠B`, `Chỉ nằm giữa ∠A và một góc ngoài`], ans:2,
-  why:`Cạnh AB có hai đầu mút A và B nên nằm giữa ∠A và ∠B.`},
- {q:`Cho △ABC và △DEF có ∠A = ∠D, ∠C = ∠F và AC = DF. Hai tam giác bằng nhau theo trường hợp nào?`,
+ {q:`Cho điểm M là trung điểm của đoạn thẳng BC. Biết AB = AC. Để chứng minh \(\triangle ABM\) = \(\triangle ACM\) theo trường hợp cạnh − góc − cạnh, còn cần điều kiện nào về góc?`,
+  opts:[`\(\widehat{AMB}\) = \(\widehat{AMC}\)`, `\(\widehat{BAM}\) = \(\widehat{CAM}\)`, `\(\widehat{ABM}\) = \(\widehat{ACM}\)`, `\(\angle B\) = \(\angle C\)`], ans:1,
+  why:`Với AB = AC và cạnh chung AM, góc xen giữa cần bằng nhau là \(\widehat{BAM}\) = \(\widehat{CAM}\).`},
+ {q:`Trong \(\triangle ABC\), cạnh AB nằm giữa hai góc nào?`,
+  opts:[`\(\angle A\) và \(\angle C\)`, `\(\angle B\) và \(\angle C\)`, `\(\angle A\) và \(\angle B\)`, `Chỉ nằm giữa \(\angle A\) và một góc ngoài`], ans:2,
+  why:`Cạnh AB có hai đầu mút A và B nên nằm giữa \(\angle A\) và \(\angle B\).`},
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có \(\angle A\) = \(\angle D\), \(\angle C\) = \(\angle F\) và AC = DF. Hai tam giác bằng nhau theo trường hợp nào?`,
   opts:[`Cạnh − cạnh − cạnh`, `Cạnh − góc − cạnh`, `Không thể kết luận`, `Góc − cạnh − góc`], ans:3,
   why:`AC là cạnh nằm giữa hai góc A và C; DF nằm giữa hai góc D và F.`},
- {q:`Cho △ABC = △DEF theo trường hợp góc − cạnh − góc, với AC = DF, ∠A = ∠D và ∠C = ∠F. Nếu ∠A = 45° và ∠C = 75° thì ∠E bằng bao nhiêu?`,
-  opts:[`60°`, `45°`, `75°`, `120°`], ans:0,
-  why:`∠B = 180° − 45° − 75° = 60°, và ∠E tương ứng với ∠B.`},
- {q:`Cho △ABC và △MNP có ∠A = ∠M, ∠B = ∠N và AB = MN. Đỉnh nào của △MNP tương ứng với đỉnh C của △ABC?`,
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\) theo trường hợp góc − cạnh − góc, với AC = DF, \(\angle A\) = \(\angle D\) và \(\angle C\) = \(\angle F\). Nếu \(\angle A\) = \(45^{\circ}\) và \(\angle C\) = \(75^{\circ}\) thì \(\angle E\) bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(45^{\circ}\)`, `\(75^{\circ}\)`, `\(120^{\circ}\)`], ans:0,
+  why:`\(\angle B\) = \(180^{\circ}\) − \(45^{\circ}\) − \(75^{\circ}\) = \(60^{\circ}\), và \(\angle E\) tương ứng với \(\angle B\).`},
+ {q:`Cho \(\triangle ABC\) và \(\triangle MNP\) có \(\angle A\) = \(\angle M\), \(\angle B\) = \(\angle N\) và AB = MN. Đỉnh nào của \(\triangle MNP\) tương ứng với đỉnh C của \(\triangle ABC\)?`,
   opts:[`Đỉnh M`, `Đỉnh P`, `Đỉnh N`, `Không xác định được`], ans:1,
   why:`A tương ứng M, B tương ứng N nên đỉnh còn lại C tương ứng P.`},
  {q:`Một học sinh nói: “Hai tam giác có hai cặp góc tương ứng bằng nhau và một cặp cạnh tương ứng bằng nhau thì luôn bằng nhau theo góc − cạnh − góc.” Nhận xét nào đúng nhất?`,
   opts:[`Sai hoàn toàn, vì cần ba cặp góc bằng nhau`, `Đúng nhưng chỉ khi cạnh là cạnh dài nhất`, `Về kết luận hai tam giác bằng nhau là đúng, nhưng tên trường hợp góc − cạnh − góc chỉ dùng khi cạnh nằm giữa hai góc đã xét`, `Đúng và luôn gọi là cạnh − góc − cạnh`], ans:2,
   why:`Hai góc xác định góc thứ ba nên cạnh tương ứng bằng nhau vẫn đủ kết luận bằng nhau; tuy nhiên cách gọi góc − cạnh − góc yêu cầu cạnh kẹp giữa hai góc.`},
- {q:`Cho △ABC và △DEF có AB = DE, ∠A = ∠D và ∠C = ∠F. Kết luận nào đúng?`,
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có AB = DE, \(\angle A\) = \(\angle D\) và \(\angle C\) = \(\angle F\). Kết luận nào đúng?`,
   opts:[`Hai tam giác không bằng nhau`, `Hai tam giác bằng nhau theo cạnh − cạnh − cạnh`, `Hai tam giác bằng nhau theo cạnh − góc − cạnh`, `Hai tam giác bằng nhau vì có hai cặp góc bằng nhau kéo theo cặp góc còn lại bằng nhau, rồi áp dụng góc − cạnh − góc với cạnh AB và DE`], ans:3,
-  why:`Từ ∠A = ∠D và ∠C = ∠F suy ra ∠B = ∠E; khi đó AB và DE là cạnh nằm giữa hai cặp góc tương ứng.`},
- {q:`Cho △ABC = △DEF theo trường hợp cạnh − góc − cạnh. Biết AB = 5 cm, AC = 7 cm, BC = 9 cm. Chu vi của △DEF bằng bao nhiêu?`,
+  why:`Từ \(\angle A\) = \(\angle D\) và \(\angle C\) = \(\angle F\) suy ra \(\angle B\) = \(\angle E\); khi đó AB và DE là cạnh nằm giữa hai cặp góc tương ứng.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\) theo trường hợp cạnh − góc − cạnh. Biết AB = 5 cm, AC = 7 cm, BC = 9 cm. Chu vi của \(\triangle DEF\) bằng bao nhiêu?`,
   opts:[`21 cm`, `19 cm`, `23 cm`, `16 cm`], ans:0,
   why:`Hai tam giác bằng nhau nên chu vi bằng nhau: 5 + 7 + 9 = 21 cm.`},
- {q:`Cho △ABC và △DEF có AB = DE, BC = EF và ∠B = ∠E = 90°. Hai tam giác bằng nhau theo trường hợp nào?`,
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có AB = DE, BC = EF và \(\angle B\) = \(\angle E\) = \(90^{\circ}\). Hai tam giác bằng nhau theo trường hợp nào?`,
   opts:[`Góc − cạnh − góc`, `Cạnh − góc − cạnh`, `Cạnh − cạnh − cạnh`, `Không đủ điều kiện`], ans:1,
-  why:`∠B xen giữa AB và BC, ∠E xen giữa DE và EF.`},
+  why:`\(\angle B\) xen giữa AB và BC, \(\angle E\) xen giữa DE và EF.`},
  {q:`Cho hai đoạn thẳng AB và CD cắt nhau tại trung điểm O của mỗi đoạn. Kết luận nào đúng?`,
-  opts:[`△AOC = △BOD theo góc − cạnh − góc`, `△AOD = △COB theo cạnh − cạnh − cạnh`, `△AOC = △BOD theo cạnh − góc − cạnh`, `Không có cặp tam giác nào bằng nhau`], ans:2,
-  why:`OA = OB, OC = OD và ∠AOC = ∠BOD là hai góc đối đỉnh.`},
- {q:`Cho △ABC = △MNP, biết ∠A = 40°, ∠M = 40°, ∠N = 85°. Số đo ∠C bằng bao nhiêu?`,
-  opts:[`40°`, `85°`, `125°`, `55°`], ans:3,
-  why:`∠B tương ứng ∠N nên ∠B = 85°; do đó ∠C = 180° − 40° − 85° = 55°.`},
+  opts:[`\(\triangle AOC\) = \(\triangle BOD\) theo góc − cạnh − góc`, `\(\triangle AOD\) = \(\triangle COB\) theo cạnh − cạnh − cạnh`, `\(\triangle AOC\) = \(\triangle BOD\) theo cạnh − góc − cạnh`, `Không có cặp tam giác nào bằng nhau`], ans:2,
+  why:`OA = OB, OC = OD và \(\widehat{AOC}\) = \(\widehat{BOD}\) là hai góc đối đỉnh.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle MNP\), biết \(\angle A\) = \(40^{\circ}\), \(\angle M\) = \(40^{\circ}\), \(\angle N\) = \(85^{\circ}\). Số đo \(\angle C\) bằng bao nhiêu?`,
+  opts:[`\(40^{\circ}\)`, `\(85^{\circ}\)`, `\(125^{\circ}\)`, `\(55^{\circ}\)`], ans:3,
+  why:`\(\angle B\) tương ứng \(\angle N\) nên \(\angle B\) = \(85^{\circ}\); do đó \(\angle C\) = \(180^{\circ}\) − \(40^{\circ}\) − \(85^{\circ}\) = \(55^{\circ}\).`},
  {q:`Để đo khoảng cách giữa hai điểm A và B bị ngăn bởi một hồ nước, người ta chọn điểm C sao cho có thể dựng điểm D thỏa mãn CA = CD, CB = CE và A, C, D thẳng hàng, B, C, E thẳng hàng, với C nằm giữa A và D, C nằm giữa B và E. Vì sao DE = AB?`,
-  opts:[`Vì △ABC = △DEC theo trường hợp cạnh − góc − cạnh`, `Vì △ABC = △DEC theo trường hợp cạnh − cạnh − cạnh`, `Vì AB và DE cùng song song với một đường thẳng`, `Vì C là trung điểm của AB`], ans:0,
-  why:`CA = CD, CB = CE và ∠ACB = ∠DCE là hai góc đối đỉnh nên hai tam giác bằng nhau, suy ra DE = AB.`},
- {q:`Cho △ABC và △DEF có ∠B = ∠E, ∠C = ∠F và BC = EF. Nếu BC = 10 cm thì cạnh nào của △DEF dài 10 cm?`,
+  opts:[`Vì \(\triangle ABC\) = \(\triangle DEC\) theo trường hợp cạnh − góc − cạnh`, `Vì \(\triangle ABC\) = \(\triangle DEC\) theo trường hợp cạnh − cạnh − cạnh`, `Vì AB và DE cùng song song với một đường thẳng`, `Vì C là trung điểm của AB`], ans:0,
+  why:`CA = CD, CB = CE và \(\widehat{ACB}\) = \(\widehat{DCE}\) là hai góc đối đỉnh nên hai tam giác bằng nhau, suy ra DE = AB.`},
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có \(\angle B\) = \(\angle E\), \(\angle C\) = \(\angle F\) và BC = EF. Nếu BC = 10 cm thì cạnh nào của \(\triangle DEF\) dài 10 cm?`,
   opts:[`DE`, `EF`, `DF`, `Không có cạnh nào`], ans:1,
   why:`BC tương ứng với EF trong trường hợp góc − cạnh − góc nên EF = BC = 10 cm.`},
- {q:`Cho △ABC = △DEF. Biết AB = 4,5 cm và DE là cạnh tương ứng với AB. Độ dài DE bằng bao nhiêu?`,
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\). Biết AB = 4,5 cm và DE là cạnh tương ứng với AB. Độ dài DE bằng bao nhiêu?`,
   opts:[`9 cm`, `2,25 cm`, `4,5 cm`, `Không xác định được`], ans:2,
   why:`Hai tam giác bằng nhau nên các cạnh tương ứng bằng nhau: DE = AB = 4,5 cm.`},
- {q:`Cho điểm D nằm trên cạnh BC của △ABC sao cho AD là tia phân giác của ∠A và AB = AC. Vì sao △ABD = △ACD?`,
-  opts:[`Theo góc − cạnh − góc, vì ∠B = ∠C`, `Theo cạnh − cạnh − cạnh, vì BD = CD`, `Không đủ điều kiện`, `Theo cạnh − góc − cạnh, vì AB = AC, ∠BAD = ∠CAD và AD là cạnh chung`], ans:3,
+ {q:`Cho điểm D nằm trên cạnh BC của \(\triangle ABC\) sao cho AD là tia phân giác của \(\angle A\) và AB = AC. Vì sao \(\triangle ABD\) = \(\triangle ACD\)?`,
+  opts:[`Theo góc − cạnh − góc, vì \(\angle B\) = \(\angle C\)`, `Theo cạnh − cạnh − cạnh, vì BD = CD`, `Không đủ điều kiện`, `Theo cạnh − góc − cạnh, vì AB = AC, \(\widehat{BAD}\) = \(\widehat{CAD}\) và AD là cạnh chung`], ans:3,
   why:`Góc BAD xen giữa AB và AD; góc CAD xen giữa AC và AD, hai góc này bằng nhau do AD là tia phân giác.`},
- {q:`Cho △ABC và △DEF có AC = DF, ∠A = ∠D, ∠C = ∠F. Nếu ∠D = 35° và ∠F = 95° thì ∠B bằng bao nhiêu?`,
-  opts:[`50°`, `35°`, `95°`, `130°`], ans:0,
-  why:`∠E = 180° − 35° − 95° = 50°, và ∠B tương ứng với ∠E.`},
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có AC = DF, \(\angle A\) = \(\angle D\), \(\angle C\) = \(\angle F\). Nếu \(\angle D\) = \(35^{\circ}\) và \(\angle F\) = \(95^{\circ}\) thì \(\angle B\) bằng bao nhiêu?`,
+  opts:[`\(50^{\circ}\)`, `\(35^{\circ}\)`, `\(95^{\circ}\)`, `\(130^{\circ}\)`], ans:0,
+  why:`\(\angle E\) = \(180^{\circ}\) − \(35^{\circ}\) − \(95^{\circ}\) = \(50^{\circ}\), và \(\angle B\) tương ứng với \(\angle E\).`},
  {q:`Khẳng định nào sau đây đúng về góc xen giữa?`,
   opts:[`Góc xen giữa hai cạnh là góc đối diện với một trong hai cạnh đó`, `Góc xen giữa hai cạnh có hai cạnh của góc chính là hai cạnh đó`, `Mọi góc của tam giác đều xen giữa mọi cặp cạnh`, `Góc xen giữa luôn là góc vuông`], ans:1,
-  why:`Ví dụ ∠A xen giữa AB và AC vì hai cạnh của góc A là AB và AC.`},
- {q:`Cho △ABC và △MNP có AB = MN, ∠A = ∠M, ∠B = ∠N. Nếu AB = 12 cm, MN = 12 cm và chu vi △ABC là 30 cm thì tổng độ dài MP + NP bằng bao nhiêu?`,
+  why:`Ví dụ \(\angle A\) xen giữa AB và AC vì hai cạnh của góc A là AB và AC.`},
+ {q:`Cho \(\triangle ABC\) và \(\triangle MNP\) có AB = MN, \(\angle A\) = \(\angle M\), \(\angle B\) = \(\angle N\). Nếu AB = 12 cm, MN = 12 cm và chu vi \(\triangle ABC\) là 30 cm thì tổng độ dài MP + NP bằng bao nhiêu?`,
   opts:[`30 cm`, `12 cm`, `18 cm`, `42 cm`], ans:2,
-  why:`Hai tam giác bằng nhau nên chu vi △MNP cũng là 30 cm; MP + NP = 30 − 12 = 18 cm.`},
- {q:`Cho △ABC = △DEF theo trường hợp cạnh − góc − cạnh, với AB = DE, AC = DF. Biết ∠A = 2x và ∠D = 70°. Giá trị của x bằng bao nhiêu?`,
-  opts:[`70°`, `140°`, `20°`, `35°`], ans:3,
-  why:`∠A = ∠D nên 2x = 70°, suy ra x = 35°.`},
- {q:`Cho hai tam giác ABC và DEF thỏa mãn AB = DE, ∠B = ∠E, BC = EF. Phát biểu nào đúng?`,
-  opts:[`△ABC = △DEF theo trường hợp cạnh − góc − cạnh`, `△ABC = △DFE theo trường hợp góc − cạnh − góc`, `Hai tam giác chỉ bằng nhau nếu ∠B = 90°`, `Không thể kết luận hai tam giác bằng nhau`], ans:0,
-  why:`∠B xen giữa AB và BC; ∠E xen giữa DE và EF.`},
- {q:`Cho △ABC và △DEF có ∠A = ∠D = 60°, ∠B = ∠E = 70°, AB = DE = 8 cm. Độ dài cạnh nào sau đây chắc chắn bằng độ dài cạnh BC?`,
+  why:`Hai tam giác bằng nhau nên chu vi \(\triangle MNP\) cũng là 30 cm; MP + NP = 30 − 12 = 18 cm.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\) theo trường hợp cạnh − góc − cạnh, với AB = DE, AC = DF. Biết \(\angle A\) = 2x và \(\angle D\) = \(70^{\circ}\). Giá trị của x bằng bao nhiêu?`,
+  opts:[`\(70^{\circ}\)`, `\(140^{\circ}\)`, `\(20^{\circ}\)`, `\(35^{\circ}\)`], ans:3,
+  why:`\(\angle A\) = \(\angle D\) nên 2x = \(70^{\circ}\), suy ra x = \(35^{\circ}\).`},
+ {q:`Cho hai tam giác ABC và DEF thỏa mãn AB = DE, \(\angle B\) = \(\angle E\), BC = EF. Phát biểu nào đúng?`,
+  opts:[`\(\triangle ABC\) = \(\triangle DEF\) theo trường hợp cạnh − góc − cạnh`, `\(\triangle ABC\) = \(\triangle DFE\) theo trường hợp góc − cạnh − góc`, `Hai tam giác chỉ bằng nhau nếu \(\angle B\) = \(90^{\circ}\)`, `Không thể kết luận hai tam giác bằng nhau`], ans:0,
+  why:`\(\angle B\) xen giữa AB và BC; \(\angle E\) xen giữa DE và EF.`},
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có \(\angle A\) = \(\angle D\) = \(60^{\circ}\), \(\angle B\) = \(\angle E\) = \(70^{\circ}\), AB = DE = 8 cm. Độ dài cạnh nào sau đây chắc chắn bằng độ dài cạnh BC?`,
   opts:[`DF`, `EF`, `DE`, `Không có cạnh nào`], ans:1,
   why:`Hai tam giác bằng nhau theo góc − cạnh − góc và BC tương ứng với EF.`}
 ];
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

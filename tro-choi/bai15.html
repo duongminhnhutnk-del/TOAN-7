@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đua xe tốc độ — Toán 7 · Bài 15. Trường hợp bằng nhau thứ ba của tam giác</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,7 +208,7 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Hai tam giác bằng nhau theo trường hợp cạnh − cạnh − cạnh khi nào?`,
   opts:[`Khi chúng có hai cạnh và góc xen giữa tương ứng bằng nhau`, `Khi chúng có hai góc và cạnh nằm giữa hai góc ấy tương ứng bằng nhau`, `Khi ba cạnh của tam giác này tương ứng bằng ba cạnh của tam giác kia`, `Khi chúng có chu vi bằng nhau`], ans:2,
@@ -215,71 +216,71 @@ const BANK = [
  {q:`Điều kiện nào sau đây không phải là một trường hợp bằng nhau của hai tam giác thường?`,
   opts:[`Cạnh − cạnh − cạnh`, `Cạnh − góc − cạnh`, `Góc − cạnh − góc`, `Góc − góc − góc`], ans:3,
   why:`Ba cặp góc bằng nhau chỉ cho hai tam giác đồng dạng, chưa chắc bằng nhau vì kích thước có thể khác nhau.`},
- {q:`Cho △ABC và △DEF có AB = DE, BC = EF, CA = FD. Kết luận nào đúng?`,
-  opts:[`△ABC = △DEF theo trường hợp cạnh − cạnh − cạnh`, `△ABC = △DFE theo trường hợp cạnh − góc − cạnh`, `Hai tam giác chỉ bằng nhau nếu chúng vuông`, `Không đủ điều kiện để kết luận`], ans:0,
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có AB = DE, BC = EF, CA = FD. Kết luận nào đúng?`,
+  opts:[`\(\triangle ABC\) = \(\triangle DEF\) theo trường hợp cạnh − cạnh − cạnh`, `\(\triangle ABC\) = \(\triangle DFE\) theo trường hợp cạnh − góc − cạnh`, `Hai tam giác chỉ bằng nhau nếu chúng vuông`, `Không đủ điều kiện để kết luận`], ans:0,
   why:`Ba cặp cạnh tương ứng bằng nhau nên hai tam giác bằng nhau theo cạnh − cạnh − cạnh.`},
  {q:`Hai tam giác vuông bằng nhau theo trường hợp cạnh huyền − góc nhọn khi nào?`,
   opts:[`Khi chúng có một cạnh góc vuông bằng nhau`, `Khi cạnh huyền và một góc nhọn của tam giác này tương ứng bằng cạnh huyền và một góc nhọn của tam giác kia`, `Khi chúng có hai góc nhọn tương ứng bằng nhau`, `Khi cạnh huyền của tam giác này bằng một cạnh góc vuông của tam giác kia`], ans:1,
   why:`Đó chính là nội dung của trường hợp cạnh huyền − góc nhọn đối với tam giác vuông.`},
- {q:`Cho △ABC = △MNP, biết ∠A = 55° và ∠B = 65°. Số đo ∠P bằng bao nhiêu?`,
-  opts:[`55°`, `65°`, `60°`, `120°`], ans:2,
-  why:`∠C = 180° − 55° − 65° = 60°, và ∠P tương ứng với ∠C.`},
- {q:`Cho đoạn thẳng AB có trung điểm M. Trên hai nửa mặt phẳng đối nhau bờ AB lấy hai điểm C và D sao cho AC = BD và ∠CAM = ∠DBM. Vì sao △ACM = △BDM?`,
-  opts:[`Theo cạnh − cạnh − cạnh`, `Theo góc − cạnh − góc`, `Theo cạnh huyền − góc nhọn`, `Theo cạnh − góc − cạnh, vì AC = BD, ∠CAM = ∠DBM và AM = BM`], ans:3,
+ {q:`Cho \(\triangle ABC\) = \(\triangle MNP\), biết \(\angle A\) = \(55^{\circ}\) và \(\angle B\) = \(65^{\circ}\). Số đo \(\angle P\) bằng bao nhiêu?`,
+  opts:[`\(55^{\circ}\)`, `\(65^{\circ}\)`, `\(60^{\circ}\)`, `\(120^{\circ}\)`], ans:2,
+  why:`\(\angle C\) = \(180^{\circ}\) − \(55^{\circ}\) − \(65^{\circ}\) = \(60^{\circ}\), và \(\angle P\) tương ứng với \(\angle C\).`},
+ {q:`Cho đoạn thẳng AB có trung điểm M. Trên hai nửa mặt phẳng đối nhau bờ AB lấy hai điểm C và D sao cho AC = BD và \(\widehat{CAM}\) = \(\widehat{DBM}\). Vì sao \(\triangle ACM\) = \(\triangle BDM\)?`,
+  opts:[`Theo cạnh − cạnh − cạnh`, `Theo góc − cạnh − góc`, `Theo cạnh huyền − góc nhọn`, `Theo cạnh − góc − cạnh, vì AC = BD, \(\widehat{CAM}\) = \(\widehat{DBM}\) và AM = BM`], ans:3,
   why:`AM = BM vì M là trung điểm của AB; góc CAM xen giữa AC và AM, góc DBM xen giữa BD và BM.`},
- {q:`Cho △ABC có AB = AC và M là trung điểm của BC. Kết luận nào đúng?`,
-  opts:[`AM vuông góc với BC`, `AM song song với BC`, `M là trung điểm của AB`, `∠B = 90°`], ans:0,
-  why:`△ABM = △ACM theo cạnh − cạnh − cạnh nên ∠AMB = ∠AMC; hai góc này kề bù nên mỗi góc bằng 90°.`},
- {q:`Cho △ABC = △DEF. Biết AB = 6 cm, BC = 8 cm, CA = 10 cm. Chu vi của △DEF bằng bao nhiêu?`,
+ {q:`Cho \(\triangle ABC\) có AB = AC và M là trung điểm của BC. Kết luận nào đúng?`,
+  opts:[`AM vuông góc với BC`, `AM song song với BC`, `M là trung điểm của AB`, `\(\angle B\) = \(90^{\circ}\)`], ans:0,
+  why:`\(\triangle ABM\) = \(\triangle ACM\) theo cạnh − cạnh − cạnh nên \(\widehat{AMB}\) = \(\widehat{AMC}\); hai góc này kề bù nên mỗi góc bằng \(90^{\circ}\).`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\). Biết AB = 6 cm, BC = 8 cm, CA = 10 cm. Chu vi của \(\triangle DEF\) bằng bao nhiêu?`,
   opts:[`20 cm`, `24 cm`, `26 cm`, `48 cm`], ans:1,
-  why:`Chu vi △ABC là 6 + 8 + 10 = 24 cm và hai tam giác bằng nhau nên chu vi bằng nhau.`},
- {q:`Cặp điều kiện nào chưa đủ để kết luận △ABC = △DEF?`,
-  opts:[`AB = DE, BC = EF, CA = FD`, `AB = DE, ∠A = ∠D, AC = DF`, `AB = DE, BC = EF, ∠A = ∠D`, `∠A = ∠D, AB = DE, ∠B = ∠E`], ans:2,
+  why:`Chu vi \(\triangle ABC\) là 6 + 8 + 10 = 24 cm và hai tam giác bằng nhau nên chu vi bằng nhau.`},
+ {q:`Cặp điều kiện nào chưa đủ để kết luận \(\triangle ABC\) = \(\triangle DEF\)?`,
+  opts:[`AB = DE, BC = EF, CA = FD`, `AB = DE, \(\angle A\) = \(\angle D\), AC = DF`, `AB = DE, BC = EF, \(\angle A\) = \(\angle D\)`, `\(\angle A\) = \(\angle D\), AB = DE, \(\angle B\) = \(\angle E\)`], ans:2,
   why:`Ở phương án thứ ba, góc A không xen giữa hai cạnh AB và BC nên đây là dạng cạnh − cạnh − góc, chưa đủ kết luận.`},
- {q:`Cho AB song song với CD và AB = CD. Đường chéo AC tạo thành hai tam giác ABC và CDA. Vì sao △ABC = △CDA?`,
-  opts:[`Theo cạnh − cạnh − cạnh, vì BC = DA đã cho sẵn`, `Theo góc − cạnh − góc, vì ∠B = ∠D đã cho sẵn`, `Theo cạnh huyền − góc nhọn, vì hai tam giác đều vuông`, `Theo cạnh − góc − cạnh, vì AB = CD, ∠BAC = ∠DCA là hai góc so le trong và AC là cạnh chung`], ans:3,
-  why:`AB song song CD nên ∠BAC = ∠DCA; cùng với AB = CD và cạnh chung AC, hai tam giác bằng nhau theo cạnh − góc − cạnh.`},
- {q:`Cho △ABC = △DEF, biết cạnh BC tương ứng với cạnh EF và BC = 7,5 cm. Độ dài EF bằng bao nhiêu?`,
+ {q:`Cho AB song song với CD và AB = CD. Đường chéo AC tạo thành hai tam giác ABC và CDA. Vì sao \(\triangle ABC\) = \(\triangle CDA\)?`,
+  opts:[`Theo cạnh − cạnh − cạnh, vì BC = DA đã cho sẵn`, `Theo góc − cạnh − góc, vì \(\angle B\) = \(\angle D\) đã cho sẵn`, `Theo cạnh huyền − góc nhọn, vì hai tam giác đều vuông`, `Theo cạnh − góc − cạnh, vì AB = CD, \(\widehat{BAC}\) = \(\widehat{DCA}\) là hai góc so le trong và AC là cạnh chung`], ans:3,
+  why:`AB song song CD nên \(\widehat{BAC}\) = \(\widehat{DCA}\); cùng với AB = CD và cạnh chung AC, hai tam giác bằng nhau theo cạnh − góc − cạnh.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\), biết cạnh BC tương ứng với cạnh EF và BC = 7,5 cm. Độ dài EF bằng bao nhiêu?`,
   opts:[`7,5 cm`, `15 cm`, `3,75 cm`, `Không xác định được`], ans:0,
   why:`Các cạnh tương ứng của hai tam giác bằng nhau thì bằng nhau.`},
  {q:`Cho điểm M nằm trên tia phân giác của góc xOy. Kẻ MA vuông góc với Ox tại A và MB vuông góc với Oy tại B. Vì sao MA = MB?`,
-  opts:[`Vì △OAM = △OBM theo cạnh − cạnh − cạnh`, `Vì △OAM = △OBM theo cạnh huyền − góc nhọn`, `Vì M là trung điểm của AB`, `Vì OA = OB luôn đúng với mọi điểm M`], ans:1,
-  why:`Hai tam giác vuông OAM và OBM có cạnh huyền OM chung và ∠AOM = ∠BOM nên bằng nhau, suy ra MA = MB.`},
+  opts:[`Vì \(\triangle OAM\) = \(\triangle OBM\) theo cạnh − cạnh − cạnh`, `Vì \(\triangle OAM\) = \(\triangle OBM\) theo cạnh huyền − góc nhọn`, `Vì M là trung điểm của AB`, `Vì OA = OB luôn đúng với mọi điểm M`], ans:1,
+  why:`Hai tam giác vuông OAM và OBM có cạnh huyền OM chung và \(\widehat{AOM}\) = \(\widehat{BOM}\) nên bằng nhau, suy ra MA = MB.`},
  {q:`Hai tam giác vuông ABC và DEF lần lượt vuông tại A và D, có AB = DE và AC = DF. Hai tam giác bằng nhau theo trường hợp nào?`,
   opts:[`Cạnh huyền − cạnh góc vuông`, `Góc − cạnh − góc`, `Cạnh − góc − cạnh`, `Cạnh − cạnh − cạnh`], ans:2,
-  why:`∠A = ∠D = 90° là góc xen giữa hai cặp cạnh góc vuông tương ứng.`},
+  why:`\(\angle A\) = \(\angle D\) = \(90^{\circ}\) là góc xen giữa hai cặp cạnh góc vuông tương ứng.`},
  {q:`Hai tam giác vuông ABC và DEF lần lượt vuông tại A và D, có BC = EF và AB = DE. Hai tam giác bằng nhau theo trường hợp nào?`,
   opts:[`Góc − cạnh − góc`, `Cạnh − góc − cạnh`, `Không đủ điều kiện`, `Cạnh huyền − cạnh góc vuông`], ans:3,
   why:`BC và EF là hai cạnh huyền, AB và DE là hai cạnh góc vuông tương ứng.`},
- {q:`Hai đường thẳng AC và BD cắt nhau tại O. Biết OA = OC và ∠OAB = ∠OCD. Vì sao △AOB = △COD?`,
-  opts:[`Theo góc − cạnh − góc, vì còn có ∠AOB = ∠COD là hai góc đối đỉnh`, `Theo cạnh − cạnh − cạnh`, `Theo cạnh huyền − góc nhọn`, `Không đủ điều kiện`], ans:0,
-  why:`OA = OC, ∠OAB = ∠OCD và hai góc đối đỉnh AOB, COD bằng nhau.`},
+ {q:`Hai đường thẳng AC và BD cắt nhau tại O. Biết OA = OC và \(\widehat{OAB}\) = \(\widehat{OCD}\). Vì sao \(\triangle AOB\) = \(\triangle COD\)?`,
+  opts:[`Theo góc − cạnh − góc, vì còn có \(\widehat{AOB}\) = \(\widehat{COD}\) là hai góc đối đỉnh`, `Theo cạnh − cạnh − cạnh`, `Theo cạnh huyền − góc nhọn`, `Không đủ điều kiện`], ans:0,
+  why:`OA = OC, \(\widehat{OAB}\) = \(\widehat{OCD}\) và hai góc đối đỉnh AOB, COD bằng nhau.`},
  {q:`Cho hai tam giác ABC và ADC có cạnh AC chung, AB = AD và CB = CD. Hai tam giác bằng nhau theo trường hợp nào?`,
   opts:[`Cạnh − góc − cạnh`, `Cạnh − cạnh − cạnh`, `Góc − cạnh − góc`, `Cạnh huyền − góc nhọn`], ans:1,
   why:`Ba cặp cạnh tương ứng là AB = AD, CB = CD và AC chung.`},
- {q:`Cho △ABC = △DEF theo trường hợp cạnh − cạnh − cạnh. Biết AB = 3x cm, DE = 12 cm và AB tương ứng với DE. Giá trị của x bằng bao nhiêu?`,
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\) theo trường hợp cạnh − cạnh − cạnh. Biết AB = 3x cm, DE = 12 cm và AB tương ứng với DE. Giá trị của x bằng bao nhiêu?`,
   opts:[`36`, `3`, `4`, `9`], ans:2,
   why:`AB = DE nên 3x = 12, suy ra x = 4.`},
- {q:`Cho △ABC = △DEF theo trường hợp góc − cạnh − góc. Biết ∠A = x + 10°, ∠D = 50° và ∠A tương ứng với ∠D. Giá trị của x bằng bao nhiêu?`,
-  opts:[`60°`, `50°`, `10°`, `40°`], ans:3,
-  why:`x + 10° = 50° nên x = 40°.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\) theo trường hợp góc − cạnh − góc. Biết \(\angle A\) = x + \(10^{\circ}\), \(\angle D\) = \(50^{\circ}\) và \(\angle A\) tương ứng với \(\angle D\). Giá trị của x bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(50^{\circ}\)`, `\(10^{\circ}\)`, `\(40^{\circ}\)`], ans:3,
+  why:`x + \(10^{\circ}\) = \(50^{\circ}\) nên x = \(40^{\circ}\).`},
  {q:`Để đo chiều rộng của một con sông, người ta dựng hai tam giác bằng nhau ở hai bờ sao cho một cạnh đo được trên bờ tương ứng với chiều rộng cần đo. Cơ sở của cách làm này là gì?`,
-  opts:[`Hai tam giác bằng nhau thì các cạnh tương ứng bằng nhau`, `Hai tam giác có chu vi bằng nhau thì các cạnh tương ứng bằng nhau`, `Mọi tam giác vuông đều bằng nhau`, `Hai góc đối đỉnh luôn bằng 90°`], ans:0,
+  opts:[`Hai tam giác bằng nhau thì các cạnh tương ứng bằng nhau`, `Hai tam giác có chu vi bằng nhau thì các cạnh tương ứng bằng nhau`, `Mọi tam giác vuông đều bằng nhau`, `Hai góc đối đỉnh luôn bằng \(90^{\circ}\)`], ans:0,
   why:`Khi hai tam giác bằng nhau, cạnh đo được bằng cạnh tương ứng là chiều rộng cần tìm.`},
- {q:`Cho △ABC = △MNP. Khẳng định nào sau đây chắc chắn đúng?`,
-  opts:[`AB = MP`, `∠B = ∠N`, `BC = MN`, `∠A = ∠P`], ans:1,
-  why:`Theo thứ tự các đỉnh tương ứng A ↔ M, B ↔ N, C ↔ P nên ∠B = ∠N.`},
- {q:`Cho △ABC = △DEF, biết AB = 5 cm, BC = 6 cm, CA = 7 cm. Độ dài cạnh DF bằng bao nhiêu?`,
+ {q:`Cho \(\triangle ABC\) = \(\triangle MNP\). Khẳng định nào sau đây chắc chắn đúng?`,
+  opts:[`AB = MP`, `\(\angle B\) = \(\angle N\)`, `BC = MN`, `\(\angle A\) = \(\angle P\)`], ans:1,
+  why:`Theo thứ tự các đỉnh tương ứng A \(\leftrightarrow\) M, B \(\leftrightarrow\) N, C \(\leftrightarrow\) P nên \(\angle B\) = \(\angle N\).`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\), biết AB = 5 cm, BC = 6 cm, CA = 7 cm. Độ dài cạnh DF bằng bao nhiêu?`,
   opts:[`5 cm`, `6 cm`, `7 cm`, `18 cm`], ans:2,
   why:`DF tương ứng với CA nên DF = CA = 7 cm.`},
- {q:`Cho △ABC = △DEF, biết ∠A = 80° và ∠E = 60°. Số đo ∠C bằng bao nhiêu?`,
-  opts:[`80°`, `60°`, `140°`, `40°`], ans:3,
-  why:`∠B tương ứng ∠E nên ∠B = 60°; do đó ∠C = 180° − 80° − 60° = 40°.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\), biết \(\angle A\) = \(80^{\circ}\) và \(\angle E\) = \(60^{\circ}\). Số đo \(\angle C\) bằng bao nhiêu?`,
+  opts:[`\(80^{\circ}\)`, `\(60^{\circ}\)`, `\(140^{\circ}\)`, `\(40^{\circ}\)`], ans:3,
+  why:`\(\angle B\) tương ứng \(\angle E\) nên \(\angle B\) = \(60^{\circ}\); do đó \(\angle C\) = \(180^{\circ}\) − \(80^{\circ}\) − \(60^{\circ}\) = \(40^{\circ}\).`},
  {q:`Cho AB song song với CD, hai đoạn thẳng AD và BC cắt nhau tại trung điểm O của mỗi đoạn. Kết luận nào đúng?`,
-  opts:[`△AOB = △DOC theo trường hợp cạnh − góc − cạnh`, `△AOB = △DOC theo trường hợp cạnh − cạnh − cạnh`, `AB vuông góc với CD`, `O là trung điểm của AB`], ans:0,
-  why:`OA = OD, OB = OC và ∠AOB = ∠DOC là hai góc đối đỉnh.`},
- {q:`Cho △ABC có AB = AC. Lấy điểm M là trung điểm của BC. Vì sao ∠B = ∠C?`,
-  opts:[`Vì △ABM = △ACM theo góc − cạnh − góc`, `Vì △ABM = △ACM theo cạnh − cạnh − cạnh nên hai góc tương ứng B và C bằng nhau`, `Vì AM là đường cao nên B và C đều là góc vuông`, `Vì AB song song với AC`], ans:1,
+  opts:[`\(\triangle AOB\) = \(\triangle DOC\) theo trường hợp cạnh − góc − cạnh`, `\(\triangle AOB\) = \(\triangle DOC\) theo trường hợp cạnh − cạnh − cạnh`, `AB vuông góc với CD`, `O là trung điểm của AB`], ans:0,
+  why:`OA = OD, OB = OC và \(\widehat{AOB}\) = \(\widehat{DOC}\) là hai góc đối đỉnh.`},
+ {q:`Cho \(\triangle ABC\) có AB = AC. Lấy điểm M là trung điểm của BC. Vì sao \(\angle B\) = \(\angle C\)?`,
+  opts:[`Vì \(\triangle ABM\) = \(\triangle ACM\) theo góc − cạnh − góc`, `Vì \(\triangle ABM\) = \(\triangle ACM\) theo cạnh − cạnh − cạnh nên hai góc tương ứng B và C bằng nhau`, `Vì AM là đường cao nên B và C đều là góc vuông`, `Vì AB song song với AC`], ans:1,
   why:`AB = AC, BM = CM và AM chung nên hai tam giác bằng nhau theo cạnh − cạnh − cạnh.`},
  {q:`Cho hình chữ nhật ABCD với các đỉnh theo thứ tự A, B, C, D. Hai tam giác ABC và CDA bằng nhau theo trường hợp nào?`,
   opts:[`Cạnh huyền − cạnh góc vuông với cạnh huyền là AB`, `Không bằng nhau`, `Cạnh − cạnh − cạnh, vì AB = CD, BC = DA và AC là cạnh chung`, `Góc − góc − góc`], ans:2,
@@ -287,15 +288,15 @@ const BANK = [
  {q:`Cho hình vuông ABCD với các đỉnh theo thứ tự A, B, C, D. Đường chéo AC chia hình vuông thành hai tam giác ABC và CDA. Phát biểu nào đúng?`,
   opts:[`Hai tam giác không bằng nhau vì khác hướng`, `Hai tam giác chỉ bằng nhau khi cạnh hình vuông bằng 1 cm`, `Diện tích hai tam giác bằng nhau nhưng các cạnh tương ứng không bằng nhau`, `Hai tam giác bằng nhau vì AB = CD, BC = DA và AC là cạnh chung`], ans:3,
   why:`Ba cặp cạnh tương ứng bằng nhau nên hai tam giác bằng nhau theo cạnh − cạnh − cạnh.`},
- {q:`Cho △ABC và △DEF có AB = DE và ∠A = ∠D. Điều kiện nào sau đây giúp kết luận hai tam giác bằng nhau?`,
-  opts:[`AC = DF`, `BC = DE`, `∠A = 90°`, `AB song song với DE`], ans:0,
+ {q:`Cho \(\triangle ABC\) và \(\triangle DEF\) có AB = DE và \(\angle A\) = \(\angle D\). Điều kiện nào sau đây giúp kết luận hai tam giác bằng nhau?`,
+  opts:[`AC = DF`, `BC = DE`, `\(\angle A\) = \(90^{\circ}\)`, `AB song song với DE`], ans:0,
   why:`Khi AC = DF, ta có hai cạnh và góc xen giữa tương ứng bằng nhau.`},
- {q:`Cho AD là tia phân giác của ∠BAC, với D nằm trên BC. Biết AB = AC và ∠B = 65°. Số đo ∠BAD bằng bao nhiêu?`,
-  opts:[`65°`, `25°`, `50°`, `32,5°`], ans:1,
-  why:`△ABD = △ACD theo cạnh − góc − cạnh nên ∠C = ∠B = 65°; vậy ∠BAC = 50° và ∠BAD = 25°.`},
- {q:`Cho M là trung điểm của BC trong △ABC. Trên tia đối của tia MA lấy điểm D sao cho MA = MD. Biết AB = 9 cm. Độ dài CD bằng bao nhiêu?`,
+ {q:`Cho AD là tia phân giác của \(\widehat{BAC}\), với D nằm trên BC. Biết AB = AC và \(\angle B\) = \(65^{\circ}\). Số đo \(\widehat{BAD}\) bằng bao nhiêu?`,
+  opts:[`\(65^{\circ}\)`, `\(25^{\circ}\)`, `\(50^{\circ}\)`, `32,\(5^{\circ}\)`], ans:1,
+  why:`\(\triangle ABD\) = \(\triangle ACD\) theo cạnh − góc − cạnh nên \(\angle C\) = \(\angle B\) = \(65^{\circ}\); vậy \(\widehat{BAC}\) = \(50^{\circ}\) và \(\widehat{BAD}\) = \(25^{\circ}\).`},
+ {q:`Cho M là trung điểm của BC trong \(\triangle ABC\). Trên tia đối của tia MA lấy điểm D sao cho MA = MD. Biết AB = 9 cm. Độ dài CD bằng bao nhiêu?`,
   opts:[`4,5 cm`, `18 cm`, `9 cm`, `Không xác định được`], ans:2,
-  why:`△AMB = △DMC theo cạnh − góc − cạnh nên CD = AB = 9 cm.`},
+  why:`\(\triangle AMB\) = \(\triangle DMC\) theo cạnh − góc − cạnh nên CD = AB = 9 cm.`},
  {q:`Khẳng định nào sau đây sai?`,
   opts:[`Hai tam giác bằng nhau thì có diện tích bằng nhau`, `Hai tam giác bằng nhau thì có chu vi bằng nhau`, `Hai tam giác vuông có cạnh huyền và một góc nhọn tương ứng bằng nhau thì bằng nhau`, `Hai tam giác có diện tích bằng nhau thì luôn bằng nhau`], ans:3,
   why:`Diện tích bằng nhau không đảm bảo các cạnh và các góc tương ứng bằng nhau.`}
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

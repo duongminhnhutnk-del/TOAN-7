@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ghép cặp tỉ số — Toán 7 · Bài 21. Tính chất của dãy tỉ số bằng nhau</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,53 +208,53 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Cho x/2 = y/3 và x + y = 25. Giá trị của x là:`,
   opts:[`10`, `15`, `12`, `8`], ans:0,
-  why:`x/2 = (x+y)/(2+3) = <span class="frac"><span>25</span><span>5</span></span> = 5, nên x = 10.`},
+  why:`x/2 = (x+y)/(2+3) = \(\dfrac{25}{5}\) = 5, nên x = 10.`},
  {q:`Cho x/3 = y/5 và x + y = 40. Giá trị của x là:`,
   opts:[`25`, `15`, `18`, `12`], ans:1,
-  why:`x/3 = (x+y)/(3+5) = <span class="frac"><span>40</span><span>8</span></span> = 5, nên x = 15.`},
+  why:`x/3 = (x+y)/(3+5) = \(\dfrac{40}{8}\) = 5, nên x = 15.`},
  {q:`Cho x/4 = y/7 và x + y = 55. Giá trị của x là:`,
   opts:[`35`, `24`, `20`, `16`], ans:2,
-  why:`x/4 = (x+y)/(4+7) = <span class="frac"><span>55</span><span>11</span></span> = 5, nên x = 20.`},
+  why:`x/4 = (x+y)/(4+7) = \(\dfrac{55}{11}\) = 5, nên x = 20.`},
  {q:`Cho x/5 = y/9 và x + y = 70. Giá trị của x là:`,
   opts:[`45`, `30`, `20`, `25`], ans:3,
-  why:`x/5 = (x+y)/(5+9) = <span class="frac"><span>70</span><span>14</span></span> = 5, nên x = 25.`},
+  why:`x/5 = (x+y)/(5+9) = \(\dfrac{70}{14}\) = 5, nên x = 25.`},
  {q:`Cho x/7 = y/8 và x + y = 60. Giá trị của x là:`,
   opts:[`28`, `32`, `35`, `21`], ans:0,
-  why:`x/7 = (x+y)/(7+8) = <span class="frac"><span>60</span><span>15</span></span> = 4, nên x = 28.`},
+  why:`x/7 = (x+y)/(7+8) = \(\dfrac{60}{15}\) = 4, nên x = 28.`},
  {q:`Cho x/5 = y/3 và x − y = 16. Giá trị của y là:`,
   opts:[`27`, `24`, `21`, `−8`], ans:1,
-  why:`y/3 = (x−y)/(5−3) = <span class="frac"><span>16</span><span>2</span></span> = 8, nên y = 24.`},
+  why:`y/3 = (x−y)/(5−3) = \(\dfrac{16}{2}\) = 8, nên y = 24.`},
  {q:`Cho x/7 = y/4 và x − y = 27. Giá trị của y là:`,
   opts:[`40`, `32`, `36`, `−9`], ans:2,
-  why:`y/4 = (x−y)/(7−4) = <span class="frac"><span>27</span><span>3</span></span> = 9, nên y = 36.`},
+  why:`y/4 = (x−y)/(7−4) = \(\dfrac{27}{3}\) = 9, nên y = 36.`},
  {q:`Cho x/9 = y/5 và x − y = 32. Giá trị của y là:`,
   opts:[`45`, `35`, `−8`, `40`], ans:3,
-  why:`y/5 = (x−y)/(9−5) = <span class="frac"><span>32</span><span>4</span></span> = 8, nên y = 40.`},
+  why:`y/5 = (x−y)/(9−5) = \(\dfrac{32}{4}\) = 8, nên y = 40.`},
  {q:`Cho x/8 = y/3 và x − y = 35. Giá trị của y là:`,
   opts:[`21`, `24`, `18`, `14`], ans:0,
-  why:`y/3 = (x−y)/(8−3) = <span class="frac"><span>35</span><span>5</span></span> = 7, nên y = 21.`},
+  why:`y/3 = (x−y)/(8−3) = \(\dfrac{35}{5}\) = 7, nên y = 21.`},
  {q:`Cho x/11 = y/6 và x − y = 40. Giá trị của y là:`,
   opts:[`54`, `48`, `42`, `−8`], ans:1,
-  why:`y/6 = (x−y)/(11−6) = <span class="frac"><span>40</span><span>5</span></span> = 8, nên y = 48.`},
+  why:`y/6 = (x−y)/(11−6) = \(\dfrac{40}{5}\) = 8, nên y = 48.`},
  {q:`Cho x/2 = y/3 = z/5 và x + y + z = 50. Giá trị của z là:`,
   opts:[`30`, `20`, `25`, `35`], ans:2,
-  why:`z/5 = (x+y+z)/(2+3+5) = <span class="frac"><span>50</span><span>10</span></span> = 5, nên z = 25.`},
+  why:`z/5 = (x+y+z)/(2+3+5) = \(\dfrac{50}{10}\) = 5, nên z = 25.`},
  {q:`Cho x/1 = y/4 = z/5 và x + y + z = 60. Giá trị của z là:`,
   opts:[`35`, `25`, `40`, `30`], ans:3,
-  why:`z/5 = (x+y+z)/(1+4+5) = <span class="frac"><span>60</span><span>10</span></span> = 6, nên z = 30.`},
+  why:`z/5 = (x+y+z)/(1+4+5) = \(\dfrac{60}{10}\) = 6, nên z = 30.`},
  {q:`Cho x/3 = y/5 = z/7 và x + y + z = 75. Giá trị của z là:`,
   opts:[`35`, `42`, `28`, `40`], ans:0,
-  why:`z/7 = (x+y+z)/(3+5+7) = <span class="frac"><span>75</span><span>15</span></span> = 5, nên z = 35.`},
+  why:`z/7 = (x+y+z)/(3+5+7) = \(\dfrac{75}{15}\) = 5, nên z = 35.`},
  {q:`Cho x/2 = y/5 = z/8 và x + y + z = 90. Giá trị của z là:`,
   opts:[`56`, `48`, `40`, `42`], ans:1,
-  why:`z/8 = (x+y+z)/(2+5+8) = <span class="frac"><span>90</span><span>15</span></span> = 6, nên z = 48.`},
+  why:`z/8 = (x+y+z)/(2+5+8) = \(\dfrac{90}{15}\) = 6, nên z = 48.`},
  {q:`Cho x/4 = y/6 = z/9 và x + y + z = 95. Giá trị của z là:`,
   opts:[`54`, `36`, `45`, `50`], ans:2,
-  why:`z/9 = (x+y+z)/(4+6+9) = <span class="frac"><span>95</span><span>19</span></span> = 5, nên z = 45.`},
+  why:`z/9 = (x+y+z)/(4+6+9) = \(\dfrac{95}{19}\) = 5, nên z = 45.`},
  {q:`Cho x/2 = y/3. Tỉ số (x + y)/(2 + 3) bằng:`,
   opts:[`x/3`, `y/2`, `(x + y)/6`, `x/2`], ans:3,
   why:`Theo tính chất dãy tỉ số bằng nhau, (x+y)/(2+3) = x/2 = y/3.`},
@@ -271,19 +272,19 @@ const BANK = [
   why:`Theo tính chất dãy tỉ số bằng nhau, (x+y)/(6+11) = x/6 = y/11.`},
  {q:`Chia 500 nghìn đồng cho hai bạn theo tỉ lệ 2 : 3. Bạn thứ nhất nhận được:`,
   opts:[`200 nghìn đồng`, `300 nghìn đồng`, `220 nghìn đồng`, `250 nghìn đồng`], ans:0,
-  why:`Phần của bạn thứ nhất là 500·2/(2+3) = 200 nghìn đồng.`},
+  why:`Phần của bạn thứ nhất là 500\(\cdot\)2/(2+3) = 200 nghìn đồng.`},
  {q:`Chia 1000 nghìn đồng cho hai bạn theo tỉ lệ 3 : 7. Bạn thứ nhất nhận được:`,
   opts:[`700 nghìn đồng`, `300 nghìn đồng`, `330 nghìn đồng`, `500 nghìn đồng`], ans:1,
-  why:`Phần của bạn thứ nhất là 1000·3/(3+7) = 300 nghìn đồng.`},
+  why:`Phần của bạn thứ nhất là 1000\(\cdot\)3/(3+7) = 300 nghìn đồng.`},
  {q:`Chia 800 nghìn đồng cho hai bạn theo tỉ lệ 4 : 6. Bạn thứ nhất nhận được:`,
   opts:[`480 nghìn đồng`, `360 nghìn đồng`, `320 nghìn đồng`, `400 nghìn đồng`], ans:2,
-  why:`Phần của bạn thứ nhất là 800·4/(4+6) = 320 nghìn đồng.`},
+  why:`Phần của bạn thứ nhất là 800\(\cdot\)4/(4+6) = 320 nghìn đồng.`},
  {q:`Chia 1300 nghìn đồng cho hai bạn theo tỉ lệ 5 : 8. Bạn thứ nhất nhận được:`,
   opts:[`800 nghìn đồng`, `550 nghìn đồng`, `650 nghìn đồng`, `500 nghìn đồng`], ans:3,
-  why:`Phần của bạn thứ nhất là 1300·5/(5+8) = 500 nghìn đồng.`},
+  why:`Phần của bạn thứ nhất là 1300\(\cdot\)5/(5+8) = 500 nghìn đồng.`},
  {q:`Chia 1600 nghìn đồng cho hai bạn theo tỉ lệ 7 : 9. Bạn thứ nhất nhận được:`,
   opts:[`700 nghìn đồng`, `900 nghìn đồng`, `770 nghìn đồng`, `800 nghìn đồng`], ans:0,
-  why:`Phần của bạn thứ nhất là 1600·7/(7+9) = 700 nghìn đồng.`},
+  why:`Phần của bạn thứ nhất là 1600\(\cdot\)7/(7+9) = 700 nghìn đồng.`},
  {q:`Cho x/2 = y/3 = z/4. Khẳng định nào sau đây đúng?`,
   opts:[`(x + y + z)/24 = x/2`, `(x + y + z)/9 = x/2`, `(x − y + z)/9 = x/2`, `(x + y + z)/5 = z/4`], ans:1,
   why:`Cộng các tử và các mẫu tương ứng: (x+y+z)/(2+3+4) = x/2.`},
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

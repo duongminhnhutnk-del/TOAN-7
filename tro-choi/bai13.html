@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lật thẻ ghép cặp — Toán 7 · Bài 13. Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,93 +208,93 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Hai tam giác được gọi là bằng nhau khi nào?`,
   opts:[`Các cạnh tương ứng bằng nhau và các góc tương ứng bằng nhau`, `Chỉ cần các cạnh tương ứng bằng nhau`, `Chỉ cần các góc tương ứng bằng nhau`, `Chỉ cần chu vi bằng nhau`], ans:0,
   why:`Hai tam giác bằng nhau khi các cạnh tương ứng bằng nhau và các góc tương ứng bằng nhau.`},
- {q:`Cho △ABC = △DEF. Cạnh tương ứng với cạnh AB là cạnh nào?`,
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\). Cạnh tương ứng với cạnh AB là cạnh nào?`,
   opts:[`EF`, `DE`, `DF`, `FD`], ans:1,
-  why:`Trong kí hiệu △ABC = △DEF, đỉnh A tương ứng D, B tương ứng E nên AB tương ứng DE.`},
- {q:`Cho △ABC = △DEF. Cạnh tương ứng với cạnh BC là cạnh nào?`,
+  why:`Trong kí hiệu \(\triangle ABC\) = \(\triangle DEF\), đỉnh A tương ứng D, B tương ứng E nên AB tương ứng DE.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\). Cạnh tương ứng với cạnh BC là cạnh nào?`,
   opts:[`DE`, `DF`, `EF`, `ED`], ans:2,
   why:`Đỉnh B tương ứng E, C tương ứng F nên BC tương ứng EF.`},
- {q:`Cho △ABC = △DEF. Góc tương ứng với ∠A là góc nào?`,
-  opts:[`∠E`, `∠F`, `∠B`, `∠D`], ans:3,
-  why:`Đỉnh A tương ứng với đỉnh D nên ∠A tương ứng ∠D.`},
- {q:`Cho △ABC = △DEF. Góc tương ứng với ∠C là góc nào?`,
-  opts:[`∠F`, `∠D`, `∠E`, `∠A`], ans:0,
-  why:`Đỉnh C tương ứng với đỉnh F nên ∠C tương ứng ∠F.`},
- {q:`Cho △ABC = △DEF và AB = 5 cm. Độ dài DE bằng bao nhiêu?`,
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\). Góc tương ứng với \(\angle A\) là góc nào?`,
+  opts:[`\(\angle E\)`, `\(\angle F\)`, `\(\angle B\)`, `\(\angle D\)`], ans:3,
+  why:`Đỉnh A tương ứng với đỉnh D nên \(\angle A\) tương ứng \(\angle D\).`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\). Góc tương ứng với \(\angle C\) là góc nào?`,
+  opts:[`\(\angle F\)`, `\(\angle D\)`, `\(\angle E\)`, `\(\angle A\)`], ans:0,
+  why:`Đỉnh C tương ứng với đỉnh F nên \(\angle C\) tương ứng \(\angle F\).`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\) và AB = 5 cm. Độ dài DE bằng bao nhiêu?`,
   opts:[`2,5 cm`, `5 cm`, `10 cm`, `Không xác định được`], ans:1,
   why:`AB và DE là hai cạnh tương ứng nên DE = AB = 5 cm.`},
- {q:`Cho △ABC = △DEF và ∠B = 60°. Số đo ∠E bằng bao nhiêu?`,
-  opts:[`30°`, `120°`, `60°`, `Không xác định được`], ans:2,
-  why:`∠B và ∠E là hai góc tương ứng nên ∠E = ∠B = 60°.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\) và \(\angle B\) = \(60^{\circ}\). Số đo \(\angle E\) bằng bao nhiêu?`,
+  opts:[`\(30^{\circ}\)`, `\(120^{\circ}\)`, `\(60^{\circ}\)`, `Không xác định được`], ans:2,
+  why:`\(\angle B\) và \(\angle E\) là hai góc tương ứng nên \(\angle E\) = \(\angle B\) = \(60^{\circ}\).`},
  {q:`Trường hợp bằng nhau cạnh – cạnh – cạnh (c.c.c) phát biểu thế nào?`,
   opts:[`Nếu hai cạnh của tam giác này bằng hai cạnh của tam giác kia thì hai tam giác đó bằng nhau`, `Nếu ba góc của tam giác này bằng ba góc của tam giác kia thì hai tam giác đó bằng nhau`, `Nếu chu vi hai tam giác bằng nhau thì hai tam giác đó bằng nhau`, `Nếu ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác đó bằng nhau`], ans:3,
   why:`Trường hợp c.c.c: ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác bằng nhau.`},
  {q:`Hai tam giác ABC và DEF có AB = DE, BC = EF, AC = DF. Kết luận đúng là gì?`,
-  opts:[`△ABC = △DEF (c.c.c)`, `△ABC = △DFE (c.c.c)`, `△ABC = △EFD (c.c.c)`, `Chưa kết luận được`], ans:0,
-  why:`Ba cặp cạnh tương ứng bằng nhau theo đúng thứ tự đỉnh A–D, B–E, C–F nên △ABC = △DEF theo c.c.c.`},
+  opts:[`\(\triangle ABC\) = \(\triangle DEF\) (c.c.c)`, `\(\triangle ABC\) = \(\triangle DFE\) (c.c.c)`, `\(\triangle ABC\) = \(\triangle EFD\) (c.c.c)`, `Chưa kết luận được`], ans:0,
+  why:`Ba cặp cạnh tương ứng bằng nhau theo đúng thứ tự đỉnh A–D, B–E, C–F nên \(\triangle ABC\) = \(\triangle DEF\) theo c.c.c.`},
  {q:`Hai tam giác ABC và DEF có AB = DF, BC = FE, AC = DE. Kí hiệu đúng là gì?`,
-  opts:[`△ABC = △DEF`, `△ABC = △DFE`, `△ABC = △EDF`, `△ABC = △FED`], ans:1,
-  why:`A tương ứng D, B tương ứng F, C tương ứng E nên △ABC = △DFE.`},
- {q:`Cho △ABC = △DEF, chu vi tam giác ABC bằng 18 cm. Chu vi tam giác DEF bằng bao nhiêu?`,
+  opts:[`\(\triangle ABC\) = \(\triangle DEF\)`, `\(\triangle ABC\) = \(\triangle DFE\)`, `\(\triangle ABC\) = \(\triangle EDF\)`, `\(\triangle ABC\) = \(\triangle FED\)`], ans:1,
+  why:`A tương ứng D, B tương ứng F, C tương ứng E nên \(\triangle ABC\) = \(\triangle DFE\).`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\), chu vi tam giác ABC bằng 18 cm. Chu vi tam giác DEF bằng bao nhiêu?`,
   opts:[`9 cm`, `36 cm`, `18 cm`, `Không xác định được`], ans:2,
   why:`Các cạnh tương ứng bằng nhau nên chu vi hai tam giác bằng nhau, bằng 18 cm.`},
- {q:`Cho △ABC = △DEF, AB = 3 cm, BC = 4 cm, AC = 5 cm. Độ dài EF bằng bao nhiêu?`,
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\), AB = 3 cm, BC = 4 cm, AC = 5 cm. Độ dài EF bằng bao nhiêu?`,
   opts:[`3 cm`, `5 cm`, `12 cm`, `4 cm`], ans:3,
   why:`EF tương ứng BC nên EF = BC = 4 cm.`},
- {q:`Cho △ABC = △DEF, ∠A = 50°, ∠B = 60°. Số đo ∠F bằng bao nhiêu?`,
-  opts:[`70°`, `50°`, `60°`, `110°`], ans:0,
-  why:`∠C = 180° − 50° − 60° = 70°, mà ∠F tương ứng ∠C nên ∠F = 70°.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\), \(\angle A\) = \(50^{\circ}\), \(\angle B\) = \(60^{\circ}\). Số đo \(\angle F\) bằng bao nhiêu?`,
+  opts:[`\(70^{\circ}\)`, `\(50^{\circ}\)`, `\(60^{\circ}\)`, `\(110^{\circ}\)`], ans:0,
+  why:`\(\angle C\) = \(180^{\circ}\) − \(50^{\circ}\) − \(60^{\circ}\) = \(70^{\circ}\), mà \(\angle F\) tương ứng \(\angle C\) nên \(\angle F\) = \(70^{\circ}\).`},
  {q:`Để chứng minh hai tam giác bằng nhau theo trường hợp c.c.c, cần chỉ ra điều gì?`,
   opts:[`Ba cặp góc tương ứng bằng nhau`, `Ba cặp cạnh tương ứng bằng nhau`, `Hai cặp cạnh và một cặp góc bằng nhau`, `Một cặp cạnh và hai cặp góc bằng nhau`], ans:1,
   why:`Trường hợp c.c.c yêu cầu ba cặp cạnh tương ứng bằng nhau.`},
  {q:`Tam giác ABC có AB = AC, M là trung điểm của BC. Hai tam giác ABM và ACM bằng nhau theo trường hợp nào?`,
-  opts:[`c.c.c, vì AB = AC, BM = CM, ∠B = ∠C`, `Không bằng nhau`, `c.c.c, vì AB = AC, BM = CM, AM là cạnh chung`, `c.c.c, vì AM = BC, BM = CM, AB = AC`], ans:2,
-  why:`AB = AC (giả thiết), BM = CM (M là trung điểm), AM chung nên △ABM = △ACM theo c.c.c.`},
+  opts:[`c.c.c, vì AB = AC, BM = CM, \(\angle B\) = \(\angle C\)`, `Không bằng nhau`, `c.c.c, vì AB = AC, BM = CM, AM là cạnh chung`, `c.c.c, vì AM = BC, BM = CM, AB = AC`], ans:2,
+  why:`AB = AC (giả thiết), BM = CM (M là trung điểm), AM chung nên \(\triangle ABM\) = \(\triangle ACM\) theo c.c.c.`},
  {q:`Hai tam giác ABC và BAD có AC = BD, BC = AD, AB là cạnh chung. Kết luận đúng là gì?`,
-  opts:[`△ABC = △ABD (c.c.c)`, `△ABC = △BDA (c.c.c)`, `Chưa kết luận được`, `△ABC = △BAD (c.c.c)`], ans:3,
-  why:`AB = BA, BC = AD, AC = BD nên △ABC = △BAD theo c.c.c, đúng thứ tự đỉnh tương ứng.`},
- {q:`Cho △PQR = △XYZ và QR = 7 cm. Độ dài YZ bằng bao nhiêu?`,
+  opts:[`\(\triangle ABC\) = \(\triangle ABD\) (c.c.c)`, `\(\triangle ABC\) = \(\triangle BDA\) (c.c.c)`, `Chưa kết luận được`, `\(\triangle ABC\) = \(\triangle BAD\) (c.c.c)`], ans:3,
+  why:`AB = BA, BC = AD, AC = BD nên \(\triangle ABC\) = \(\triangle BAD\) theo c.c.c, đúng thứ tự đỉnh tương ứng.`},
+ {q:`Cho \(\triangle PQR\) = \(\triangle XYZ\) và QR = 7 cm. Độ dài YZ bằng bao nhiêu?`,
   opts:[`7 cm`, `3,5 cm`, `14 cm`, `Không xác định được`], ans:0,
   why:`QR tương ứng YZ nên YZ = QR = 7 cm.`},
- {q:`Cho △PQR = △XYZ, ∠P = 40°, ∠Q = 80°. Số đo ∠Z bằng bao nhiêu?`,
-  opts:[`40°`, `60°`, `80°`, `120°`], ans:1,
-  why:`∠R = 180° − 40° − 80° = 60°, mà ∠Z tương ứng ∠R nên ∠Z = 60°.`},
- {q:`Cho △ABC = △DEF, AB = 6 cm, BC = 10 cm, CA = 8 cm. Độ dài DF bằng bao nhiêu?`,
+ {q:`Cho \(\triangle PQR\) = \(\triangle XYZ\), \(\angle P\) = \(40^{\circ}\), \(\angle Q\) = \(80^{\circ}\). Số đo \(\angle Z\) bằng bao nhiêu?`,
+  opts:[`\(40^{\circ}\)`, `\(60^{\circ}\)`, `\(80^{\circ}\)`, `\(120^{\circ}\)`], ans:1,
+  why:`\(\angle R\) = \(180^{\circ}\) − \(40^{\circ}\) − \(80^{\circ}\) = \(60^{\circ}\), mà \(\angle Z\) tương ứng \(\angle R\) nên \(\angle Z\) = \(60^{\circ}\).`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\), AB = 6 cm, BC = 10 cm, CA = 8 cm. Độ dài DF bằng bao nhiêu?`,
   opts:[`6 cm`, `10 cm`, `8 cm`, `24 cm`], ans:2,
   why:`DF tương ứng AC nên DF = CA = 8 cm.`},
  {q:`Hai tam giác ABC và MNP có AB = MN, BC = NP, AC = MP. Kí hiệu đúng là gì?`,
-  opts:[`△ABC = △MPN`, `△ABC = △NMP`, `△ABC = △PNM`, `△ABC = △MNP`], ans:3,
-  why:`A tương ứng M, B tương ứng N, C tương ứng P nên △ABC = △MNP.`},
- {q:`Cho △ABC = △HIK và ∠I = 65°. Số đo ∠B bằng bao nhiêu?`,
-  opts:[`65°`, `25°`, `115°`, `Không xác định được`], ans:0,
-  why:`∠B tương ứng ∠I nên ∠B = 65°.`},
+  opts:[`\(\triangle ABC\) = \(\triangle MPN\)`, `\(\triangle ABC\) = \(\triangle NMP\)`, `\(\triangle ABC\) = \(\triangle PNM\)`, `\(\triangle ABC\) = \(\triangle MNP\)`], ans:3,
+  why:`A tương ứng M, B tương ứng N, C tương ứng P nên \(\triangle ABC\) = \(\triangle MNP\).`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle HIK\) và \(\angle I\) = \(65^{\circ}\). Số đo \(\angle B\) bằng bao nhiêu?`,
+  opts:[`\(65^{\circ}\)`, `\(25^{\circ}\)`, `\(115^{\circ}\)`, `Không xác định được`], ans:0,
+  why:`\(\angle B\) tương ứng \(\angle I\) nên \(\angle B\) = \(65^{\circ}\).`},
  {q:`Tứ giác ABCD có AB = CD, AD = CB. Hai tam giác ABC và CDA bằng nhau theo trường hợp nào?`,
   opts:[`c.c.c, vì AB = CD, AD = CB, BD là cạnh chung`, `c.c.c, vì AB = CD, BC = DA, AC là cạnh chung`, `Không bằng nhau`, `c.c.c, vì AB = AD, CB = CD, AC là cạnh chung`], ans:1,
-  why:`AB = CD, BC = DA, AC chung nên △ABC = △CDA theo c.c.c.`},
- {q:`Cho △ABC = △DEF, DE = 4 cm, EF = 6 cm, DF = 7 cm. Chu vi tam giác ABC bằng bao nhiêu?`,
+  why:`AB = CD, BC = DA, AC chung nên \(\triangle ABC\) = \(\triangle CDA\) theo c.c.c.`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\), DE = 4 cm, EF = 6 cm, DF = 7 cm. Chu vi tam giác ABC bằng bao nhiêu?`,
   opts:[`15 cm`, `21 cm`, `17 cm`, `34 cm`], ans:2,
   why:`Chu vi bằng chu vi tam giác DEF: 4 + 6 + 7 = 17 cm.`},
  {q:`Hai tam giác ABC và HIK có AB = HI, BC = IK, AC = HK. Kí hiệu đúng là gì?`,
-  opts:[`△ABC = △HKI`, `△ABC = △IHK`, `△ABC = △KHI`, `△ABC = △HIK`], ans:3,
-  why:`A tương ứng H, B tương ứng I, C tương ứng K nên △ABC = △HIK.`},
- {q:`Cho △ABC = △DEF, ∠A = 45°, ∠E = 75°. Số đo ∠F bằng bao nhiêu?`,
-  opts:[`60°`, `45°`, `75°`, `120°`], ans:0,
-  why:`∠B = ∠E = 75° nên ∠C = 180° − 45° − 75° = 60°, mà ∠F tương ứng ∠C nên ∠F = 60°.`},
- {q:`Hai tam giác ABC và DEF đã có AB = DE, AC = DF. Cần thêm điều kiện nào để kết luận △ABC = △DEF theo c.c.c?`,
-  opts:[`∠A = ∠D`, `BC = EF`, `∠B = ∠E`, `Chu vi hai tam giác bằng nhau`], ans:1,
+  opts:[`\(\triangle ABC\) = \(\triangle HKI\)`, `\(\triangle ABC\) = \(\triangle IHK\)`, `\(\triangle ABC\) = \(\triangle KHI\)`, `\(\triangle ABC\) = \(\triangle HIK\)`], ans:3,
+  why:`A tương ứng H, B tương ứng I, C tương ứng K nên \(\triangle ABC\) = \(\triangle HIK\).`},
+ {q:`Cho \(\triangle ABC\) = \(\triangle DEF\), \(\angle A\) = \(45^{\circ}\), \(\angle E\) = \(75^{\circ}\). Số đo \(\angle F\) bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(45^{\circ}\)`, `\(75^{\circ}\)`, `\(120^{\circ}\)`], ans:0,
+  why:`\(\angle B\) = \(\angle E\) = \(75^{\circ}\) nên \(\angle C\) = \(180^{\circ}\) − \(45^{\circ}\) − \(75^{\circ}\) = \(60^{\circ}\), mà \(\angle F\) tương ứng \(\angle C\) nên \(\angle F\) = \(60^{\circ}\).`},
+ {q:`Hai tam giác ABC và DEF đã có AB = DE, AC = DF. Cần thêm điều kiện nào để kết luận \(\triangle ABC\) = \(\triangle DEF\) theo c.c.c?`,
+  opts:[`\(\angle A\) = \(\angle D\)`, `BC = EF`, `\(\angle B\) = \(\angle E\)`, `Chu vi hai tam giác bằng nhau`], ans:1,
   why:`Còn thiếu cặp cạnh tương ứng thứ ba: BC = EF.`},
- {q:`Hai tam giác ABC và DEF có AB = DE, BC = EF nhưng AC ≠ DF. Nhận xét đúng là gì?`,
-  opts:[`Vẫn kết luận được △ABC = △DEF theo c.c.c`, `Hai tam giác chắc chắn bằng nhau`, `Chưa đủ điều kiện để kết luận △ABC = △DEF theo c.c.c`, `Chỉ cần hai cặp cạnh bằng nhau là đủ theo c.c.c`], ans:2,
-  why:`Trường hợp c.c.c cần cả ba cặp cạnh tương ứng bằng nhau; ở đây AC ≠ DF nên chưa đủ điều kiện.`},
- {q:`Điểm O là trung điểm của AC và BD, AB = CD. Để chứng minh △AOB = △COD theo c.c.c, các cặp cạnh bằng nhau là gì?`,
+ {q:`Hai tam giác ABC và DEF có AB = DE, BC = EF nhưng AC \(\ne\) DF. Nhận xét đúng là gì?`,
+  opts:[`Vẫn kết luận được \(\triangle ABC\) = \(\triangle DEF\) theo c.c.c`, `Hai tam giác chắc chắn bằng nhau`, `Chưa đủ điều kiện để kết luận \(\triangle ABC\) = \(\triangle DEF\) theo c.c.c`, `Chỉ cần hai cặp cạnh bằng nhau là đủ theo c.c.c`], ans:2,
+  why:`Trường hợp c.c.c cần cả ba cặp cạnh tương ứng bằng nhau; ở đây AC \(\ne\) DF nên chưa đủ điều kiện.`},
+ {q:`Điểm O là trung điểm của AC và BD, AB = CD. Để chứng minh \(\triangle AOB\) = \(\triangle COD\) theo c.c.c, các cặp cạnh bằng nhau là gì?`,
   opts:[`OA = OB, OC = OD, AB = CD`, `OA = OC, AB = CD, AC = BD`, `OB = OD, AB = CD, AC = BD`, `OA = OC, OB = OD, AB = CD`], ans:3,
   why:`O là trung điểm của AC và BD nên OA = OC, OB = OD; cùng với AB = CD ta được ba cặp cạnh tương ứng bằng nhau.`},
- {q:`Cho △MNP = △QRS và MP = 8 cm. Độ dài QS bằng bao nhiêu?`,
+ {q:`Cho \(\triangle MNP\) = \(\triangle QRS\) và MP = 8 cm. Độ dài QS bằng bao nhiêu?`,
   opts:[`8 cm`, `4 cm`, `16 cm`, `Không xác định được`], ans:0,
   why:`MP tương ứng QS nên QS = MP = 8 cm.`},
  {q:`Hai khung tam giác có các cạnh lần lượt là 30 cm, 40 cm, 50 cm và 30 cm, 40 cm, 50 cm. Kết luận đúng là gì?`,
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đường đua song song — Toán 7 · Bài 9. Hai đường thẳng song song và dấu hiệu nhận biết</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,37 +208,37 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Đường thẳng c cắt hai đường thẳng song song a và b. Hai góc so le trong tạo thành có quan hệ gì?`,
   opts:[`Bù nhau`, `Phụ nhau`, `Bằng nhau`, `Góc này gấp đôi góc kia`], ans:2,
   why:`Khi hai đường thẳng song song bị cắt bởi một cát tuyến, hai góc so le trong bằng nhau.`},
  {q:`Đường thẳng c cắt hai đường thẳng song song a và b. Hai góc đồng vị tạo thành có quan hệ gì?`,
-  opts:[`Bù nhau`, `Bằng nhau`, `Phụ nhau`, `Có tổng bằng 90°`], ans:1,
+  opts:[`Bù nhau`, `Bằng nhau`, `Phụ nhau`, `Có tổng bằng \(90^{\circ}\)`], ans:1,
   why:`Hai góc đồng vị tạo bởi hai đường thẳng song song và một cát tuyến thì bằng nhau.`},
  {q:`Đường thẳng c cắt hai đường thẳng song song a và b. Hai góc trong cùng phía tạo thành có quan hệ gì?`,
-  opts:[`Bù nhau (tổng bằng 180°)`, `Bằng nhau`, `Phụ nhau`, `Có tổng bằng 90°`], ans:0,
+  opts:[`Bù nhau (tổng bằng \(180^{\circ}\))`, `Bằng nhau`, `Phụ nhau`, `Có tổng bằng \(90^{\circ}\)`], ans:0,
   why:`Hai góc trong cùng phía tạo bởi hai đường thẳng song song thì bù nhau.`},
  {q:`Dấu hiệu nào sau đây cho biết hai đường thẳng a và b song song với nhau?`,
   opts:[`Hai góc trong cùng phía bằng nhau`, `Hai góc so le trong bù nhau`, `Hai góc đồng vị bù nhau`, `Hai góc so le trong bằng nhau`], ans:3,
   why:`Nếu một cát tuyến tạo thành hai góc so le trong bằng nhau thì hai đường thẳng song song.`},
- {q:`a ∥ b, đường thẳng c cắt a và b tạo thành một cặp góc so le trong, một góc bằng 65°. Góc còn lại bằng bao nhiêu?`,
-  opts:[`115°`, `25°`, `65°`, `130°`], ans:2,
-  why:`Hai góc so le trong của hai đường thẳng song song bằng nhau nên góc còn lại bằng 65°.`},
- {q:`a ∥ b, đường thẳng c cắt a và b tạo thành một cặp góc đồng vị, một góc bằng 110°. Góc còn lại bằng bao nhiêu?`,
-  opts:[`110°`, `70°`, `20°`, `180°`], ans:0,
+ {q:`a \(\parallel\) b, đường thẳng c cắt a và b tạo thành một cặp góc so le trong, một góc bằng \(65^{\circ}\). Góc còn lại bằng bao nhiêu?`,
+  opts:[`\(115^{\circ}\)`, `\(25^{\circ}\)`, `\(65^{\circ}\)`, `\(130^{\circ}\)`], ans:2,
+  why:`Hai góc so le trong của hai đường thẳng song song bằng nhau nên góc còn lại bằng \(65^{\circ}\).`},
+ {q:`a \(\parallel\) b, đường thẳng c cắt a và b tạo thành một cặp góc đồng vị, một góc bằng \(110^{\circ}\). Góc còn lại bằng bao nhiêu?`,
+  opts:[`\(110^{\circ}\)`, `\(70^{\circ}\)`, `\(20^{\circ}\)`, `\(180^{\circ}\)`], ans:0,
   why:`Hai góc đồng vị của hai đường thẳng song song bằng nhau.`},
- {q:`a ∥ b, đường thẳng c cắt a và b tạo thành một cặp góc trong cùng phía, một góc bằng 70°. Góc còn lại bằng bao nhiêu?`,
-  opts:[`70°`, `110°`, `20°`, `180°`], ans:1,
-  why:`Hai góc trong cùng phía bù nhau: 180° − 70° = 110°.`},
+ {q:`a \(\parallel\) b, đường thẳng c cắt a và b tạo thành một cặp góc trong cùng phía, một góc bằng \(70^{\circ}\). Góc còn lại bằng bao nhiêu?`,
+  opts:[`\(70^{\circ}\)`, `\(110^{\circ}\)`, `\(20^{\circ}\)`, `\(180^{\circ}\)`], ans:1,
+  why:`Hai góc trong cùng phía bù nhau: \(180^{\circ}\) − \(70^{\circ}\) = \(110^{\circ}\).`},
  {q:`Qua một điểm nằm ngoài một đường thẳng, có bao nhiêu đường thẳng song song với đường thẳng đó?`,
   opts:[`Không có đường nào`, `Hai đường`, `Vô số đường`, `Đúng một đường`], ans:3,
   why:`Theo tiên đề Euclid, qua một điểm ngoài đường thẳng chỉ có đúng một đường thẳng song song với đường thẳng đó.`},
  {q:`Hai đường thẳng phân biệt a và b cùng vuông góc với đường thẳng c. Kết luận nào đúng?`,
-  opts:[`a ∥ b`, `a ⊥ b`, `a cắt b`, `a trùng với b`], ans:0,
+  opts:[`a \(\parallel\) b`, `a \(\perp\) b`, `a cắt b`, `a trùng với b`], ans:0,
   why:`Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song với nhau.`},
- {q:`Ba đường thẳng phân biệt a, b, c thỏa mãn a ∥ b và b ∥ c. Kết luận nào đúng?`,
-  opts:[`a ⊥ c`, `a cắt c`, `a ∥ c`, `a trùng với c`], ans:2,
+ {q:`Ba đường thẳng phân biệt a, b, c thỏa mãn a \(\parallel\) b và b \(\parallel\) c. Kết luận nào đúng?`,
+  opts:[`a \(\perp\) c`, `a cắt c`, `a \(\parallel\) c`, `a trùng với c`], ans:2,
   why:`Hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì song song với nhau.`},
  {q:`Khi vẽ đường thẳng qua điểm M song song với đường thẳng d bằng êke và thước thẳng, cách làm đúng là gì?`,
   opts:[`Đặt êke tùy ý rồi kẻ đường thẳng qua M`, `Đặt một cạnh góc vuông của êke trùng với d, đặt thước dọc cạnh còn lại, trượt êke theo thước đến khi cạnh đó qua M rồi kẻ đường thẳng`, `Chỉ dùng thước thẳng nối M với một điểm trên d`, `Vẽ đường thẳng qua M vuông góc với d`], ans:1,
@@ -245,20 +246,20 @@ const BANK = [
  {q:`Điều kiện nào sau đây không đủ để kết luận hai đường thẳng song song?`,
   opts:[`Hai góc so le trong bằng nhau`, `Hai góc đồng vị bằng nhau`, `Hai góc trong cùng phía bù nhau`, `Hai góc trong cùng phía bằng nhau`], ans:3,
   why:`Dấu hiệu đúng về góc trong cùng phía là chúng bù nhau, không phải bằng nhau.`},
- {q:`a ∥ b, một cặp góc đồng vị có số đo lần lượt là 2x + 10° và 70°. Giá trị của x là bao nhiêu độ?`,
-  opts:[`20°`, `25°`, `30°`, `40°`], ans:2,
-  why:`Hai góc đồng vị bằng nhau: 2x + 10° = 70° nên x = 30°.`},
- {q:`a ∥ b, một cặp góc so le trong có số đo lần lượt là 3x và 120°. Giá trị của x là bao nhiêu độ?`,
-  opts:[`40°`, `30°`, `60°`, `90°`], ans:0,
-  why:`Hai góc so le trong bằng nhau: 3x = 120° nên x = 40°.`},
- {q:`a ∥ b, một cặp góc trong cùng phía có số đo lần lượt là x + 30° và 2x. Giá trị của x là bao nhiêu độ?`,
-  opts:[`40°`, `45°`, `60°`, `50°`], ans:3,
-  why:`Hai góc trong cùng phía bù nhau: (x + 30°) + 2x = 180° nên x = 50°.`},
- {q:`a ∥ b, một cặp góc trong cùng phía có một góc bằng 125°. Góc còn lại bằng bao nhiêu?`,
-  opts:[`125°`, `55°`, `65°`, `35°`], ans:1,
-  why:`Góc còn lại bằng 180° − 125° = 55°.`},
- {q:`a ∥ b và đường thẳng c vuông góc với a. Quan hệ giữa c và b là gì?`,
-  opts:[`c ⊥ b`, `c ∥ b`, `c trùng với b`, `Không kết luận được`], ans:0,
+ {q:`a \(\parallel\) b, một cặp góc đồng vị có số đo lần lượt là 2x + \(10^{\circ}\) và \(70^{\circ}\). Giá trị của x là bao nhiêu độ?`,
+  opts:[`\(20^{\circ}\)`, `\(25^{\circ}\)`, `\(30^{\circ}\)`, `\(40^{\circ}\)`], ans:2,
+  why:`Hai góc đồng vị bằng nhau: 2x + \(10^{\circ}\) = \(70^{\circ}\) nên x = \(30^{\circ}\).`},
+ {q:`a \(\parallel\) b, một cặp góc so le trong có số đo lần lượt là 3x và \(120^{\circ}\). Giá trị của x là bao nhiêu độ?`,
+  opts:[`\(40^{\circ}\)`, `\(30^{\circ}\)`, `\(60^{\circ}\)`, `\(90^{\circ}\)`], ans:0,
+  why:`Hai góc so le trong bằng nhau: 3x = \(120^{\circ}\) nên x = \(40^{\circ}\).`},
+ {q:`a \(\parallel\) b, một cặp góc trong cùng phía có số đo lần lượt là x + \(30^{\circ}\) và 2x. Giá trị của x là bao nhiêu độ?`,
+  opts:[`\(40^{\circ}\)`, `\(45^{\circ}\)`, `\(60^{\circ}\)`, `\(50^{\circ}\)`], ans:3,
+  why:`Hai góc trong cùng phía bù nhau: (x + \(30^{\circ}\)) + 2x = \(180^{\circ}\) nên x = \(50^{\circ}\).`},
+ {q:`a \(\parallel\) b, một cặp góc trong cùng phía có một góc bằng \(125^{\circ}\). Góc còn lại bằng bao nhiêu?`,
+  opts:[`\(125^{\circ}\)`, `\(55^{\circ}\)`, `\(65^{\circ}\)`, `\(35^{\circ}\)`], ans:1,
+  why:`Góc còn lại bằng \(180^{\circ}\) − \(125^{\circ}\) = \(55^{\circ}\).`},
+ {q:`a \(\parallel\) b và đường thẳng c vuông góc với a. Quan hệ giữa c và b là gì?`,
+  opts:[`c \(\perp\) b`, `c \(\parallel\) b`, `c trùng với b`, `Không kết luận được`], ans:0,
   why:`Một đường thẳng vuông góc với một trong hai đường thẳng song song thì cũng vuông góc với đường thẳng còn lại.`},
  {q:`Một cát tuyến cắt hai đường thẳng song song tạo thành bao nhiêu cặp góc đồng vị?`,
   opts:[`2 cặp`, `3 cặp`, `4 cặp`, `8 cặp`], ans:2,
@@ -272,30 +273,30 @@ const BANK = [
  {q:`Hai góc đồng vị tạo bởi một cát tuyến cắt hai đường thẳng là hai góc như thế nào?`,
   opts:[`Nằm trong khoảng giữa hai đường thẳng và ở hai phía khác nhau của cát tuyến`, `Có chung một đỉnh`, `Ở cùng một phía của cát tuyến và cùng ở phía trên (hoặc cùng ở phía dưới) mỗi đường thẳng`, `Luôn bù nhau`], ans:2,
   why:`Hai góc đồng vị ở vị trí tương ứng giống nhau tại hai giao điểm.`},
- {q:`a ∥ b, cát tuyến c cắt a tạo thành góc ở phía trên đường thẳng a, bên phải cát tuyến bằng 60°. Góc ở phía trên đường thẳng b, bên phải cát tuyến bằng bao nhiêu?`,
-  opts:[`60°`, `120°`, `30°`, `180°`], ans:0,
-  why:`Hai góc đó đồng vị nên bằng nhau, cùng bằng 60°.`},
- {q:`a ∥ b, một góc so le trong bằng 48°. Góc kề bù với góc so le trong còn lại bằng bao nhiêu?`,
-  opts:[`48°`, `132°`, `42°`, `96°`], ans:1,
-  why:`Góc so le trong còn lại bằng 48°, góc kề bù với nó bằng 180° − 48° = 132°.`},
- {q:`a ∥ b, hai góc trong cùng phía có hiệu số đo là 40°. Góc lớn bằng bao nhiêu?`,
-  opts:[`70°`, `90°`, `100°`, `110°`], ans:3,
-  why:`Tổng hai góc là 180°, góc lớn bằng (180° + 40°)/2 = 110°.`},
+ {q:`a \(\parallel\) b, cát tuyến c cắt a tạo thành góc ở phía trên đường thẳng a, bên phải cát tuyến bằng \(60^{\circ}\). Góc ở phía trên đường thẳng b, bên phải cát tuyến bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(120^{\circ}\)`, `\(30^{\circ}\)`, `\(180^{\circ}\)`], ans:0,
+  why:`Hai góc đó đồng vị nên bằng nhau, cùng bằng \(60^{\circ}\).`},
+ {q:`a \(\parallel\) b, một góc so le trong bằng \(48^{\circ}\). Góc kề bù với góc so le trong còn lại bằng bao nhiêu?`,
+  opts:[`\(48^{\circ}\)`, `\(132^{\circ}\)`, `\(42^{\circ}\)`, `\(96^{\circ}\)`], ans:1,
+  why:`Góc so le trong còn lại bằng \(48^{\circ}\), góc kề bù với nó bằng \(180^{\circ}\) − \(48^{\circ}\) = \(132^{\circ}\).`},
+ {q:`a \(\parallel\) b, hai góc trong cùng phía có hiệu số đo là \(40^{\circ}\). Góc lớn bằng bao nhiêu?`,
+  opts:[`\(70^{\circ}\)`, `\(90^{\circ}\)`, `\(100^{\circ}\)`, `\(110^{\circ}\)`], ans:3,
+  why:`Tổng hai góc là \(180^{\circ}\), góc lớn bằng (\(180^{\circ}\) + \(40^{\circ}\))/2 = \(110^{\circ}\).`},
  {q:`Khẳng định nào sau đây đúng về hai đường thẳng cùng vuông góc với một đường thẳng thứ ba?`,
   opts:[`Hai đường thẳng phân biệt cùng vuông góc với một đường thẳng thứ ba thì song song với nhau`, `Hai đường thẳng cùng cắt một đường thẳng thứ ba thì song song với nhau`, `Hai góc trong cùng phía bằng nhau thì hai đường thẳng song song`, `Qua một điểm ngoài đường thẳng có hai đường thẳng song song với đường thẳng đó`], ans:0,
   why:`Đó là một dấu hiệu nhận biết hai đường thẳng song song.`},
- {q:`a ∥ b, một cặp góc đồng vị có số đo lần lượt là x − 10° và 80°. Giá trị của x là bao nhiêu độ?`,
-  opts:[`70°`, `80°`, `90°`, `100°`], ans:2,
-  why:`x − 10° = 80° nên x = 90°.`},
- {q:`a ∥ b, một cặp góc trong cùng phía có số đo lần lượt là 5x và 4x. Giá trị của x là bao nhiêu độ?`,
-  opts:[`10°`, `20°`, `30°`, `40°`], ans:1,
-  why:`5x + 4x = 180° nên 9x = 180°, x = 20°.`},
+ {q:`a \(\parallel\) b, một cặp góc đồng vị có số đo lần lượt là x − \(10^{\circ}\) và \(80^{\circ}\). Giá trị của x là bao nhiêu độ?`,
+  opts:[`\(70^{\circ}\)`, `\(80^{\circ}\)`, `\(90^{\circ}\)`, `\(100^{\circ}\)`], ans:2,
+  why:`x − \(10^{\circ}\) = \(80^{\circ}\) nên x = \(90^{\circ}\).`},
+ {q:`a \(\parallel\) b, một cặp góc trong cùng phía có số đo lần lượt là 5x và 4x. Giá trị của x là bao nhiêu độ?`,
+  opts:[`\(10^{\circ}\)`, `\(20^{\circ}\)`, `\(30^{\circ}\)`, `\(40^{\circ}\)`], ans:1,
+  why:`5x + 4x = \(180^{\circ}\) nên 9x = \(180^{\circ}\), x = \(20^{\circ}\).`},
  {q:`Để vẽ qua điểm M một đường thẳng song song với đường thẳng d bằng êke, điều quan trọng nhất khi trượt êke là gì?`,
-  opts:[`Trượt êke thật nhanh`, `Xoay êke một góc 90°`, `Nhấc êke lên khỏi mặt giấy`, `Giữ êke trượt dọc theo thước thẳng để hướng của cạnh êke không đổi`], ans:3,
+  opts:[`Trượt êke thật nhanh`, `Xoay êke một góc \(90^{\circ}\)`, `Nhấc êke lên khỏi mặt giấy`, `Giữ êke trượt dọc theo thước thẳng để hướng của cạnh êke không đổi`], ans:3,
   why:`Giữ hướng cạnh êke không đổi khi trượt sẽ cho đường thẳng song song với d.`},
- {q:`a ∥ b, hai góc trong cùng phía, góc lớn gấp đôi góc nhỏ. Góc nhỏ bằng bao nhiêu?`,
-  opts:[`45°`, `90°`, `60°`, `120°`], ans:2,
-  why:`Tổng hai góc là 180° gồm 3 phần bằng nhau nên góc nhỏ bằng 60°.`},
+ {q:`a \(\parallel\) b, hai góc trong cùng phía, góc lớn gấp đôi góc nhỏ. Góc nhỏ bằng bao nhiêu?`,
+  opts:[`\(45^{\circ}\)`, `\(90^{\circ}\)`, `\(60^{\circ}\)`, `\(120^{\circ}\)`], ans:2,
+  why:`Tổng hai góc là \(180^{\circ}\) gồm 3 phần bằng nhau nên góc nhỏ bằng \(60^{\circ}\).`},
  {q:`Khẳng định nào sau đây là đúng về dấu hiệu nhận biết hai đường thẳng song song?`,
   opts:[`Nếu hai góc trong cùng phía bù nhau thì hai đường thẳng song song`, `Nếu hai góc đồng vị bù nhau thì hai đường thẳng song song`, `Nếu hai góc so le trong bù nhau thì hai đường thẳng song song`, `Hai đường thẳng song song thì cắt nhau tại một điểm`], ans:0,
   why:`Hai góc trong cùng phía bù nhau là dấu hiệu nhận biết hai đường thẳng song song.`}
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

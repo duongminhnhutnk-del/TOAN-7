@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lật thẻ bí ẩn — Toán 7 · Bài 8. Góc ở vị trí đặc biệt. Tia phân giác của một góc</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,98 +208,98 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Hai góc kề bù có tổng số đo bằng bao nhiêu?`,
-  opts:[`90°`, `180°`, `270°`, `360°`], ans:1,
-  why:`Hai góc kề bù hợp thành một góc bẹt nên tổng số đo bằng 180°.`},
+  opts:[`\(90^{\circ}\)`, `\(180^{\circ}\)`, `\(270^{\circ}\)`, `\(360^{\circ}\)`], ans:1,
+  why:`Hai góc kề bù hợp thành một góc bẹt nên tổng số đo bằng \(180^{\circ}\).`},
  {q:`Hai góc đối đỉnh thì có số đo như thế nào với nhau?`,
-  opts:[`Bằng nhau`, `Bù nhau`, `Phụ nhau`, `Có tổng bằng 90°`], ans:0,
+  opts:[`Bằng nhau`, `Bù nhau`, `Phụ nhau`, `Có tổng bằng \(90^{\circ}\)`], ans:0,
   why:`Hai góc đối đỉnh thì bằng nhau.`},
- {q:`Tia Ot là tia phân giác của góc xOy. Biết ∠xOt = 35°, số đo ∠xOy bằng bao nhiêu?`,
-  opts:[`17,5°`, `35°`, `70°`, `105°`], ans:2,
-  why:`∠xOy = 2·∠xOt = 2·35° = 70°.`},
- {q:`Tia Ot là tia phân giác của góc xOy. Biết ∠xOy = 84°, số đo ∠xOt bằng bao nhiêu?`,
-  opts:[`21°`, `28°`, `84°`, `42°`], ans:3,
-  why:`∠xOt = ∠xOy/2 = 84°/2 = 42°.`},
- {q:`Hai góc AOB và BOC kề bù, ∠AOB = 65°. Số đo ∠BOC bằng bao nhiêu?`,
-  opts:[`115°`, `65°`, `25°`, `125°`], ans:0,
-  why:`∠BOC = 180° − 65° = 115°.`},
- {q:`Hai đường thẳng cắt nhau tạo thành một góc 48°. Góc đối đỉnh với góc đó có số đo bao nhiêu?`,
-  opts:[`42°`, `48°`, `132°`, `96°`], ans:1,
-  why:`Hai góc đối đỉnh bằng nhau nên góc cần tìm bằng 48°.`},
- {q:`Một góc có số đo 48°. Góc kề bù với góc đó có số đo bao nhiêu?`,
-  opts:[`48°`, `42°`, `132°`, `228°`], ans:2,
-  why:`Góc kề bù có số đo 180° − 48° = 132°.`},
+ {q:`Tia Ot là tia phân giác của góc xOy. Biết \(\widehat{xOt}\) = \(35^{\circ}\), số đo \(\widehat{xOy}\) bằng bao nhiêu?`,
+  opts:[`17,\(5^{\circ}\)`, `\(35^{\circ}\)`, `\(70^{\circ}\)`, `\(105^{\circ}\)`], ans:2,
+  why:`\(\widehat{xOy}\) = 2\(\cdot\)\(\widehat{xOt}\) = 2\(\cdot\)\(35^{\circ}\) = \(70^{\circ}\).`},
+ {q:`Tia Ot là tia phân giác của góc xOy. Biết \(\widehat{xOy}\) = \(84^{\circ}\), số đo \(\widehat{xOt}\) bằng bao nhiêu?`,
+  opts:[`\(21^{\circ}\)`, `\(28^{\circ}\)`, `\(84^{\circ}\)`, `\(42^{\circ}\)`], ans:3,
+  why:`\(\widehat{xOt}\) = \(\widehat{xOy}\)/2 = \(84^{\circ}\)/2 = \(42^{\circ}\).`},
+ {q:`Hai góc AOB và BOC kề bù, \(\widehat{AOB}\) = \(65^{\circ}\). Số đo \(\widehat{BOC}\) bằng bao nhiêu?`,
+  opts:[`\(115^{\circ}\)`, `\(65^{\circ}\)`, `\(25^{\circ}\)`, `\(125^{\circ}\)`], ans:0,
+  why:`\(\widehat{BOC}\) = \(180^{\circ}\) − \(65^{\circ}\) = \(115^{\circ}\).`},
+ {q:`Hai đường thẳng cắt nhau tạo thành một góc \(48^{\circ}\). Góc đối đỉnh với góc đó có số đo bao nhiêu?`,
+  opts:[`\(42^{\circ}\)`, `\(48^{\circ}\)`, `\(132^{\circ}\)`, `\(96^{\circ}\)`], ans:1,
+  why:`Hai góc đối đỉnh bằng nhau nên góc cần tìm bằng \(48^{\circ}\).`},
+ {q:`Một góc có số đo \(48^{\circ}\). Góc kề bù với góc đó có số đo bao nhiêu?`,
+  opts:[`\(48^{\circ}\)`, `\(42^{\circ}\)`, `\(132^{\circ}\)`, `\(228^{\circ}\)`], ans:2,
+  why:`Góc kề bù có số đo \(180^{\circ}\) − \(48^{\circ}\) = \(132^{\circ}\).`},
  {q:`Tia phân giác của một góc là tia nào sau đây?`,
-  opts:[`Tia nằm trong góc đó`, `Tia tạo với một cạnh của góc một góc 45°`, `Tia chia góc đó thành hai góc bù nhau`, `Tia nằm trong góc và chia góc đó thành hai góc bằng nhau`], ans:3,
+  opts:[`Tia nằm trong góc đó`, `Tia tạo với một cạnh của góc một góc \(45^{\circ}\)`, `Tia chia góc đó thành hai góc bù nhau`, `Tia nằm trong góc và chia góc đó thành hai góc bằng nhau`], ans:3,
   why:`Tia phân giác nằm trong góc và tạo với hai cạnh hai góc bằng nhau.`},
  {q:`Hai góc phụ nhau có tổng số đo bằng bao nhiêu?`,
-  opts:[`180°`, `90°`, `60°`, `45°`], ans:1,
-  why:`Hai góc phụ nhau có tổng số đo bằng 90°.`},
- {q:`∠xOy = 120°, tia Ot là tia phân giác của góc xOy, tia Ox&#x27; là tia đối của tia Ox. Số đo ∠x&#x27;Ot bằng bao nhiêu?`,
-  opts:[`60°`, `90°`, `120°`, `150°`], ans:2,
-  why:`∠xOt = 60°, góc x&#x27;Ot kề bù với góc xOt nên bằng 180° − 60° = 120°.`},
+  opts:[`\(180^{\circ}\)`, `\(90^{\circ}\)`, `\(60^{\circ}\)`, `\(45^{\circ}\)`], ans:1,
+  why:`Hai góc phụ nhau có tổng số đo bằng \(90^{\circ}\).`},
+ {q:`\(\widehat{xOy}\) = \(120^{\circ}\), tia Ot là tia phân giác của góc xOy, tia Ox&#x27; là tia đối của tia Ox. Số đo \(\widehat{x'O}\)t bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(90^{\circ}\)`, `\(120^{\circ}\)`, `\(150^{\circ}\)`], ans:2,
+  why:`\(\widehat{xOt}\) = \(60^{\circ}\), góc x&#x27;Ot kề bù với góc xOt nên bằng \(180^{\circ}\) − \(60^{\circ}\) = \(120^{\circ}\).`},
  {q:`Hai góc kề bù, góc lớn gấp đôi góc nhỏ. Góc nhỏ có số đo bao nhiêu?`,
-  opts:[`30°`, `45°`, `90°`, `60°`], ans:3,
-  why:`Tổng hai góc là 180°, gồm 3 phần bằng nhau nên góc nhỏ bằng 180°/3 = 60°.`},
- {q:`Hai góc kề bù có hiệu số đo là 30°. Góc lớn có số đo bao nhiêu?`,
-  opts:[`105°`, `75°`, `90°`, `115°`], ans:0,
-  why:`Góc lớn bằng (180° + 30°)/2 = 105°.`},
+  opts:[`\(30^{\circ}\)`, `\(45^{\circ}\)`, `\(90^{\circ}\)`, `\(60^{\circ}\)`], ans:3,
+  why:`Tổng hai góc là \(180^{\circ}\), gồm 3 phần bằng nhau nên góc nhỏ bằng \(180^{\circ}\)/3 = \(60^{\circ}\).`},
+ {q:`Hai góc kề bù có hiệu số đo là \(30^{\circ}\). Góc lớn có số đo bao nhiêu?`,
+  opts:[`\(105^{\circ}\)`, `\(75^{\circ}\)`, `\(90^{\circ}\)`, `\(115^{\circ}\)`], ans:0,
+  why:`Góc lớn bằng (\(180^{\circ}\) + \(30^{\circ}\))/2 = \(105^{\circ}\).`},
  {q:`Tia phân giác của một góc bẹt tạo thành hai góc, mỗi góc có số đo bao nhiêu?`,
-  opts:[`45°`, `60°`, `90°`, `180°`], ans:2,
-  why:`Mỗi góc bằng 180°/2 = 90°.`},
+  opts:[`\(45^{\circ}\)`, `\(60^{\circ}\)`, `\(90^{\circ}\)`, `\(180^{\circ}\)`], ans:2,
+  why:`Mỗi góc bằng \(180^{\circ}\)/2 = \(90^{\circ}\).`},
  {q:`Hai tia phân giác của hai góc kề bù tạo thành một góc có số đo bao nhiêu?`,
-  opts:[`45°`, `60°`, `180°`, `90°`], ans:3,
-  why:`Góc tạo thành bằng một nửa của 180°, tức là 90°.`},
+  opts:[`\(45^{\circ}\)`, `\(60^{\circ}\)`, `\(180^{\circ}\)`, `\(90^{\circ}\)`], ans:3,
+  why:`Góc tạo thành bằng một nửa của \(180^{\circ}\), tức là \(90^{\circ}\).`},
  {q:`Tia Ox&#x27; là tia đối của tia Ox, tia Oy không trùng với Ox và Ox&#x27;. Hai góc xOy và yOx&#x27; luôn là cặp góc nào?`,
   opts:[`Kề bù`, `Đối đỉnh`, `Phụ nhau`, `Bằng nhau`], ans:0,
   why:`Hai góc có cạnh chung Oy và hai cạnh còn lại là hai tia đối nhau nên kề bù.`},
  {q:`Hai đường thẳng AB và CD cắt nhau tại O. Góc AOC đối đỉnh với góc nào?`,
-  opts:[`∠AOD`, `∠BOD`, `∠COB`, `∠AOB`], ans:1,
-  why:`OA đối với OB và OC đối với OD nên ∠AOC đối đỉnh với ∠BOD.`},
- {q:`Tia Ot là tia phân giác của góc xOy, ∠xOt = 27,5°. Số đo ∠xOy bằng bao nhiêu?`,
-  opts:[`13,75°`, `27,5°`, `82,5°`, `55°`], ans:3,
-  why:`∠xOy = 2·27,5° = 55°.`},
+  opts:[`\(\widehat{AOD}\)`, `\(\widehat{BOD}\)`, `\(\widehat{COB}\)`, `\(\widehat{AOB}\)`], ans:1,
+  why:`OA đối với OB và OC đối với OD nên \(\widehat{AOC}\) đối đỉnh với \(\widehat{BOD}\).`},
+ {q:`Tia Ot là tia phân giác của góc xOy, \(\widehat{xOt}\) = 27,\(5^{\circ}\). Số đo \(\widehat{xOy}\) bằng bao nhiêu?`,
+  opts:[`13,\(75^{\circ}\)`, `27,\(5^{\circ}\)`, `82,\(5^{\circ}\)`, `\(55^{\circ}\)`], ans:3,
+  why:`\(\widehat{xOy}\) = 2\(\cdot\)27,\(5^{\circ}\) = \(55^{\circ}\).`},
  {q:`Tia phân giác của một góc vuông tạo thành hai góc, mỗi góc có số đo bao nhiêu?`,
-  opts:[`45°`, `90°`, `30°`, `60°`], ans:0,
-  why:`Mỗi góc bằng 90°/2 = 45°.`},
- {q:`Ba điểm A, O, C thẳng hàng, O nằm giữa A và C, ∠AOB = 38°. Số đo ∠BOC bằng bao nhiêu?`,
-  opts:[`52°`, `142°`, `38°`, `152°`], ans:1,
-  why:`Hai góc AOB và BOC kề bù nên ∠BOC = 180° − 38° = 142°.`},
- {q:`Hai góc đối đỉnh có số đo lần lượt là 3x và 75°. Giá trị của x là bao nhiêu độ?`,
-  opts:[`15°`, `20°`, `25°`, `75°`], ans:2,
-  why:`Hai góc đối đỉnh bằng nhau: 3x = 75° nên x = 25°.`},
- {q:`Hai góc kề bù có số đo lần lượt là x + 20° và 2x + 10°. Giá trị của x là bao nhiêu độ?`,
-  opts:[`50°`, `40°`, `60°`, `70°`], ans:0,
-  why:`(x + 20°) + (2x + 10°) = 180° nên 3x = 150°, x = 50°.`},
- {q:`∠xOy = 80°, tia Ot là tia phân giác của góc xOy, tia Oy&#x27; là tia đối của tia Oy. Số đo ∠tOy&#x27; bằng bao nhiêu?`,
-  opts:[`100°`, `140°`, `40°`, `120°`], ans:1,
-  why:`∠tOy = 40°, góc tOy&#x27; kề bù với góc tOy nên bằng 180° − 40° = 140°.`},
- {q:`Tia Oy nằm trong góc xOz, ∠xOy = 35°, ∠yOz = 55°. Tia Ot là tia phân giác của góc xOz. Số đo ∠yOt bằng bao nhiêu?`,
-  opts:[`5°`, `15°`, `10°`, `20°`], ans:2,
-  why:`∠xOz = 90° nên ∠xOt = 45°; do đó ∠yOt = 45° − 35° = 10°.`},
+  opts:[`\(45^{\circ}\)`, `\(90^{\circ}\)`, `\(30^{\circ}\)`, `\(60^{\circ}\)`], ans:0,
+  why:`Mỗi góc bằng \(90^{\circ}\)/2 = \(45^{\circ}\).`},
+ {q:`Ba điểm A, O, C thẳng hàng, O nằm giữa A và C, \(\widehat{AOB}\) = \(38^{\circ}\). Số đo \(\widehat{BOC}\) bằng bao nhiêu?`,
+  opts:[`\(52^{\circ}\)`, `\(142^{\circ}\)`, `\(38^{\circ}\)`, `\(152^{\circ}\)`], ans:1,
+  why:`Hai góc AOB và BOC kề bù nên \(\widehat{BOC}\) = \(180^{\circ}\) − \(38^{\circ}\) = \(142^{\circ}\).`},
+ {q:`Hai góc đối đỉnh có số đo lần lượt là 3x và \(75^{\circ}\). Giá trị của x là bao nhiêu độ?`,
+  opts:[`\(15^{\circ}\)`, `\(20^{\circ}\)`, `\(25^{\circ}\)`, `\(75^{\circ}\)`], ans:2,
+  why:`Hai góc đối đỉnh bằng nhau: 3x = \(75^{\circ}\) nên x = \(25^{\circ}\).`},
+ {q:`Hai góc kề bù có số đo lần lượt là x + \(20^{\circ}\) và 2x + \(10^{\circ}\). Giá trị của x là bao nhiêu độ?`,
+  opts:[`\(50^{\circ}\)`, `\(40^{\circ}\)`, `\(60^{\circ}\)`, `\(70^{\circ}\)`], ans:0,
+  why:`(x + \(20^{\circ}\)) + (2x + \(10^{\circ}\)) = \(180^{\circ}\) nên 3x = \(150^{\circ}\), x = \(50^{\circ}\).`},
+ {q:`\(\widehat{xOy}\) = \(80^{\circ}\), tia Ot là tia phân giác của góc xOy, tia Oy&#x27; là tia đối của tia Oy. Số đo \(\widehat{tOy}\)&#x27; bằng bao nhiêu?`,
+  opts:[`\(100^{\circ}\)`, `\(140^{\circ}\)`, `\(40^{\circ}\)`, `\(120^{\circ}\)`], ans:1,
+  why:`\(\widehat{tOy}\) = \(40^{\circ}\), góc tOy&#x27; kề bù với góc tOy nên bằng \(180^{\circ}\) − \(40^{\circ}\) = \(140^{\circ}\).`},
+ {q:`Tia Oy nằm trong góc xOz, \(\widehat{xOy}\) = \(35^{\circ}\), \(\widehat{yOz}\) = \(55^{\circ}\). Tia Ot là tia phân giác của góc xOz. Số đo \(\widehat{yOt}\) bằng bao nhiêu?`,
+  opts:[`\(5^{\circ}\)`, `\(15^{\circ}\)`, `\(10^{\circ}\)`, `\(20^{\circ}\)`], ans:2,
+  why:`\(\widehat{xOz}\) = \(90^{\circ}\) nên \(\widehat{xOt}\) = \(45^{\circ}\); do đó \(\widehat{yOt}\) = \(45^{\circ}\) − \(35^{\circ}\) = \(10^{\circ}\).`},
  {q:`Khẳng định nào sau đây đúng về góc đối đỉnh và tia phân giác?`,
-  opts:[`Hai góc bằng nhau luôn đối đỉnh`, `Hai góc kề nhau luôn bù nhau`, `Tia phân giác của một góc luôn tạo thành góc 45°`, `Hai góc đối đỉnh thì bằng nhau`], ans:3,
+  opts:[`Hai góc bằng nhau luôn đối đỉnh`, `Hai góc kề nhau luôn bù nhau`, `Tia phân giác của một góc luôn tạo thành góc \(45^{\circ}\)`, `Hai góc đối đỉnh thì bằng nhau`], ans:3,
   why:`Tính chất đúng là: hai góc đối đỉnh thì bằng nhau.`},
- {q:`Hai đường thẳng cắt nhau tạo thành một góc 125°. Tổng số đo của hai góc kề với góc đó bằng bao nhiêu?`,
-  opts:[`55°`, `110°`, `250°`, `180°`], ans:1,
-  why:`Mỗi góc kề bù với góc 125° bằng 55°, tổng hai góc bằng 110°.`},
- {q:`∠xOy = 64°, tia Ot là tia phân giác của góc xOy, tia Om là tia đối của tia Ot. Số đo ∠xOm bằng bao nhiêu?`,
-  opts:[`32°`, `116°`, `148°`, `128°`], ans:2,
-  why:`∠xOt = 32°, góc xOm kề bù với góc xOt nên bằng 180° − 32° = 148°.`},
+ {q:`Hai đường thẳng cắt nhau tạo thành một góc \(125^{\circ}\). Tổng số đo của hai góc kề với góc đó bằng bao nhiêu?`,
+  opts:[`\(55^{\circ}\)`, `\(110^{\circ}\)`, `\(250^{\circ}\)`, `\(180^{\circ}\)`], ans:1,
+  why:`Mỗi góc kề bù với góc \(125^{\circ}\) bằng \(55^{\circ}\), tổng hai góc bằng \(110^{\circ}\).`},
+ {q:`\(\widehat{xOy}\) = \(64^{\circ}\), tia Ot là tia phân giác của góc xOy, tia Om là tia đối của tia Ot. Số đo \(\widehat{xOm}\) bằng bao nhiêu?`,
+  opts:[`\(32^{\circ}\)`, `\(116^{\circ}\)`, `\(148^{\circ}\)`, `\(128^{\circ}\)`], ans:2,
+  why:`\(\widehat{xOt}\) = \(32^{\circ}\), góc xOm kề bù với góc xOt nên bằng \(180^{\circ}\) − \(32^{\circ}\) = \(148^{\circ}\).`},
  {q:`Hai góc kề bù có số đo tỉ lệ với 2 và 3. Góc lớn có số đo bao nhiêu?`,
-  opts:[`72°`, `90°`, `120°`, `108°`], ans:3,
-  why:`Tổng 180° gồm 5 phần, góc lớn chiếm 3 phần: 180°·<span class="frac"><span>3</span><span>5</span></span> = 108°.`},
- {q:`Góc B kề bù với góc A có số đo 47°, góc C đối đỉnh với góc B. Số đo góc C bằng bao nhiêu?`,
-  opts:[`133°`, `47°`, `43°`, `137°`], ans:0,
-  why:`∠B = 180° − 47° = 133° và ∠C = ∠B = 133°.`},
- {q:`∠xOy = 100°, tia Ot là tia phân giác của góc xOy, tia Oz nằm trong góc xOy và ∠xOz = 20°. Số đo ∠zOt bằng bao nhiêu?`,
-  opts:[`20°`, `40°`, `30°`, `70°`], ans:2,
-  why:`∠xOt = 50° nên ∠zOt = 50° − 20° = 30°.`},
- {q:`Hai góc AOB và BOC kề bù, ∠AOB = 70°. Tia Om, On lần lượt là tia phân giác của hai góc đó. Số đo ∠mOn bằng bao nhiêu?`,
-  opts:[`70°`, `90°`, `110°`, `55°`], ans:1,
-  why:`∠mOB = 35°, ∠BOn = 55° nên ∠mOn = 35° + 55° = 90°.`}
+  opts:[`\(72^{\circ}\)`, `\(90^{\circ}\)`, `\(120^{\circ}\)`, `\(108^{\circ}\)`], ans:3,
+  why:`Tổng \(180^{\circ}\) gồm 5 phần, góc lớn chiếm 3 phần: \(180^{\circ}\)\(\cdot\)\(\dfrac{3}{5}\) = \(108^{\circ}\).`},
+ {q:`Góc B kề bù với góc A có số đo \(47^{\circ}\), góc C đối đỉnh với góc B. Số đo góc C bằng bao nhiêu?`,
+  opts:[`\(133^{\circ}\)`, `\(47^{\circ}\)`, `\(43^{\circ}\)`, `\(137^{\circ}\)`], ans:0,
+  why:`\(\angle B\) = \(180^{\circ}\) − \(47^{\circ}\) = \(133^{\circ}\) và \(\angle C\) = \(\angle B\) = \(133^{\circ}\).`},
+ {q:`\(\widehat{xOy}\) = \(100^{\circ}\), tia Ot là tia phân giác của góc xOy, tia Oz nằm trong góc xOy và \(\widehat{xOz}\) = \(20^{\circ}\). Số đo \(\widehat{zOt}\) bằng bao nhiêu?`,
+  opts:[`\(20^{\circ}\)`, `\(40^{\circ}\)`, `\(30^{\circ}\)`, `\(70^{\circ}\)`], ans:2,
+  why:`\(\widehat{xOt}\) = \(50^{\circ}\) nên \(\widehat{zOt}\) = \(50^{\circ}\) − \(20^{\circ}\) = \(30^{\circ}\).`},
+ {q:`Hai góc AOB và BOC kề bù, \(\widehat{AOB}\) = \(70^{\circ}\). Tia Om, On lần lượt là tia phân giác của hai góc đó. Số đo \(\widehat{mOn}\) bằng bao nhiêu?`,
+  opts:[`\(70^{\circ}\)`, `\(90^{\circ}\)`, `\(110^{\circ}\)`, `\(55^{\circ}\)`], ans:1,
+  why:`\(\widehat{mOB}\) = \(35^{\circ}\), \(\widehat{BOn}\) = \(55^{\circ}\) nên \(\widehat{mOn}\) = \(35^{\circ}\) + \(55^{\circ}\) = \(90^{\circ}\).`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leo núi chinh phục — Toán 7 · Bài 26. Phép cộng và phép trừ đa thức một biến</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,77 +208,77 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
- {q:`Bậc của đa thức 3x⁴ − 2x + 5 là:`,
+ {q:`Bậc của đa thức 3\(x^{4}\) − 2x + 5 là:`,
   opts:[`4`, `1`, `3`, `5`], ans:0,
-  why:`Hạng tử có bậc cao nhất là 3x⁴ nên đa thức có bậc 4.`},
- {q:`Hệ số cao nhất của đa thức −2x³ + 5x² − x + 7 là:`,
+  why:`Hạng tử có bậc cao nhất là 3\(x^{4}\) nên đa thức có bậc 4.`},
+ {q:`Hệ số cao nhất của đa thức −2\(x^{3}\) + 5\(x^{2}\) − x + 7 là:`,
   opts:[`5`, `−2`, `−1`, `7`], ans:1,
-  why:`Hạng tử bậc cao nhất là −2x³, hệ số của nó là −2.`},
- {q:`Hệ số tự do của đa thức 4x² − 3x + 9 là:`,
+  why:`Hạng tử bậc cao nhất là −2\(x^{3}\), hệ số của nó là −2.`},
+ {q:`Hệ số tự do của đa thức 4\(x^{2}\) − 3x + 9 là:`,
   opts:[`4`, `−3`, `9`, `0`], ans:2,
   why:`Hệ số tự do là hạng tử không chứa x, tức là 9.`},
- {q:`Hệ số của x trong đa thức 2x³ − 6x + 1 là:`,
+ {q:`Hệ số của x trong đa thức 2\(x^{3}\) − 6x + 1 là:`,
   opts:[`2`, `1`, `6`, `−6`], ans:3,
   why:`Hạng tử chứa x là −6x nên hệ số của x là −6.`},
- {q:`Thu gọn đa thức 2x² + 3x − x² + 5 được:`,
-  opts:[`x² + 3x + 5`, `3x² + 3x + 5`, `x² + 8x + 5`, `x² + 3x − 5`], ans:0,
-  why:`2x² − x² = x², các hạng tử còn lại giữ nguyên.`},
- {q:`Kết quả của phép cộng (2x² + 3x − 1) + (x² − 5x + 4) là:`,
-  opts:[`3x² + 8x + 3`, `3x² − 2x + 3`, `x² − 2x + 3`, `3x² − 2x − 5`], ans:1,
-  why:`Cộng các hạng tử đồng dạng: 3x² − 2x + 3.`},
- {q:`Kết quả của phép trừ (4x² − 3x + 2) − (x² + 2x − 5) là:`,
-  opts:[`3x² − x − 3`, `5x² − 5x + 7`, `3x² − 5x + 7`, `3x² − 5x − 3`], ans:2,
-  why:`Đổi dấu đa thức trừ rồi cộng: 3x² − 5x + 7.`},
- {q:`Đa thức đối của đa thức 3x² − 4x + 6 là:`,
-  opts:[`3x² + 4x + 6`, `−3x² − 4x − 6`, `−3x² + 4x + 6`, `−3x² + 4x − 6`], ans:3,
+ {q:`Thu gọn đa thức 2\(x^{2}\) + 3x − \(x^{2}\) + 5 được:`,
+  opts:[`\(x^{2}\) + 3x + 5`, `3\(x^{2}\) + 3x + 5`, `\(x^{2}\) + 8x + 5`, `\(x^{2}\) + 3x − 5`], ans:0,
+  why:`2\(x^{2}\) − \(x^{2}\) = \(x^{2}\), các hạng tử còn lại giữ nguyên.`},
+ {q:`Kết quả của phép cộng (2\(x^{2}\) + 3x − 1) + (\(x^{2}\) − 5x + 4) là:`,
+  opts:[`3\(x^{2}\) + 8x + 3`, `3\(x^{2}\) − 2x + 3`, `\(x^{2}\) − 2x + 3`, `3\(x^{2}\) − 2x − 5`], ans:1,
+  why:`Cộng các hạng tử đồng dạng: 3\(x^{2}\) − 2x + 3.`},
+ {q:`Kết quả của phép trừ (4\(x^{2}\) − 3x + 2) − (\(x^{2}\) + 2x − 5) là:`,
+  opts:[`3\(x^{2}\) − x − 3`, `5\(x^{2}\) − 5x + 7`, `3\(x^{2}\) − 5x + 7`, `3\(x^{2}\) − 5x − 3`], ans:2,
+  why:`Đổi dấu đa thức trừ rồi cộng: 3\(x^{2}\) − 5x + 7.`},
+ {q:`Đa thức đối của đa thức 3\(x^{2}\) − 4x + 6 là:`,
+  opts:[`3\(x^{2}\) + 4x + 6`, `−3\(x^{2}\) − 4x − 6`, `−3\(x^{2}\) + 4x + 6`, `−3\(x^{2}\) + 4x − 6`], ans:3,
   why:`Đa thức đối có mọi hệ số đổi dấu.`},
- {q:`Giá trị của đa thức P(x) = x² − 3x + 2 tại x = 2 là:`,
+ {q:`Giá trị của đa thức P(x) = \(x^{2}\) − 3x + 2 tại x = 2 là:`,
   opts:[`0`, `2`, `4`, `−2`], ans:0,
   why:`P(2) = 4 − 6 + 2 = 0.`},
- {q:`Giá trị của đa thức P(x) = 2x² + x − 3 tại x = −1 là:`,
+ {q:`Giá trị của đa thức P(x) = 2\(x^{2}\) + x − 3 tại x = −1 là:`,
   opts:[`0`, `−2`, `−4`, `4`], ans:1,
   why:`P(−1) = 2 − 1 − 3 = −2.`},
- {q:`Sắp xếp đa thức 5 − 2x + 3x³ theo lũy thừa giảm dần của biến được:`,
-  opts:[`5 − 2x + 3x³`, `3x³ + 5 − 2x`, `3x³ − 2x + 5`, `−3x³ + 2x − 5`], ans:2,
-  why:`Thứ tự bậc giảm dần là x³, x rồi hạng tử tự do.`},
- {q:`Bậc của đa thức x³ − x³ + 2x² − 7 sau khi thu gọn là:`,
+ {q:`Sắp xếp đa thức 5 − 2x + 3\(x^{3}\) theo lũy thừa giảm dần của biến được:`,
+  opts:[`5 − 2x + 3\(x^{3}\)`, `3\(x^{3}\) + 5 − 2x`, `3\(x^{3}\) − 2x + 5`, `−3\(x^{3}\) + 2x − 5`], ans:2,
+  why:`Thứ tự bậc giảm dần là \(x^{3}\), x rồi hạng tử tự do.`},
+ {q:`Bậc của đa thức \(x^{3}\) − \(x^{3}\) + 2\(x^{2}\) − 7 sau khi thu gọn là:`,
   opts:[`3`, `1`, `0`, `2`], ans:3,
-  why:`Sau thu gọn đa thức là 2x² − 7, có bậc 2.`},
- {q:`Hệ số cao nhất của đa thức 5x² − 5x² + 3x − 8 sau khi thu gọn là:`,
+  why:`Sau thu gọn đa thức là 2\(x^{2}\) − 7, có bậc 2.`},
+ {q:`Hệ số cao nhất của đa thức 5\(x^{2}\) − 5\(x^{2}\) + 3x − 8 sau khi thu gọn là:`,
   opts:[`3`, `5`, `−5`, `−8`], ans:0,
   why:`Đa thức thu gọn là 3x − 8, hệ số cao nhất là 3.`},
- {q:`Cho P(x) = (a − 2)x³ + 4x² − 1. Giá trị của a để P(x) có bậc nhỏ hơn 3 là:`,
+ {q:`Cho P(x) = (a − 2)\(x^{3}\) + 4\(x^{2}\) − 1. Giá trị của a để P(x) có bậc nhỏ hơn 3 là:`,
   opts:[`0`, `2`, `4`, `−2`], ans:1,
   why:`Cần a − 2 = 0, tức là a = 2.`},
- {q:`Cho P(x) = 2x² − 3x + 1 và Q(x) = −x² + 5x − 4. Hệ số của x² trong P(x) + Q(x) là:`,
+ {q:`Cho P(x) = 2\(x^{2}\) − 3x + 1 và Q(x) = −\(x^{2}\) + 5x − 4. Hệ số của \(x^{2}\) trong P(x) + Q(x) là:`,
   opts:[`3`, `−1`, `1`, `2`], ans:2,
-  why:`Hệ số của x² trong tổng là 2 + (−1) = 1.`},
- {q:`Cho P(x) = 3x² + 2x − 5 và Q(x) = x² − x + 4. Hệ số tự do của P(x) − Q(x) là:`,
+  why:`Hệ số của \(x^{2}\) trong tổng là 2 + (−1) = 1.`},
+ {q:`Cho P(x) = 3\(x^{2}\) + 2x − 5 và Q(x) = \(x^{2}\) − x + 4. Hệ số tự do của P(x) − Q(x) là:`,
   opts:[`−1`, `9`, `1`, `−9`], ans:3,
   why:`Hệ số tự do của hiệu là −5 − 4 = −9.`},
- {q:`Tổng của ba đa thức x² + 2x, −3x + 5 và 2x² − 1 là:`,
-  opts:[`3x² − x + 4`, `3x² + 5x + 4`, `x² − x + 4`, `3x² − x + 6`], ans:0,
-  why:`Cộng các hạng tử đồng dạng được 3x² − x + 4.`},
- {q:`Kết quả của phép trừ (x² + 1) − (x² − 2x + 1) là:`,
-  opts:[`−2x`, `2x`, `2x² + 2x`, `0`], ans:1,
-  why:`x² và 1 triệt tiêu, còn lại 2x.`},
- {q:`Biết P(x) = x² − 4x + 3 và P(x) + Q(x) = 2x² − x + 5. Đa thức Q(x) là:`,
-  opts:[`3x² − 5x + 8`, `x² − 3x + 2`, `x² + 3x + 2`, `−x² + 3x − 2`], ans:2,
-  why:`Q(x) bằng tổng trừ P(x): x² + 3x + 2.`},
- {q:`Biết P(x) − Q(x) = 2x − 3 và Q(x) = x² + x + 1. Đa thức P(x) là:`,
-  opts:[`x² − x + 4`, `−x² + 3x − 2`, `x² + 3x + 2`, `x² + 3x − 2`], ans:3,
-  why:`P(x) = (2x − 3) + Q(x) = x² + 3x − 2.`},
- {q:`Cho P(x) = x³ − 2x² + 4x − 1. Giá trị P(1) là:`,
+ {q:`Tổng của ba đa thức \(x^{2}\) + 2x, −3x + 5 và 2\(x^{2}\) − 1 là:`,
+  opts:[`3\(x^{2}\) − x + 4`, `3\(x^{2}\) + 5x + 4`, `\(x^{2}\) − x + 4`, `3\(x^{2}\) − x + 6`], ans:0,
+  why:`Cộng các hạng tử đồng dạng được 3\(x^{2}\) − x + 4.`},
+ {q:`Kết quả của phép trừ (\(x^{2}\) + 1) − (\(x^{2}\) − 2x + 1) là:`,
+  opts:[`−2x`, `2x`, `2\(x^{2}\) + 2x`, `0`], ans:1,
+  why:`\(x^{2}\) và 1 triệt tiêu, còn lại 2x.`},
+ {q:`Biết P(x) = \(x^{2}\) − 4x + 3 và P(x) + Q(x) = 2\(x^{2}\) − x + 5. Đa thức Q(x) là:`,
+  opts:[`3\(x^{2}\) − 5x + 8`, `\(x^{2}\) − 3x + 2`, `\(x^{2}\) + 3x + 2`, `−\(x^{2}\) + 3x − 2`], ans:2,
+  why:`Q(x) bằng tổng trừ P(x): \(x^{2}\) + 3x + 2.`},
+ {q:`Biết P(x) − Q(x) = 2x − 3 và Q(x) = \(x^{2}\) + x + 1. Đa thức P(x) là:`,
+  opts:[`\(x^{2}\) − x + 4`, `−\(x^{2}\) + 3x − 2`, `\(x^{2}\) + 3x + 2`, `\(x^{2}\) + 3x − 2`], ans:3,
+  why:`P(x) = (2x − 3) + Q(x) = \(x^{2}\) + 3x − 2.`},
+ {q:`Cho P(x) = \(x^{3}\) − 2\(x^{2}\) + 4x − 1. Giá trị P(1) là:`,
   opts:[`2`, `0`, `4`, `−2`], ans:0,
   why:`P(1) = 1 − 2 + 4 − 1 = 2.`},
  {q:`Biểu thức nào sau đây là đa thức một biến x?`,
-  opts:[`2x + 3y`, `2x² − 3x + 1`, `1/x + 2`, `x² + √x`], ans:1,
+  opts:[`2x + 3y`, `2\(x^{2}\) − 3x + 1`, `1/x + 2`, `\(x^{2}\) + \(\sqrt{x}\)`], ans:1,
   why:`Đa thức một biến chỉ chứa biến x với số mũ nguyên không âm.`},
- {q:`Hạng tử đồng dạng với 3x² là:`,
-  opts:[`−5x³`, `−5x`, `−5x²`, `−5`], ans:2,
-  why:`Hạng tử đồng dạng có cùng phần biến x².`},
+ {q:`Hạng tử đồng dạng với 3\(x^{2}\) là:`,
+  opts:[`−5\(x^{3}\)`, `−5x`, `−5\(x^{2}\)`, `−5`], ans:2,
+  why:`Hạng tử đồng dạng có cùng phần biến \(x^{2}\).`},
  {q:`Thu gọn đa thức 4x − 7 + 2x + 3 được:`,
   opts:[`6x + 4`, `2x − 4`, `6x − 10`, `6x − 4`], ans:3,
   why:`4x + 2x = 6x và −7 + 3 = −4.`},
@@ -287,16 +288,16 @@ const BANK = [
  {q:`Đa thức 0 có bậc là:`,
   opts:[`0`, `Không có bậc`, `1`, `Vô hạn`], ans:1,
   why:`Theo quy ước, đa thức 0 không có bậc.`},
- {q:`Hệ số tự do của tổng (3x² − 2x + 6) + (−x² + 5x − 10) là:`,
+ {q:`Hệ số tự do của tổng (3\(x^{2}\) − 2x + 6) + (−\(x^{2}\) + 5x − 10) là:`,
   opts:[`4`, `16`, `−4`, `−16`], ans:2,
   why:`Hệ số tự do của tổng là 6 + (−10) = −4.`},
- {q:`Bậc của tổng (2x³ − x + 4) + (−2x³ + 3x² − 1) là:`,
+ {q:`Bậc của tổng (2\(x^{3}\) − x + 4) + (−2\(x^{3}\) + 3\(x^{2}\) − 1) là:`,
   opts:[`3`, `1`, `0`, `2`], ans:3,
-  why:`Tổng thu gọn là 3x² − x + 3, có bậc 2.`},
- {q:`Cho P(x) = ax² + 3x − 1 và Q(x) = −4x² + x + 5. Giá trị của a để P(x) + Q(x) không chứa hạng tử x² là:`,
+  why:`Tổng thu gọn là 3\(x^{2}\) − x + 3, có bậc 2.`},
+ {q:`Cho P(x) = a\(x^{2}\) + 3x − 1 và Q(x) = −4\(x^{2}\) + x + 5. Giá trị của a để P(x) + Q(x) không chứa hạng tử \(x^{2}\) là:`,
   opts:[`4`, `−4`, `0`, `3`], ans:0,
   why:`Cần a − 4 = 0 nên a = 4.`},
- {q:`Cho P(x) = x² − 2x + 3 và Q(x) = 2x² + x − 1. Giá trị của P(x) + Q(x) tại x = 3 là:`,
+ {q:`Cho P(x) = \(x^{2}\) − 2x + 3 và Q(x) = 2\(x^{2}\) + x − 1. Giá trị của P(x) + Q(x) tại x = 3 là:`,
   opts:[`20`, `26`, `24`, `30`], ans:1,
   why:`P(3) = 6 và Q(3) = 20 nên tổng bằng 26.`}
 ];
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

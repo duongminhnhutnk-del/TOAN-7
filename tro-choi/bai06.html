@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leo núi chinh phục — Toán 7 · Bài 6. Số vô tỉ. Căn bậc hai số học</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,98 +208,98 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Căn bậc hai số học của 16 là:`,
   opts:[`4`, `−4`, `5`, `3`], ans:0,
-  why:`√16 = 4 vì 4 ≥ 0 và 4² = 16.`},
+  why:`\(\sqrt{16}\) = 4 vì 4 \(\ge\) 0 và \(4^{2}\) = 16.`},
  {q:`Căn bậc hai số học của 25 là:`,
   opts:[`−5`, `5`, `6`, `4`], ans:1,
-  why:`√25 = 5 vì 5 ≥ 0 và 5² = 25.`},
+  why:`\(\sqrt{25}\) = 5 vì 5 \(\ge\) 0 và \(5^{2}\) = 25.`},
  {q:`Căn bậc hai số học của 49 là:`,
   opts:[`−7`, `8`, `7`, `6`], ans:2,
-  why:`√49 = 7 vì 7 ≥ 0 và 7² = 49.`},
+  why:`\(\sqrt{49}\) = 7 vì 7 \(\ge\) 0 và \(7^{2}\) = 49.`},
  {q:`Căn bậc hai số học của 81 là:`,
   opts:[`−9`, `10`, `8`, `9`], ans:3,
-  why:`√81 = 9 vì 9 ≥ 0 và 9² = 81.`},
+  why:`\(\sqrt{81}\) = 9 vì 9 \(\ge\) 0 và \(9^{2}\) = 81.`},
  {q:`Căn bậc hai số học của 100 là:`,
   opts:[`10`, `−10`, `11`, `9`], ans:0,
-  why:`√100 = 10 vì 10 ≥ 0 và 10² = 100.`},
+  why:`\(\sqrt{100}\) = 10 vì 10 \(\ge\) 0 và 1\(0^{2}\) = 100.`},
  {q:`Căn bậc hai số học của 144 là:`,
   opts:[`−12`, `12`, `13`, `11`], ans:1,
-  why:`√144 = 12 vì 12 ≥ 0 và 12² = 144.`},
- {q:`Giá trị của √(<span class="frac"><span>36</span><span>49</span></span>) là:`,
-  opts:[`−<span class="frac"><span>6</span><span>7</span></span>`, `<span class="frac"><span>37</span><span>35</span></span>`, `<span class="frac"><span>6</span><span>7</span></span>`, `<span class="frac"><span>23</span><span>35</span></span>`], ans:2,
-  why:`√(<span class="frac"><span>36</span><span>49</span></span>) = <span class="frac"><span>6</span><span>7</span></span> vì (<span class="frac"><span>6</span><span>7</span></span>)² = <span class="frac"><span>36</span><span>49</span></span> và <span class="frac"><span>6</span><span>7</span></span> ≥ 0.`},
- {q:`Giá trị của √0,25 là:`,
-  opts:[`−<span class="frac"><span>1</span><span>2</span></span>`, `<span class="frac"><span>7</span><span>10</span></span>`, `<span class="frac"><span>3</span><span>10</span></span>`, `0,5`], ans:3,
-  why:`√0,25 = 0,5 vì 0,5² = 0,25.`},
- {q:`Giá trị của √0 là:`,
-  opts:[`0`, `<span class="frac"><span>1</span><span>5</span></span>`, `−<span class="frac"><span>1</span><span>5</span></span>`, `1`], ans:0,
-  why:`√0 = 0.`},
- {q:`Giá trị của √1 là:`,
-  opts:[`−1`, `1`, `<span class="frac"><span>6</span><span>5</span></span>`, `<span class="frac"><span>4</span><span>5</span></span>`], ans:1,
-  why:`√1 = 1.`},
- {q:`Giá trị của −√9 là:`,
-  opts:[`3`, `−<span class="frac"><span>14</span><span>5</span></span>`, `−3`, `−<span class="frac"><span>16</span><span>5</span></span>`], ans:2,
-  why:`√9 = 3 nên −√9 = −3.`},
- {q:`Giá trị của √(<span class="frac"><span>4</span><span>25</span></span>) là:`,
-  opts:[`−<span class="frac"><span>2</span><span>5</span></span>`, `<span class="frac"><span>3</span><span>5</span></span>`, `<span class="frac"><span>1</span><span>5</span></span>`, `<span class="frac"><span>2</span><span>5</span></span>`], ans:3,
-  why:`√(<span class="frac"><span>4</span><span>25</span></span>) = <span class="frac"><span>2</span><span>5</span></span> vì (<span class="frac"><span>2</span><span>5</span></span>)² = <span class="frac"><span>4</span><span>25</span></span>.`},
+  why:`\(\sqrt{144}\) = 12 vì 12 \(\ge\) 0 và 1\(2^{2}\) = 144.`},
+ {q:`Giá trị của \(\sqrt{\(\dfrac{36}{49}\}\)) là:`,
+  opts:[`\(\dfrac{-6}{7}\)`, `\(\dfrac{37}{35}\)`, `\(\dfrac{6}{7}\)`, `\(\dfrac{23}{35}\)`], ans:2,
+  why:`\(\sqrt{\(\dfrac{36}{49}\}\)) = \(\dfrac{6}{7}\) vì (\(\dfrac{6}{7}\)\()^{2}\) = \(\dfrac{36}{49}\) và \(\dfrac{6}{7}\) \(\ge\) 0.`},
+ {q:`Giá trị của \(\sqrt{0,25}\) là:`,
+  opts:[`\(\dfrac{-1}{2}\)`, `\(\dfrac{7}{10}\)`, `\(\dfrac{3}{10}\)`, `0,5`], ans:3,
+  why:`\(\sqrt{0,25}\) = 0,5 vì 0,\(5^{2}\) = 0,25.`},
+ {q:`Giá trị của \(\sqrt{0}\) là:`,
+  opts:[`0`, `\(\dfrac{1}{5}\)`, `\(\dfrac{-1}{5}\)`, `1`], ans:0,
+  why:`\(\sqrt{0}\) = 0.`},
+ {q:`Giá trị của \(\sqrt{1}\) là:`,
+  opts:[`−1`, `1`, `\(\dfrac{6}{5}\)`, `\(\dfrac{4}{5}\)`], ans:1,
+  why:`\(\sqrt{1}\) = 1.`},
+ {q:`Giá trị của −\(\sqrt{9}\) là:`,
+  opts:[`3`, `\(\dfrac{-14}{5}\)`, `−3`, `\(\dfrac{-16}{5}\)`], ans:2,
+  why:`\(\sqrt{9}\) = 3 nên −\(\sqrt{9}\) = −3.`},
+ {q:`Giá trị của \(\sqrt{\(\dfrac{4}{25}\}\)) là:`,
+  opts:[`\(\dfrac{-2}{5}\)`, `\(\dfrac{3}{5}\)`, `\(\dfrac{1}{5}\)`, `\(\dfrac{2}{5}\)`], ans:3,
+  why:`\(\sqrt{\(\dfrac{4}{25}\}\)) = \(\dfrac{2}{5}\) vì (\(\dfrac{2}{5}\)\()^{2}\) = \(\dfrac{4}{25}\).`},
  {q:`Số nào sau đây là số vô tỉ?`,
-  opts:[`√2`, `√4`, `0,(3)`, `−<span class="frac"><span>5</span><span>7</span></span>`], ans:0,
-  why:`√2 viết dưới dạng thập phân là số vô hạn không tuần hoàn nên là số vô tỉ.`},
- {q:`Số π thuộc loại số nào?`,
+  opts:[`\(\sqrt{2}\)`, `\(\sqrt{4}\)`, `0,(3)`, `\(\dfrac{-5}{7}\)`], ans:0,
+  why:`\(\sqrt{2}\) viết dưới dạng thập phân là số vô hạn không tuần hoàn nên là số vô tỉ.`},
+ {q:`Số \(\pi\) thuộc loại số nào?`,
   opts:[`Số hữu tỉ`, `Số vô tỉ`, `Số nguyên`, `Số thập phân hữu hạn`], ans:1,
-  why:`π là số thập phân vô hạn không tuần hoàn nên là số vô tỉ; 3,14 và <span class="frac"><span>22</span><span>7</span></span> chỉ là giá trị gần đúng của π.`},
+  why:`\(\pi\) là số thập phân vô hạn không tuần hoàn nên là số vô tỉ; 3,14 và \(\dfrac{22}{7}\) chỉ là giá trị gần đúng của \(\pi\).`},
  {q:`Số nào sau đây không phải là số vô tỉ?`,
-  opts:[`√3`, `√5`, `√9`, `π`], ans:2,
-  why:`√9 = 3 là số hữu tỉ, không phải số vô tỉ.`},
+  opts:[`\(\sqrt{3}\)`, `\(\sqrt{5}\)`, `\(\sqrt{9}\)`, `\(\pi\)`], ans:2,
+  why:`\(\sqrt{9}\) = 3 là số hữu tỉ, không phải số vô tỉ.`},
  {q:`Căn bậc hai số học của một số a không âm là:`,
   opts:[`Số âm mà bình phương của nó bằng a`, `Một nửa của a`, `Số mà lập phương của nó bằng a`, `Số không âm mà bình phương của nó bằng a`], ans:3,
-  why:`Theo định nghĩa, √a là số không âm có bình phương bằng a.`},
- {q:`Nếu x² = 16 thì các giá trị của x là:`,
+  why:`Theo định nghĩa, \(\sqrt{a}\) là số không âm có bình phương bằng a.`},
+ {q:`Nếu \(x^{2}\) = 16 thì các giá trị của x là:`,
   opts:[`x = 4 hoặc x = −4`, `Chỉ x = 4`, `Chỉ x = −4`, `x = 8 hoặc x = −8`], ans:0,
-  why:`4² = 16 và (−4)² = 16 nên x = 4 hoặc x = −4.`},
+  why:`\(4^{2}\) = 16 và (−4\()^{2}\) = 16 nên x = 4 hoặc x = −4.`},
  {q:`Khẳng định nào sau đây đúng?`,
-  opts:[`√16 = −4`, `√16 = 4`, `√16 = ±4`, `√16 = 8`], ans:1,
-  why:`Căn bậc hai số học luôn không âm: √16 = 4.`},
- {q:`So sánh √5 và 2, khẳng định đúng là:`,
-  opts:[`√5 &lt; 2`, `√5 = 2`, `√5 &gt; 2`, `Không so sánh được`], ans:2,
-  why:`2 = √4 và 5 &gt; 4 nên √5 &gt; √4 = 2.`},
- {q:`So sánh √10 và 3, khẳng định đúng là:`,
-  opts:[`√10 &lt; 3`, `√10 = 3`, `Không so sánh được`, `√10 &gt; 3`], ans:3,
-  why:`3 = √9 và 10 &gt; 9 nên √10 &gt; 3.`},
- {q:`Số √7 nằm giữa hai số nguyên liên tiếp nào?`,
+  opts:[`\(\sqrt{16}\) = −4`, `\(\sqrt{16}\) = 4`, `\(\sqrt{16}\) = \(\pm\)4`, `\(\sqrt{16}\) = 8`], ans:1,
+  why:`Căn bậc hai số học luôn không âm: \(\sqrt{16}\) = 4.`},
+ {q:`So sánh \(\sqrt{5}\) và 2, khẳng định đúng là:`,
+  opts:[`\(\sqrt{5}\) &lt; 2`, `\(\sqrt{5}\) = 2`, `\(\sqrt{5}\) &gt; 2`, `Không so sánh được`], ans:2,
+  why:`2 = \(\sqrt{4}\) và 5 &gt; 4 nên \(\sqrt{5}\) &gt; \(\sqrt{4}\) = 2.`},
+ {q:`So sánh \(\sqrt{10}\) và 3, khẳng định đúng là:`,
+  opts:[`\(\sqrt{10}\) &lt; 3`, `\(\sqrt{10}\) = 3`, `Không so sánh được`, `\(\sqrt{10}\) &gt; 3`], ans:3,
+  why:`3 = \(\sqrt{9}\) và 10 &gt; 9 nên \(\sqrt{10}\) &gt; 3.`},
+ {q:`Số \(\sqrt{7}\) nằm giữa hai số nguyên liên tiếp nào?`,
   opts:[`2 và 3`, `1 và 2`, `3 và 4`, `6 và 7`], ans:0,
-  why:`2² = 4 &lt; 7 &lt; 9 = 3² nên 2 &lt; √7 &lt; 3.`},
- {q:`Một hình vuông có diện tích 49 cm². Độ dài cạnh của nó là:`,
+  why:`\(2^{2}\) = 4 &lt; 7 &lt; 9 = \(3^{2}\) nên 2 &lt; \(\sqrt{7}\) &lt; 3.`},
+ {q:`Một hình vuông có diện tích 49 c\(m^{2}\). Độ dài cạnh của nó là:`,
   opts:[`24,5 cm`, `7 cm`, `49 cm`, `14 cm`], ans:1,
-  why:`Cạnh hình vuông bằng √49 = 7 (cm).`},
- {q:`Một hình vuông có diện tích 2 m². Độ dài cạnh của nó là:`,
-  opts:[`2 m`, `1 m`, `√2 m`, `4 m`], ans:2,
-  why:`Cạnh hình vuông bằng căn bậc hai số học của diện tích: √2 (m).`},
- {q:`Giá trị gần đúng của √2 (làm tròn đến chữ số thập phân thứ hai) là:`,
+  why:`Cạnh hình vuông bằng \(\sqrt{49}\) = 7 (cm).`},
+ {q:`Một hình vuông có diện tích 2 \(m^{2}\). Độ dài cạnh của nó là:`,
+  opts:[`2 m`, `1 m`, `\(\sqrt{2}\) m`, `4 m`], ans:2,
+  why:`Cạnh hình vuông bằng căn bậc hai số học của diện tích: \(\sqrt{2}\) (m).`},
+ {q:`Giá trị gần đúng của \(\sqrt{2}\) (làm tròn đến chữ số thập phân thứ hai) là:`,
   opts:[`1,42`, `1,40`, `1,44`, `1,41`], ans:3,
-  why:`√2 = 1,4142… nên làm tròn đến chữ số thập phân thứ hai được 1,41.`},
+  why:`\(\sqrt{2}\) = 1,4142… nên làm tròn đến chữ số thập phân thứ hai được 1,41.`},
  {q:`Số thập phân vô hạn không tuần hoàn là:`,
   opts:[`Số vô tỉ`, `Số hữu tỉ`, `Số nguyên`, `Số tự nhiên`], ans:0,
   why:`Số vô tỉ được biểu diễn bởi số thập phân vô hạn không tuần hoàn.`},
  {q:`Tập hợp các số vô tỉ thường được kí hiệu là:`,
-  opts:[`ℚ`, `I`, `ℝ`, `ℤ`], ans:1,
+  opts:[`\(\mathbb{Q}\)`, `I`, `\(\mathbb{R}\)`, `\(\mathbb{Z}\)`], ans:1,
   why:`Tập hợp các số vô tỉ kí hiệu là I.`},
- {q:`Giá trị của (√5)² là:`,
-  opts:[`25`, `√25`, `5`, `10`], ans:2,
-  why:`(√5)² = 5 theo định nghĩa căn bậc hai số học.`},
+ {q:`Giá trị của (\(\sqrt{5}\)\()^{2}\) là:`,
+  opts:[`25`, `\(\sqrt{25}\)`, `5`, `10`], ans:2,
+  why:`(\(\sqrt{5}\)\()^{2}\) = 5 theo định nghĩa căn bậc hai số học.`},
  {q:`Số nào sau đây có căn bậc hai số học bằng 0,3?`,
   opts:[`0,9`, `0,03`, `0,6`, `0,09`], ans:3,
-  why:`0,3² = 0,09 nên √0,09 = 0,3.`},
- {q:`So sánh √3 và √5, khẳng định đúng là:`,
-  opts:[`√3 &lt; √5`, `√3 &gt; √5`, `√3 = √5`, `Không so sánh được`], ans:0,
-  why:`3 &lt; 5 nên √3 &lt; √5.`},
- {q:`Giá trị của √64 − √36 là:`,
+  why:`0,\(3^{2}\) = 0,09 nên \(\sqrt{0,09}\) = 0,3.`},
+ {q:`So sánh \(\sqrt{3}\) và \(\sqrt{5}\), khẳng định đúng là:`,
+  opts:[`\(\sqrt{3}\) &lt; \(\sqrt{5}\)`, `\(\sqrt{3}\) &gt; \(\sqrt{5}\)`, `\(\sqrt{3}\) = \(\sqrt{5}\)`, `Không so sánh được`], ans:0,
+  why:`3 &lt; 5 nên \(\sqrt{3}\) &lt; \(\sqrt{5}\).`},
+ {q:`Giá trị của \(\sqrt{64}\) − \(\sqrt{36}\) là:`,
   opts:[`28`, `2`, `14`, `−2`], ans:1,
-  why:`√64 = 8 và √36 = 6 nên √64 − √36 = 8 − 6 = 2.`}
+  why:`\(\sqrt{64}\) = 8 và \(\sqrt{36}\) = 6 nên \(\sqrt{64}\) − \(\sqrt{36}\) = 8 − 6 = 2.`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

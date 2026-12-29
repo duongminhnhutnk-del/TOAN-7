@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đua thuyền vượt sóng — Toán 7 · Bài 7. Tập hợp các số thực</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,50 +208,50 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Tập hợp các số thực được kí hiệu là:`,
-  opts:[`ℝ`, `ℚ`, `ℤ`, `ℕ`], ans:0,
-  why:`Tập hợp các số thực kí hiệu là ℝ.`},
+  opts:[`\(\mathbb{R}\)`, `\(\mathbb{Q}\)`, `\(\mathbb{Z}\)`, `\(\mathbb{N}\)`], ans:0,
+  why:`Tập hợp các số thực kí hiệu là \(\mathbb{R}\).`},
  {q:`Tập hợp số thực gồm:`,
   opts:[`Chỉ số hữu tỉ`, `Số hữu tỉ và số vô tỉ`, `Chỉ số vô tỉ`, `Chỉ số nguyên`], ans:1,
   why:`Mọi số hữu tỉ và số vô tỉ đều là số thực, và mọi số thực thuộc một trong hai loại đó.`},
- {q:`Khẳng định nào sau đây đúng về số √2?`,
-  opts:[`√2 ∈ ℚ`, `π ∈ ℚ`, `√2 ∈ ℝ`, `−3 ∉ ℝ`], ans:2,
-  why:`√2 là số vô tỉ nên thuộc tập hợp số thực ℝ.`},
+ {q:`Khẳng định nào sau đây đúng về số \(\sqrt{2}\)?`,
+  opts:[`\(\sqrt{2}\) \(\in\) \(\mathbb{Q}\)`, `\(\pi\) \(\in\) \(\mathbb{Q}\)`, `\(\sqrt{2}\) \(\in\) \(\mathbb{R}\)`, `−3 \(\notin\) \(\mathbb{R}\)`], ans:2,
+  why:`\(\sqrt{2}\) là số vô tỉ nên thuộc tập hợp số thực \(\mathbb{R}\).`},
  {q:`Khẳng định nào sau đây sai?`,
   opts:[`Mọi số hữu tỉ đều là số thực`, `Mọi số vô tỉ đều là số thực`, `Số 0 là số thực`, `Mọi số thực đều là số hữu tỉ`], ans:3,
-  why:`Số vô tỉ như √2 là số thực nhưng không phải số hữu tỉ.`},
- {q:`Trên trục số, điểm biểu diễn số −√2 nằm ở phía nào của điểm 0?`,
+  why:`Số vô tỉ như \(\sqrt{2}\) là số thực nhưng không phải số hữu tỉ.`},
+ {q:`Trên trục số, điểm biểu diễn số −\(\sqrt{2}\) nằm ở phía nào của điểm 0?`,
   opts:[`Bên trái điểm 0`, `Bên phải điểm 0`, `Trùng điểm 0`, `Không biểu diễn được`], ans:0,
-  why:`−√2 &lt; 0 nên điểm biểu diễn nằm bên trái điểm 0.`},
- {q:`Số đối của √5 là:`,
-  opts:[`√5`, `−√5`, `1/√5`, `−5`], ans:1,
-  why:`Số đối của √5 là −√5.`},
+  why:`−\(\sqrt{2}\) &lt; 0 nên điểm biểu diễn nằm bên trái điểm 0.`},
+ {q:`Số đối của \(\sqrt{5}\) là:`,
+  opts:[`\(\sqrt{5}\)`, `−\(\sqrt{5}\)`, `1/\(\sqrt{5}\)`, `−5`], ans:1,
+  why:`Số đối của \(\sqrt{5}\) là −\(\sqrt{5}\).`},
  {q:`Giá trị tuyệt đối của −3,5 là:`,
   opts:[`−3,5`, `0`, `3,5`, `7`], ans:2,
   why:`|−3,5| = 3,5.`},
- {q:`Giá trị tuyệt đối của √3 là:`,
-  opts:[`−√3`, `3`, `0`, `√3`], ans:3,
-  why:`√3 &gt; 0 nên |√3| = √3.`},
+ {q:`Giá trị tuyệt đối của \(\sqrt{3}\) là:`,
+  opts:[`−\(\sqrt{3}\)`, `3`, `0`, `\(\sqrt{3}\)`], ans:3,
+  why:`\(\sqrt{3}\) &gt; 0 nên |\(\sqrt{3}\)| = \(\sqrt{3}\).`},
  {q:`Giá trị tuyệt đối của 0 là:`,
   opts:[`0`, `1`, `−1`, `Không xác định`], ans:0,
   why:`|0| = 0.`},
  {q:`Nếu |x| = 5 thì x bằng:`,
   opts:[`Chỉ 5`, `5 hoặc −5`, `Chỉ −5`, `25`], ans:1,
   why:`Các số có giá trị tuyệt đối bằng 5 là 5 và −5.`},
- {q:`So sánh −√2 và −1, khẳng định đúng là:`,
-  opts:[`−√2 &gt; −1`, `−√2 = −1`, `−√2 &lt; −1`, `Không so sánh được`], ans:2,
-  why:`√2 &gt; 1 nên −√2 &lt; −1.`},
- {q:`So sánh π và 3,14, khẳng định đúng là:`,
-  opts:[`π &lt; 3,14`, `π = 3,14`, `Không so sánh được`, `π &gt; 3,14`], ans:3,
-  why:`π = 3,14159… &gt; 3,14.`},
- {q:`Sắp xếp các số −1; 0; √2; <span class="frac"><span>1</span><span>2</span></span> theo thứ tự tăng dần, ta được:`,
-  opts:[`−1; 0; <span class="frac"><span>1</span><span>2</span></span>; √2`, `0; −1; <span class="frac"><span>1</span><span>2</span></span>; √2`, `−1; <span class="frac"><span>1</span><span>2</span></span>; 0; √2`, `√2; <span class="frac"><span>1</span><span>2</span></span>; 0; −1`], ans:0,
-  why:`−1 &lt; 0 &lt; <span class="frac"><span>1</span><span>2</span></span> &lt; √2 (vì √2 ≈ 1,41).`},
+ {q:`So sánh −\(\sqrt{2}\) và −1, khẳng định đúng là:`,
+  opts:[`−\(\sqrt{2}\) &gt; −1`, `−\(\sqrt{2}\) = −1`, `−\(\sqrt{2}\) &lt; −1`, `Không so sánh được`], ans:2,
+  why:`\(\sqrt{2}\) &gt; 1 nên −\(\sqrt{2}\) &lt; −1.`},
+ {q:`So sánh \(\pi\) và 3,14, khẳng định đúng là:`,
+  opts:[`\(\pi\) &lt; 3,14`, `\(\pi\) = 3,14`, `Không so sánh được`, `\(\pi\) &gt; 3,14`], ans:3,
+  why:`\(\pi\) = 3,14159… &gt; 3,14.`},
+ {q:`Sắp xếp các số −1; 0; \(\sqrt{2}\); \(\dfrac{1}{2}\) theo thứ tự tăng dần, ta được:`,
+  opts:[`−1; 0; \(\dfrac{1}{2}\); \(\sqrt{2}\)`, `0; −1; \(\dfrac{1}{2}\); \(\sqrt{2}\)`, `−1; \(\dfrac{1}{2}\); 0; \(\sqrt{2}\)`, `\(\sqrt{2}\); \(\dfrac{1}{2}\); 0; −1`], ans:0,
+  why:`−1 &lt; 0 &lt; \(\dfrac{1}{2}\) &lt; \(\sqrt{2}\) (vì \(\sqrt{2}\) \(\approx\) 1,41).`},
  {q:`Số thực nào sau đây là số thực âm?`,
-  opts:[`√3`, `−√3`, `0`, `|−2|`], ans:1,
-  why:`−√3 &lt; 0 nên là số thực âm.`},
+  opts:[`\(\sqrt{3}\)`, `−\(\sqrt{3}\)`, `0`, `|−2|`], ans:1,
+  why:`−\(\sqrt{3}\) &lt; 0 nên là số thực âm.`},
  {q:`Khoảng cách từ điểm biểu diễn số −4 đến điểm 0 trên trục số là:`,
   opts:[`−4`, `0`, `4`, `8`], ans:2,
   why:`Khoảng cách bằng |−4| = 4.`},
@@ -258,8 +259,8 @@ const BANK = [
   opts:[`Chỉ số hữu tỉ mới biểu diễn được trên trục số`, `Chỉ số nguyên mới biểu diễn được trên trục số`, `Số vô tỉ không có điểm biểu diễn`, `Mỗi số thực được biểu diễn bởi một điểm trên trục số`], ans:3,
   why:`Mỗi số thực ứng với một điểm trên trục số và ngược lại.`},
  {q:`Số nào sau đây thuộc tập hợp số thực nhưng không thuộc tập hợp số hữu tỉ?`,
-  opts:[`√7`, `−<span class="frac"><span>2</span><span>3</span></span>`, `0,(5)`, `4`], ans:0,
-  why:`√7 là số vô tỉ nên thuộc ℝ nhưng không thuộc ℚ.`},
+  opts:[`\(\sqrt{7}\)`, `\(\dfrac{-2}{3}\)`, `0,(5)`, `4`], ans:0,
+  why:`\(\sqrt{7}\) là số vô tỉ nên thuộc \(\mathbb{R}\) nhưng không thuộc \(\mathbb{Q}\).`},
  {q:`Giá trị của biểu thức |−6| − |2| là:`,
   opts:[`−4`, `4`, `8`, `−8`], ans:1,
   why:`|−6| − |2| = 6 − 2 = 4.`},
@@ -273,20 +274,20 @@ const BANK = [
   opts:[`x = 0`, `x = 1`, `x = −1`, `Không có số nào`], ans:0,
   why:`Chỉ số 0 có giá trị tuyệt đối bằng 0.`},
  {q:`Trong các số sau, số nào lớn nhất?`,
-  opts:[`3`, `√10`, `π`, `3,1`], ans:1,
-  why:`√10 ≈ 3,16, lớn hơn π ≈ 3,14, 3,1 và 3.`},
+  opts:[`3`, `\(\sqrt{10}\)`, `\(\pi\)`, `3,1`], ans:1,
+  why:`\(\sqrt{10}\) \(\approx\) 3,16, lớn hơn \(\pi\) \(\approx\) 3,14, 3,1 và 3.`},
  {q:`Trong các số sau, số nào nhỏ nhất?`,
-  opts:[`−2`, `−1,5`, `−√5`, `0`], ans:2,
-  why:`−√5 ≈ −2,24, nhỏ hơn −2, −1,5 và 0.`},
- {q:`Điểm biểu diễn số √2 trên trục số nằm giữa hai điểm nào?`,
+  opts:[`−2`, `−1,5`, `−\(\sqrt{5}\)`, `0`], ans:2,
+  why:`−\(\sqrt{5}\) \(\approx\) −2,24, nhỏ hơn −2, −1,5 và 0.`},
+ {q:`Điểm biểu diễn số \(\sqrt{2}\) trên trục số nằm giữa hai điểm nào?`,
   opts:[`0 và 1`, `2 và 3`, `1,5 và 2`, `1 và 2`], ans:3,
-  why:`1 &lt; √2 &lt; 2 vì 1² = 1 &lt; 2 &lt; 4 = 2².`},
+  why:`1 &lt; \(\sqrt{2}\) &lt; 2 vì \(1^{2}\) = 1 &lt; 2 &lt; 4 = \(2^{2}\).`},
  {q:`Khẳng định nào sau đây đúng về quan hệ giữa các tập hợp số?`,
-  opts:[`ℚ ⊂ ℝ`, `ℝ ⊂ ℚ`, `ℤ ⊂ I`, `ℕ ⊂ I`], ans:0,
-  why:`Mọi số hữu tỉ đều là số thực nên ℚ là tập con của ℝ.`},
- {q:`Số đối của −π là:`,
-  opts:[`−π`, `π`, `1/π`, `3,14`], ans:1,
-  why:`Số đối của −π là π.`},
+  opts:[`\(\mathbb{Q}\) \(\subset\) \(\mathbb{R}\)`, `\(\mathbb{R}\) \(\subset\) \(\mathbb{Q}\)`, `\(\mathbb{Z}\) \(\subset\) I`, `\(\mathbb{N}\) \(\subset\) I`], ans:0,
+  why:`Mọi số hữu tỉ đều là số thực nên \(\mathbb{Q}\) là tập con của \(\mathbb{R}\).`},
+ {q:`Số đối của −\(\pi\) là:`,
+  opts:[`−\(\pi\)`, `\(\pi\)`, `1/\(\pi\)`, `3,14`], ans:1,
+  why:`Số đối của −\(\pi\) là \(\pi\).`},
  {q:`Giá trị tuyệt đối của một số thực luôn là:`,
   opts:[`Số dương`, `Số âm`, `Số không âm`, `Số nguyên`], ans:2,
   why:`Giá trị tuyệt đối luôn lớn hơn hoặc bằng 0.`},
@@ -296,9 +297,9 @@ const BANK = [
  {q:`Một nhiệt kế chỉ −1,5 °C, sau đó nhiệt độ tăng 4 °C. Nhiệt độ mới là:`,
   opts:[`2,5 °C`, `−5,5 °C`, `5,5 °C`, `−2,5 °C`], ans:0,
   why:`Nhiệt độ mới: −1,5 + 4 = 2,5 (°C).`},
- {q:`Số thực nào sau đây nằm giữa √3 và 2?`,
-  opts:[`1,5`, `1,8`, `2,1`, `√5`], ans:1,
-  why:`√3 ≈ 1,73 &lt; 1,8 &lt; 2.`}
+ {q:`Số thực nào sau đây nằm giữa \(\sqrt{3}\) và 2?`,
+  opts:[`1,5`, `1,8`, `2,1`, `\(\sqrt{5}\)`], ans:1,
+  why:`\(\sqrt{3}\) \(\approx\) 1,73 &lt; 1,8 &lt; 2.`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

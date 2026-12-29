@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tên lửa vũ trụ — Toán 7 · Bài 3. Lũy thừa với số mũ tự nhiên của một số hữu tỉ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,98 +208,98 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
- {q:`Giá trị của (−<span class="frac"><span>2</span><span>3</span></span>)² là:`,
-  opts:[`<span class="frac"><span>4</span><span>9</span></span>`, `−<span class="frac"><span>4</span><span>9</span></span>`, `<span class="frac"><span>19</span><span>36</span></span>`, `<span class="frac"><span>13</span><span>36</span></span>`], ans:0,
-  why:`(−<span class="frac"><span>2</span><span>3</span></span>)² = <span class="frac"><span>4</span><span>9</span></span>.`},
- {q:`Giá trị của (−<span class="frac"><span>1</span><span>2</span></span>)³ là:`,
-  opts:[`<span class="frac"><span>1</span><span>8</span></span>`, `−<span class="frac"><span>1</span><span>8</span></span>`, `−<span class="frac"><span>1</span><span>24</span></span>`, `−<span class="frac"><span>5</span><span>24</span></span>`], ans:1,
-  why:`(−<span class="frac"><span>1</span><span>2</span></span>)³ = −<span class="frac"><span>1</span><span>8</span></span>.`},
- {q:`Giá trị của (<span class="frac"><span>3</span><span>5</span></span>)² là:`,
-  opts:[`−<span class="frac"><span>9</span><span>25</span></span>`, `<span class="frac"><span>133</span><span>300</span></span>`, `<span class="frac"><span>9</span><span>25</span></span>`, `<span class="frac"><span>83</span><span>300</span></span>`], ans:2,
-  why:`(<span class="frac"><span>3</span><span>5</span></span>)² = <span class="frac"><span>9</span><span>25</span></span>.`},
- {q:`Giá trị của (<span class="frac"><span>2</span><span>3</span></span>)³ là:`,
-  opts:[`−<span class="frac"><span>8</span><span>27</span></span>`, `<span class="frac"><span>41</span><span>108</span></span>`, `<span class="frac"><span>23</span><span>108</span></span>`, `<span class="frac"><span>8</span><span>27</span></span>`], ans:3,
-  why:`(<span class="frac"><span>2</span><span>3</span></span>)³ = <span class="frac"><span>8</span><span>27</span></span>.`},
- {q:`Giá trị của (−<span class="frac"><span>3</span><span>4</span></span>)² là:`,
-  opts:[`<span class="frac"><span>9</span><span>16</span></span>`, `−<span class="frac"><span>9</span><span>16</span></span>`, `<span class="frac"><span>31</span><span>48</span></span>`, `<span class="frac"><span>23</span><span>48</span></span>`], ans:0,
-  why:`(−<span class="frac"><span>3</span><span>4</span></span>)² = <span class="frac"><span>9</span><span>16</span></span>.`},
- {q:`Giá trị của (−5)² là:`,
+ {q:`Giá trị của (\(\dfrac{-2}{3}\)\()^{2}\) là:`,
+  opts:[`\(\dfrac{4}{9}\)`, `\(\dfrac{-4}{9}\)`, `\(\dfrac{19}{36}\)`, `\(\dfrac{13}{36}\)`], ans:0,
+  why:`(\(\dfrac{-2}{3}\)\()^{2}\) = \(\dfrac{4}{9}\).`},
+ {q:`Giá trị của (\(\dfrac{-1}{2}\)\()^{3}\) là:`,
+  opts:[`\(\dfrac{1}{8}\)`, `\(\dfrac{-1}{8}\)`, `\(\dfrac{-1}{24}\)`, `\(\dfrac{-5}{24}\)`], ans:1,
+  why:`(\(\dfrac{-1}{2}\)\()^{3}\) = \(\dfrac{-1}{8}\).`},
+ {q:`Giá trị của (\(\dfrac{3}{5}\)\()^{2}\) là:`,
+  opts:[`\(\dfrac{-9}{25}\)`, `\(\dfrac{133}{300}\)`, `\(\dfrac{9}{25}\)`, `\(\dfrac{83}{300}\)`], ans:2,
+  why:`(\(\dfrac{3}{5}\)\()^{2}\) = \(\dfrac{9}{25}\).`},
+ {q:`Giá trị của (\(\dfrac{2}{3}\)\()^{3}\) là:`,
+  opts:[`\(\dfrac{-8}{27}\)`, `\(\dfrac{41}{108}\)`, `\(\dfrac{23}{108}\)`, `\(\dfrac{8}{27}\)`], ans:3,
+  why:`(\(\dfrac{2}{3}\)\()^{3}\) = \(\dfrac{8}{27}\).`},
+ {q:`Giá trị của (\(\dfrac{-3}{4}\)\()^{2}\) là:`,
+  opts:[`\(\dfrac{9}{16}\)`, `\(\dfrac{-9}{16}\)`, `\(\dfrac{31}{48}\)`, `\(\dfrac{23}{48}\)`], ans:0,
+  why:`(\(\dfrac{-3}{4}\)\()^{2}\) = \(\dfrac{9}{16}\).`},
+ {q:`Giá trị của (−5\()^{2}\) là:`,
   opts:[`−25`, `25`, `30`, `20`], ans:1,
-  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: (−5)² = 25.`},
- {q:`Giá trị của (−3)³ là:`,
+  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: (−5\()^{2}\) = 25.`},
+ {q:`Giá trị của (−3\()^{3}\) là:`,
   opts:[`27`, `−22`, `−27`, `−32`], ans:2,
-  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: (−3)³ = −27.`},
- {q:`Giá trị của 2³ · 2² là:`,
+  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: (−3\()^{3}\) = −27.`},
+ {q:`Giá trị của \(2^{3}\) \(\cdot\) \(2^{2}\) là:`,
   opts:[`−32`, `38`, `26`, `32`], ans:3,
-  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: 2³ · 2² = 32.`},
- {q:`Giá trị của 3⁵ : 3³ là:`,
+  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: \(2^{3}\) \(\cdot\) \(2^{2}\) = 32.`},
+ {q:`Giá trị của \(3^{5}\) : \(3^{3}\) là:`,
   opts:[`9`, `−9`, `10`, `8`], ans:0,
-  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: 3⁵ : 3³ = 9.`},
- {q:`Giá trị của (2³)² là:`,
+  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: \(3^{5}\) : \(3^{3}\) = 9.`},
+ {q:`Giá trị của (\(2^{3}\)\()^{2}\) là:`,
   opts:[`−64`, `64`, `76`, `52`], ans:1,
-  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: (2³)² = 64.`},
- {q:`Giá trị của 10³ là:`,
+  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: (\(2^{3}\)\()^{2}\) = 64.`},
+ {q:`Giá trị của 1\(0^{3}\) là:`,
   opts:[`−1000`, `1200`, `1000`, `800`], ans:2,
-  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: 10³ = 1000.`},
- {q:`Giá trị của 5¹ là:`,
+  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: 1\(0^{3}\) = 1000.`},
+ {q:`Giá trị của \(5^{1}\) là:`,
   opts:[`−5`, `6`, `4`, `5`], ans:3,
-  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: 5¹ = 5.`},
- {q:`Giá trị của (−1)²⁰²⁵ là:`,
+  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: \(5^{1}\) = 5.`},
+ {q:`Giá trị của (−1\()^{2025}\) là:`,
   opts:[`−1`, `1`, `0`, `−2`], ans:0,
-  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: (−1)²⁰²⁵ = −1.`},
- {q:`Giá trị của (<span class="frac"><span>7</span><span>9</span></span>)⁰ là:`,
-  opts:[`0`, `1`, `<span class="frac"><span>7</span><span>9</span></span>`, `<span class="frac"><span>9</span><span>7</span></span>`], ans:1,
+  why:`Tính trực tiếp hoặc dùng quy tắc lũy thừa: (−1\()^{2025}\) = −1.`},
+ {q:`Giá trị của (\(\dfrac{7}{9}\)\()^{0}\) là:`,
+  opts:[`0`, `1`, `\(\dfrac{7}{9}\)`, `\(\dfrac{9}{7}\)`], ans:1,
   why:`Mọi số hữu tỉ khác 0 lũy thừa 0 đều bằng 1.`},
- {q:`Giá trị của (−0,5)² là:`,
+ {q:`Giá trị của (−0,5\()^{2}\) là:`,
   opts:[`−0,25`, `−1`, `0,25`, `1`], ans:2,
-  why:`(−0,5)² = (−0,5) · (−0,5) = 0,25.`},
- {q:`Với a là số hữu tỉ, m và n là số tự nhiên, aᵐ · aⁿ bằng:`,
-  opts:[`aᵐ·ⁿ`, `aᵐ⁻ⁿ`, `(a + a)ᵐ⁺ⁿ`, `aᵐ⁺ⁿ`], ans:3,
+  why:`(−0,5\()^{2}\) = (−0,5) \(\cdot\) (−0,5) = 0,25.`},
+ {q:`Với a là số hữu tỉ, m và n là số tự nhiên, \(a^{m}\) \(\cdot\) \(a^{n}\) bằng:`,
+  opts:[`\(a^{m}\)\(\cdot\)ⁿ`, `\(a^{m-n}\)`, `(a + a\()^{m+n}\)`, `\(a^{m+n}\)`], ans:3,
   why:`Nhân hai lũy thừa cùng cơ số: giữ nguyên cơ số, cộng các số mũ.`},
- {q:`Với a ≠ 0 và m ≥ n, aᵐ : aⁿ bằng:`,
-  opts:[`aᵐ⁻ⁿ`, `aᵐ⁺ⁿ`, `aᵐ·ⁿ`, `aⁿ⁻ᵐ`], ans:0,
+ {q:`Với a \(\ne\) 0 và m \(\ge\) n, \(a^{m}\) : \(a^{n}\) bằng:`,
+  opts:[`\(a^{m-n}\)`, `\(a^{m+n}\)`, `\(a^{m}\)\(\cdot\)ⁿ`, `\(a^{n-m}\)`], ans:0,
   why:`Chia hai lũy thừa cùng cơ số: giữ nguyên cơ số, trừ các số mũ.`},
- {q:`(aᵐ)ⁿ bằng:`,
-  opts:[`aᵐ⁺ⁿ`, `aᵐ·ⁿ`, `aᵐ⁻ⁿ`, `aᵐⁿ²`], ans:1,
+ {q:`(\(a^{m}\)\()^{n}\) bằng:`,
+  opts:[`\(a^{m+n}\)`, `\(a^{m}\)\(\cdot\)ⁿ`, `\(a^{m-n}\)`, `\(a^{mn2}\)`], ans:1,
   why:`Lũy thừa của lũy thừa: giữ nguyên cơ số, nhân các số mũ.`},
- {q:`(a · b)ⁿ bằng:`,
-  opts:[`aⁿ + bⁿ`, `a · bⁿ`, `aⁿ · bⁿ`, `(a + b)ⁿ`], ans:2,
+ {q:`(a \(\cdot\) b\()^{n}\) bằng:`,
+  opts:[`\(a^{n}\) + \(b^{n}\)`, `a \(\cdot\) \(b^{n}\)`, `\(a^{n}\) \(\cdot\) \(b^{n}\)`, `(a + b\()^{n}\)`], ans:2,
   why:`Lũy thừa của một tích bằng tích các lũy thừa.`},
- {q:`Với b ≠ 0, (a/b)ⁿ bằng:`,
-  opts:[`aⁿ/b`, `a/bⁿ`, `(a − b)ⁿ`, `aⁿ/bⁿ`], ans:3,
+ {q:`Với b \(\ne\) 0, (a/b\()^{n}\) bằng:`,
+  opts:[`\(a^{n}\)/b`, `a/\(b^{n}\)`, `(a − b\()^{n}\)`, `\(a^{n}\)/\(b^{n}\)`], ans:3,
   why:`Lũy thừa của một thương bằng thương các lũy thừa.`},
- {q:`Dấu của (−<span class="frac"><span>2</span><span>5</span></span>)³ là:`,
+ {q:`Dấu của (\(\dfrac{-2}{5}\)\()^{3}\) là:`,
   opts:[`Âm`, `Dương`, `Bằng 0`, `Không xác định`], ans:0,
   why:`Lũy thừa bậc lẻ của một số âm là một số âm.`},
- {q:`Dấu của (−<span class="frac"><span>2</span><span>5</span></span>)⁴ là:`,
+ {q:`Dấu của (\(\dfrac{-2}{5}\)\()^{4}\) là:`,
   opts:[`Âm`, `Dương`, `Bằng 0`, `Không xác định`], ans:1,
   why:`Lũy thừa bậc chẵn của một số âm là một số dương.`},
- {q:`Số nào sau đây bằng 2⁶?`,
+ {q:`Số nào sau đây bằng \(2^{6}\)?`,
   opts:[`12`, `36`, `64`, `128`], ans:2,
-  why:`2⁶ = 2 · 2 · 2 · 2 · 2 · 2 = 64.`},
+  why:`\(2^{6}\) = 2 \(\cdot\) 2 \(\cdot\) 2 \(\cdot\) 2 \(\cdot\) 2 \(\cdot\) 2 = 64.`},
  {q:`Viết 81 dưới dạng lũy thừa của 3, ta được:`,
-  opts:[`3³`, `4³`, `9²`, `3⁴`], ans:3,
-  why:`3⁴ = 81.`},
- {q:`So sánh 2³ và 3², khẳng định đúng là:`,
-  opts:[`2³ &lt; 3²`, `2³ &gt; 3²`, `2³ = 3²`, `Không so sánh được`], ans:0,
-  why:`2³ = 8 và 3² = 9 nên 2³ &lt; 3².`},
- {q:`Nếu 2ⁿ = 32 thì n bằng:`,
+  opts:[`\(3^{3}\)`, `\(4^{3}\)`, `\(9^{2}\)`, `\(3^{4}\)`], ans:3,
+  why:`\(3^{4}\) = 81.`},
+ {q:`So sánh \(2^{3}\) và \(3^{2}\), khẳng định đúng là:`,
+  opts:[`\(2^{3}\) &lt; \(3^{2}\)`, `\(2^{3}\) &gt; \(3^{2}\)`, `\(2^{3}\) = \(3^{2}\)`, `Không so sánh được`], ans:0,
+  why:`\(2^{3}\) = 8 và \(3^{2}\) = 9 nên \(2^{3}\) &lt; \(3^{2}\).`},
+ {q:`Nếu \(2^{n}\) = 32 thì n bằng:`,
   opts:[`4`, `5`, `6`, `16`], ans:1,
-  why:`2⁵ = 32 nên n = 5.`},
- {q:`Một hình vuông có cạnh <span class="frac"><span>3</span><span>5</span></span> m. Diện tích của nó là:`,
-  opts:[`<span class="frac"><span>6</span><span>5</span></span> m²`, `<span class="frac"><span>9</span><span>5</span></span> m²`, `<span class="frac"><span>9</span><span>25</span></span> m²`, `<span class="frac"><span>6</span><span>25</span></span> m²`], ans:2,
-  why:`Diện tích bằng (<span class="frac"><span>3</span><span>5</span></span>)² = <span class="frac"><span>9</span><span>25</span></span> (m²).`},
- {q:`Giá trị của 4² − 3² là:`,
+  why:`\(2^{5}\) = 32 nên n = 5.`},
+ {q:`Một hình vuông có cạnh \(\dfrac{3}{5}\) m. Diện tích của nó là:`,
+  opts:[`\(\dfrac{6}{5}\) \(m^{2}\)`, `\(\dfrac{9}{5}\) \(m^{2}\)`, `\(\dfrac{9}{25}\) \(m^{2}\)`, `\(\dfrac{6}{25}\) \(m^{2}\)`], ans:2,
+  why:`Diện tích bằng (\(\dfrac{3}{5}\)\()^{2}\) = \(\dfrac{9}{25}\) (\(m^{2}\)).`},
+ {q:`Giá trị của \(4^{2}\) − \(3^{2}\) là:`,
   opts:[`1`, `25`, `12`, `7`], ans:3,
-  why:`4² − 3² = 16 − 9 = 7.`},
- {q:`Giá trị của (−2)² · (−2)³ là:`,
+  why:`\(4^{2}\) − \(3^{2}\) = 16 − 9 = 7.`},
+ {q:`Giá trị của (−2\()^{2}\) \(\cdot\) (−2\()^{3}\) là:`,
   opts:[`−32`, `32`, `−64`, `64`], ans:0,
-  why:`(−2)² · (−2)³ = (−2)⁵ = −32.`},
- {q:`Giá trị của 2² · 3² là:`,
+  why:`(−2\()^{2}\) \(\cdot\) (−2\()^{3}\) = (−2\()^{5}\) = −32.`},
+ {q:`Giá trị của \(2^{2}\) \(\cdot\) \(3^{2}\) là:`,
   opts:[`12`, `36`, `24`, `72`], ans:1,
-  why:`2² · 3² = 4 · 9 = 36 (cũng bằng (2 · 3)² = 6²).`}
+  why:`\(2^{2}\) \(\cdot\) \(3^{2}\) = 4 \(\cdot\) 9 = 36 (cũng bằng (2 \(\cdot\) 3\()^{2}\) = \(6^{2}\)).`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

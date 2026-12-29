@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đua thuyền vượt sóng — Toán 7 · Bài 19. Biểu đồ đoạn thẳng</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,7 +208,7 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Biểu đồ đoạn thẳng thường được dùng để biểu diễn điều gì?`,
   opts:[`Tỉ lệ phần trăm của các thành phần trong toàn thể`, `Sự thay đổi của một đại lượng theo thời gian`, `Số lượng của các đối tượng không liên quan`, `Diện tích của các hình`], ans:1,
@@ -218,9 +219,9 @@ const BANK = [
  {q:`Trong biểu đồ đoạn thẳng, trục dọc thường biểu diễn điều gì?`,
   opts:[`Thời gian`, `Số thứ tự của điểm`, `Tên các tháng`, `Giá trị của đại lượng được theo dõi`], ans:3,
   why:`Trục dọc ghi giá trị của đại lượng, kèm đơn vị nếu có.`},
- {q:`Nhiệt độ các ngày là: thứ Hai 24°C, thứ Ba 26°C, thứ Tư 25°C, thứ Năm 28°C. Nhiệt độ tăng nhiều nhất trong khoảng nào?`,
+ {q:`Nhiệt độ các ngày là: thứ Hai \(24^{\circ}\)C, thứ Ba \(26^{\circ}\)C, thứ Tư \(25^{\circ}\)C, thứ Năm \(28^{\circ}\)C. Nhiệt độ tăng nhiều nhất trong khoảng nào?`,
   opts:[`Thứ Tư đến thứ Năm`, `Thứ Hai đến thứ Ba`, `Thứ Ba đến thứ Tư`, `Cả ba khoảng tăng bằng nhau`], ans:0,
-  why:`Thứ Tư đến thứ Năm tăng 28 − 25 = 3°C, nhiều nhất.`},
+  why:`Thứ Tư đến thứ Năm tăng 28 − 25 = \(3^{\circ}\)C, nhiều nhất.`},
  {q:`Số học sinh của một trường các năm là: 2021 có 820 học sinh, 2022 có 860 học sinh, 2023 có 845 học sinh, 2024 có 900 học sinh. Năm nào trường có nhiều học sinh nhất?`,
   opts:[`2021`, `2024`, `2022`, `2023`], ans:1,
   why:`Năm 2024 có 900 học sinh, nhiều nhất.`},
@@ -242,12 +243,12 @@ const BANK = [
  {q:`Các điểm trên biểu đồ là (2020; 50), (2021; 60), (2022; 55), (2023; 70). Từ năm 2020 đến năm 2023, đại lượng tăng bao nhiêu đơn vị?`,
   opts:[`10 đơn vị`, `15 đơn vị`, `25 đơn vị`, `20 đơn vị`], ans:3,
   why:`70 − 50 = 20 đơn vị.`},
- {q:`Nhiệt độ trong ngày là: 6 giờ 22°C, 9 giờ 26°C, 12 giờ 31°C, 15 giờ 30°C, 18 giờ 27°C. Nhiệt độ cao nhất vào lúc nào?`,
+ {q:`Nhiệt độ trong ngày là: 6 giờ \(22^{\circ}\)C, 9 giờ \(26^{\circ}\)C, 12 giờ \(31^{\circ}\)C, 15 giờ \(30^{\circ}\)C, 18 giờ \(27^{\circ}\)C. Nhiệt độ cao nhất vào lúc nào?`,
   opts:[`12 giờ`, `9 giờ`, `15 giờ`, `18 giờ`], ans:0,
-  why:`Nhiệt độ 31°C lúc 12 giờ là cao nhất.`},
- {q:`Nhiệt độ trong ngày là: 6 giờ 22°C, 9 giờ 26°C, 12 giờ 31°C, 15 giờ 30°C, 18 giờ 27°C. Chênh lệch giữa nhiệt độ cao nhất và thấp nhất là bao nhiêu?`,
-  opts:[`7°C`, `9°C`, `11°C`, `5°C`], ans:1,
-  why:`31°C − 22°C = 9°C.`},
+  why:`Nhiệt độ \(31^{\circ}\)C lúc 12 giờ là cao nhất.`},
+ {q:`Nhiệt độ trong ngày là: 6 giờ \(22^{\circ}\)C, 9 giờ \(26^{\circ}\)C, 12 giờ \(31^{\circ}\)C, 15 giờ \(30^{\circ}\)C, 18 giờ \(27^{\circ}\)C. Chênh lệch giữa nhiệt độ cao nhất và thấp nhất là bao nhiêu?`,
+  opts:[`\(7^{\circ}\)C`, `\(9^{\circ}\)C`, `\(11^{\circ}\)C`, `\(5^{\circ}\)C`], ans:1,
+  why:`\(31^{\circ}\)C − \(22^{\circ}\)C = \(9^{\circ}\)C.`},
  {q:`Số sách mượn ở thư viện là: tháng 1 có 120 lượt, tháng 2 có 150 lượt, tháng 3 có 150 lượt, tháng 4 có 180 lượt. Số lượt mượn sách không đổi trong khoảng nào?`,
   opts:[`Tháng 1 đến tháng 2`, `Tháng 3 đến tháng 4`, `Tháng 2 đến tháng 3`, `Không có khoảng nào`], ans:2,
   why:`Tháng 2 và tháng 3 cùng có 150 lượt mượn sách.`},
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

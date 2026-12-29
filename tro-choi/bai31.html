@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ghép hình tam giác — Toán 7 · Bài 31. Quan hệ giữa góc và cạnh đối diện trong một tam giác</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,7 +208,7 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Trong một tam giác, cạnh đối diện với góc lớn hơn là cạnh:`,
   opts:[`Lớn hơn`, `Nhỏ hơn`, `Bằng cạnh còn lại`, `Không so sánh được`], ans:0,
@@ -215,90 +216,90 @@ const BANK = [
  {q:`Trong một tam giác, góc đối diện với cạnh lớn hơn là góc:`,
   opts:[`Nhỏ hơn`, `Lớn hơn`, `Bằng góc còn lại`, `Luôn là góc vuông`], ans:1,
   why:`Cạnh lớn hơn đối diện với góc lớn hơn.`},
- {q:`Trong △ABC, cạnh đối diện với ∠A là:`,
+ {q:`Trong \(\triangle ABC\), cạnh đối diện với \(\angle A\) là:`,
   opts:[`AB`, `AC`, `BC`, `Không có cạnh đối diện`], ans:2,
   why:`Cạnh BC không chứa đỉnh A nên đối diện với góc A.`},
- {q:`Trong △ABC, góc đối diện với cạnh AB là:`,
-  opts:[`∠A`, `∠B`, `∠ABC`, `∠C`], ans:3,
+ {q:`Trong \(\triangle ABC\), góc đối diện với cạnh AB là:`,
+  opts:[`\(\angle A\)`, `\(\angle B\)`, `\(\widehat{ABC}\)`, `\(\angle C\)`], ans:3,
   why:`Cạnh AB đối diện với đỉnh C.`},
- {q:`Cho △ABC có ∠A = 80°, ∠B = 60°, ∠C = 40°. Cạnh lớn nhất là:`,
+ {q:`Cho \(\triangle ABC\) có \(\angle A\) = \(80^{\circ}\), \(\angle B\) = \(60^{\circ}\), \(\angle C\) = \(40^{\circ}\). Cạnh lớn nhất là:`,
   opts:[`BC`, `AB`, `AC`, `Ba cạnh bằng nhau`], ans:0,
   why:`Góc A lớn nhất nên cạnh đối diện BC lớn nhất.`},
- {q:`Cho △ABC có ∠A = 80°, ∠B = 60°, ∠C = 40°. Cạnh nhỏ nhất là:`,
+ {q:`Cho \(\triangle ABC\) có \(\angle A\) = \(80^{\circ}\), \(\angle B\) = \(60^{\circ}\), \(\angle C\) = \(40^{\circ}\). Cạnh nhỏ nhất là:`,
   opts:[`BC`, `AB`, `AC`, `Ba cạnh bằng nhau`], ans:1,
   why:`Góc C nhỏ nhất nên cạnh đối diện AB nhỏ nhất.`},
- {q:`Cho △ABC có AB = 5 cm, BC = 7 cm, CA = 6 cm. Góc lớn nhất là:`,
-  opts:[`∠B`, `∠C`, `∠A`, `Ba góc bằng nhau`], ans:2,
+ {q:`Cho \(\triangle ABC\) có AB = 5 cm, BC = 7 cm, CA = 6 cm. Góc lớn nhất là:`,
+  opts:[`\(\angle B\)`, `\(\angle C\)`, `\(\angle A\)`, `Ba góc bằng nhau`], ans:2,
   why:`Cạnh BC dài nhất và đối diện với góc A.`},
- {q:`Cho △ABC có AB = 5 cm, BC = 7 cm, CA = 6 cm. Góc nhỏ nhất là:`,
-  opts:[`∠A`, `∠B`, `Ba góc bằng nhau`, `∠C`], ans:3,
+ {q:`Cho \(\triangle ABC\) có AB = 5 cm, BC = 7 cm, CA = 6 cm. Góc nhỏ nhất là:`,
+  opts:[`\(\angle A\)`, `\(\angle B\)`, `Ba góc bằng nhau`, `\(\angle C\)`], ans:3,
   why:`Cạnh AB ngắn nhất và đối diện với góc C.`},
- {q:`Cho △ABC có ∠B &gt; ∠C. So sánh AB và AC, ta được:`,
+ {q:`Cho \(\triangle ABC\) có \(\angle B\) &gt; \(\angle C\). So sánh AB và AC, ta được:`,
   opts:[`AB &lt; AC`, `AB &gt; AC`, `AB = AC`, `Không so sánh được`], ans:0,
-  why:`∠B đối diện AC, ∠C đối diện AB; góc B lớn hơn nên AC lớn hơn AB.`},
- {q:`Cho △ABC có AB &gt; AC. So sánh ∠C và ∠B, ta được:`,
-  opts:[`∠C &lt; ∠B`, `∠C &gt; ∠B`, `∠C = ∠B`, `Không so sánh được`], ans:1,
-  why:`AB đối diện ∠C, AC đối diện ∠B; AB lớn hơn nên ∠C lớn hơn ∠B.`},
+  why:`\(\angle B\) đối diện AC, \(\angle C\) đối diện AB; góc B lớn hơn nên AC lớn hơn AB.`},
+ {q:`Cho \(\triangle ABC\) có AB &gt; AC. So sánh \(\angle C\) và \(\angle B\), ta được:`,
+  opts:[`\(\angle C\) &lt; \(\angle B\)`, `\(\angle C\) &gt; \(\angle B\)`, `\(\angle C\) = \(\angle B\)`, `Không so sánh được`], ans:1,
+  why:`AB đối diện \(\angle C\), AC đối diện \(\angle B\); AB lớn hơn nên \(\angle C\) lớn hơn \(\angle B\).`},
  {q:`Trong tam giác vuông, cạnh lớn nhất là:`,
   opts:[`Một cạnh góc vuông`, `Cạnh đối diện góc nhọn nhỏ nhất`, `Cạnh huyền`, `Ba cạnh bằng nhau`], ans:2,
   why:`Cạnh huyền đối diện góc vuông, góc lớn nhất của tam giác vuông.`},
  {q:`Trong tam giác tù, cạnh lớn nhất là:`,
   opts:[`Cạnh đối diện góc nhọn lớn nhất`, `Cạnh ngắn nhất`, `Không xác định được`, `Cạnh đối diện góc tù`], ans:3,
   why:`Góc tù là góc lớn nhất nên cạnh đối diện là cạnh lớn nhất.`},
- {q:`Cho △ABC có ∠A = 90°, ∠B = 55°. Cạnh lớn nhất là:`,
+ {q:`Cho \(\triangle ABC\) có \(\angle A\) = \(90^{\circ}\), \(\angle B\) = \(55^{\circ}\). Cạnh lớn nhất là:`,
   opts:[`BC`, `AB`, `AC`, `Không xác định được`], ans:0,
   why:`Góc A vuông là góc lớn nhất, cạnh đối diện là BC.`},
- {q:`Cho △ABC có ∠A = 110°, ∠B = 40°, ∠C = 30°. Thứ tự các cạnh từ lớn đến nhỏ là:`,
+ {q:`Cho \(\triangle ABC\) có \(\angle A\) = \(110^{\circ}\), \(\angle B\) = \(40^{\circ}\), \(\angle C\) = \(30^{\circ}\). Thứ tự các cạnh từ lớn đến nhỏ là:`,
   opts:[`AB &gt; AC &gt; BC`, `BC &gt; AC &gt; AB`, `AC &gt; BC &gt; AB`, `BC &gt; AB &gt; AC`], ans:1,
   why:`Các góc giảm dần A, B, C nên các cạnh đối diện giảm dần BC, AC, AB.`},
- {q:`Cho △ABC có AB = 4 cm, BC = 6 cm, CA = 5 cm. Thứ tự các góc từ lớn đến nhỏ là:`,
-  opts:[`∠C &gt; ∠B &gt; ∠A`, `∠B &gt; ∠A &gt; ∠C`, `∠A &gt; ∠B &gt; ∠C`, `∠A &gt; ∠C &gt; ∠B`], ans:2,
+ {q:`Cho \(\triangle ABC\) có AB = 4 cm, BC = 6 cm, CA = 5 cm. Thứ tự các góc từ lớn đến nhỏ là:`,
+  opts:[`\(\angle C\) &gt; \(\angle B\) &gt; \(\angle A\)`, `\(\angle B\) &gt; \(\angle A\) &gt; \(\angle C\)`, `\(\angle A\) &gt; \(\angle B\) &gt; \(\angle C\)`, `\(\angle A\) &gt; \(\angle C\) &gt; \(\angle B\)`], ans:2,
   why:`Các cạnh đối diện lần lượt là BC, CA, AB có độ dài 6, 5, 4 cm.`},
- {q:`Cho △MNP có ∠M = 70°, ∠N = 70°, ∠P = 40°. Khẳng định đúng là:`,
+ {q:`Cho \(\triangle MNP\) có \(\angle M\) = \(70^{\circ}\), \(\angle N\) = \(70^{\circ}\), \(\angle P\) = \(40^{\circ}\). Khẳng định đúng là:`,
   opts:[`NP &gt; MP`, `NP &lt; MP`, `MN là cạnh nhỏ nhất`, `NP = MP`], ans:3,
   why:`Hai góc M và N bằng nhau nên hai cạnh đối diện NP và MP bằng nhau.`},
- {q:`Cho △MNP có MN = MP. Khẳng định đúng là:`,
-  opts:[`∠P = ∠N`, `∠P &gt; ∠N`, `∠P &lt; ∠N`, `∠M = 90°`], ans:0,
-  why:`Hai cạnh MN và MP đối diện lần lượt ∠P và ∠N nên hai góc này bằng nhau.`},
- {q:`Cho △ABC có ∠A = 50°, ∠B = 60°. So sánh BC và AC, ta được:`,
+ {q:`Cho \(\triangle MNP\) có MN = MP. Khẳng định đúng là:`,
+  opts:[`\(\angle P\) = \(\angle N\)`, `\(\angle P\) &gt; \(\angle N\)`, `\(\angle P\) &lt; \(\angle N\)`, `\(\angle M\) = \(90^{\circ}\)`], ans:0,
+  why:`Hai cạnh MN và MP đối diện lần lượt \(\angle P\) và \(\angle N\) nên hai góc này bằng nhau.`},
+ {q:`Cho \(\triangle ABC\) có \(\angle A\) = \(50^{\circ}\), \(\angle B\) = \(60^{\circ}\). So sánh BC và AC, ta được:`,
   opts:[`BC &gt; AC`, `BC &lt; AC`, `BC = AC`, `Không so sánh được`], ans:1,
-  why:`BC đối diện góc A = 50°, AC đối diện góc B = 60° nên BC &lt; AC.`},
- {q:`Cho △ABC có ∠A = 50°, ∠B = 60°. Góc C bằng:`,
-  opts:[`60°`, `80°`, `70°`, `90°`], ans:2,
-  why:`∠C = 180° − 50° − 60° = 70°.`},
- {q:`Cho △ABC có ∠A = 50°, ∠B = 60°, ∠C = 70°. Cạnh lớn nhất là:`,
+  why:`BC đối diện góc A = \(50^{\circ}\), AC đối diện góc B = \(60^{\circ}\) nên BC &lt; AC.`},
+ {q:`Cho \(\triangle ABC\) có \(\angle A\) = \(50^{\circ}\), \(\angle B\) = \(60^{\circ}\). Góc C bằng:`,
+  opts:[`\(60^{\circ}\)`, `\(80^{\circ}\)`, `\(70^{\circ}\)`, `\(90^{\circ}\)`], ans:2,
+  why:`\(\angle C\) = \(180^{\circ}\) − \(50^{\circ}\) − \(60^{\circ}\) = \(70^{\circ}\).`},
+ {q:`Cho \(\triangle ABC\) có \(\angle A\) = \(50^{\circ}\), \(\angle B\) = \(60^{\circ}\), \(\angle C\) = \(70^{\circ}\). Cạnh lớn nhất là:`,
   opts:[`BC`, `AC`, `Ba cạnh bằng nhau`, `AB`], ans:3,
   why:`Góc C lớn nhất nên cạnh đối diện AB lớn nhất.`},
- {q:`Cho △DEF có DE = 8 cm, EF = 10 cm, FD = 9 cm. Góc lớn nhất là:`,
-  opts:[`∠D`, `∠E`, `∠F`, `Ba góc bằng nhau`], ans:0,
+ {q:`Cho \(\triangle DEF\) có DE = 8 cm, EF = 10 cm, FD = 9 cm. Góc lớn nhất là:`,
+  opts:[`\(\angle D\)`, `\(\angle E\)`, `\(\angle F\)`, `Ba góc bằng nhau`], ans:0,
   why:`Cạnh EF dài nhất và đối diện với góc D.`},
- {q:`Cho △DEF có DE = 8 cm, EF = 10 cm, FD = 9 cm. Góc nhỏ nhất là:`,
-  opts:[`∠D`, `∠F`, `∠E`, `Ba góc bằng nhau`], ans:1,
+ {q:`Cho \(\triangle DEF\) có DE = 8 cm, EF = 10 cm, FD = 9 cm. Góc nhỏ nhất là:`,
+  opts:[`\(\angle D\)`, `\(\angle F\)`, `\(\angle E\)`, `Ba góc bằng nhau`], ans:1,
   why:`Cạnh DE ngắn nhất và đối diện với góc F.`},
- {q:`Cho △ABC có ∠B = 45°, ∠C = 65°. So sánh AB và AC, ta được:`,
+ {q:`Cho \(\triangle ABC\) có \(\angle B\) = \(45^{\circ}\), \(\angle C\) = \(65^{\circ}\). So sánh AB và AC, ta được:`,
   opts:[`AB &lt; AC`, `AB = AC`, `AB &gt; AC`, `Không so sánh được`], ans:2,
-  why:`AB đối diện góc C = 65°, AC đối diện góc B = 45° nên AB &gt; AC.`},
- {q:`Trong △ABC, nếu BC &gt; AC thì khẳng định đúng là:`,
-  opts:[`∠A &lt; ∠B`, `∠A = ∠B`, `∠C &gt; ∠A`, `∠A &gt; ∠B`], ans:3,
-  why:`BC đối diện ∠A và AC đối diện ∠B nên ∠A &gt; ∠B.`},
- {q:`Trong △ABC, nếu ∠A &lt; ∠C thì khẳng định đúng là:`,
+  why:`AB đối diện góc C = \(65^{\circ}\), AC đối diện góc B = \(45^{\circ}\) nên AB &gt; AC.`},
+ {q:`Trong \(\triangle ABC\), nếu BC &gt; AC thì khẳng định đúng là:`,
+  opts:[`\(\angle A\) &lt; \(\angle B\)`, `\(\angle A\) = \(\angle B\)`, `\(\angle C\) &gt; \(\angle A\)`, `\(\angle A\) &gt; \(\angle B\)`], ans:3,
+  why:`BC đối diện \(\angle A\) và AC đối diện \(\angle B\) nên \(\angle A\) &gt; \(\angle B\).`},
+ {q:`Trong \(\triangle ABC\), nếu \(\angle A\) &lt; \(\angle C\) thì khẳng định đúng là:`,
   opts:[`BC &lt; AB`, `BC &gt; AB`, `BC = AB`, `AC &lt; AB`], ans:0,
-  why:`BC đối diện ∠A và AB đối diện ∠C nên BC &lt; AB.`},
- {q:`Cho tam giác có ba góc 35°, 65°, 80°. Cạnh đối diện góc 80° là cạnh:`,
-  opts:[`Nhỏ nhất`, `Lớn nhất`, `Ở giữa về độ dài`, `Bằng cạnh đối diện góc 35°`], ans:1,
-  why:`Góc 80° là góc lớn nhất nên cạnh đối diện lớn nhất.`},
+  why:`BC đối diện \(\angle A\) và AB đối diện \(\angle C\) nên BC &lt; AB.`},
+ {q:`Cho tam giác có ba góc \(35^{\circ}\), \(65^{\circ}\), \(80^{\circ}\). Cạnh đối diện góc \(80^{\circ}\) là cạnh:`,
+  opts:[`Nhỏ nhất`, `Lớn nhất`, `Ở giữa về độ dài`, `Bằng cạnh đối diện góc \(35^{\circ}\)`], ans:1,
+  why:`Góc \(80^{\circ}\) là góc lớn nhất nên cạnh đối diện lớn nhất.`},
  {q:`Cho tam giác có ba cạnh 6 cm, 8 cm, 10 cm. Góc đối diện cạnh 6 cm là góc:`,
-  opts:[`Lớn nhất`, `Ở giữa về số đo`, `Nhỏ nhất`, `Luôn bằng 90°`], ans:2,
+  opts:[`Lớn nhất`, `Ở giữa về số đo`, `Nhỏ nhất`, `Luôn bằng \(90^{\circ}\)`], ans:2,
   why:`Cạnh 6 cm ngắn nhất nên góc đối diện nhỏ nhất.`},
- {q:`Cho △ABC vuông tại A. Khẳng định đúng là:`,
+ {q:`Cho \(\triangle ABC\) vuông tại A. Khẳng định đúng là:`,
   opts:[`BC &lt; AB`, `BC &lt; AC`, `AB = AC`, `BC &gt; AB và BC &gt; AC`], ans:3,
   why:`BC là cạnh huyền, cạnh lớn nhất của tam giác vuông.`},
- {q:`Cho △ABC có ∠A = 100°. Khẳng định chắc chắn đúng là:`,
+ {q:`Cho \(\triangle ABC\) có \(\angle A\) = \(100^{\circ}\). Khẳng định chắc chắn đúng là:`,
   opts:[`BC là cạnh lớn nhất`, `AB là cạnh lớn nhất`, `AC là cạnh lớn nhất`, `BC là cạnh nhỏ nhất`], ans:0,
   why:`Góc A tù là góc lớn nhất, cạnh đối diện BC lớn nhất.`},
- {q:`Cho △ABC có AB = 7 cm, AC = 7 cm, BC = 10 cm. Khẳng định đúng là:`,
-  opts:[`∠B &gt; ∠C`, `∠B = ∠C và ∠A là góc lớn nhất`, `∠A là góc nhỏ nhất`, `Ba góc bằng nhau`], ans:1,
-  why:`AB = AC nên ∠C = ∠B; BC dài nhất nên góc A đối diện lớn nhất.`}
+ {q:`Cho \(\triangle ABC\) có AB = 7 cm, AC = 7 cm, BC = 10 cm. Khẳng định đúng là:`,
+  opts:[`\(\angle B\) &gt; \(\angle C\)`, `\(\angle B\) = \(\angle C\) và \(\angle A\) là góc lớn nhất`, `\(\angle A\) là góc nhỏ nhất`, `Ba góc bằng nhau`], ans:1,
+  why:`AB = AC nên \(\angle C\) = \(\angle B\); BC dài nhất nên góc A đối diện lớn nhất.`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

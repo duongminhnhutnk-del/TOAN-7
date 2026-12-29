@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cân bằng hoàn hảo — Toán 7 · Bài 20. Tỉ lệ thức</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,98 +208,98 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
- {q:`Cho tỉ lệ thức x/4 = <span class="frac"><span>6</span><span>8</span></span>. Giá trị của x là:`,
-  opts:[`3`, `4`, `2`, `<span class="frac"><span>16</span><span>3</span></span>`], ans:0,
-  why:`x = 4·<span class="frac"><span>6</span><span>8</span></span> = 3.`},
- {q:`Cho tỉ lệ thức x/5 = <span class="frac"><span>10</span><span>15</span></span>. Giá trị của x là:`,
-  opts:[`<span class="frac"><span>13</span><span>3</span></span>`, `<span class="frac"><span>10</span><span>3</span></span>`, `<span class="frac"><span>7</span><span>3</span></span>`, `<span class="frac"><span>15</span><span>2</span></span>`], ans:1,
-  why:`x = 5·<span class="frac"><span>10</span><span>15</span></span> = <span class="frac"><span>10</span><span>3</span></span>.`},
- {q:`Cho tỉ lệ thức x/3 = <span class="frac"><span>12</span><span>9</span></span>. Giá trị của x là:`,
-  opts:[`5`, `3`, `4`, `<span class="frac"><span>9</span><span>4</span></span>`], ans:2,
-  why:`x = 3·<span class="frac"><span>12</span><span>9</span></span> = 4.`},
- {q:`Cho tỉ lệ thức x/6 = <span class="frac"><span>9</span><span>10</span></span>. Giá trị của x là:`,
-  opts:[`<span class="frac"><span>32</span><span>5</span></span>`, `<span class="frac"><span>22</span><span>5</span></span>`, `<span class="frac"><span>20</span><span>3</span></span>`, `<span class="frac"><span>27</span><span>5</span></span>`], ans:3,
-  why:`x = 6·<span class="frac"><span>9</span><span>10</span></span> = <span class="frac"><span>27</span><span>5</span></span>.`},
- {q:`Cho tỉ lệ thức x/8 = <span class="frac"><span>12</span><span>20</span></span>. Giá trị của x là:`,
-  opts:[`<span class="frac"><span>24</span><span>5</span></span>`, `<span class="frac"><span>29</span><span>5</span></span>`, `<span class="frac"><span>19</span><span>5</span></span>`, `<span class="frac"><span>40</span><span>3</span></span>`], ans:0,
-  why:`x = 8·<span class="frac"><span>12</span><span>20</span></span> = <span class="frac"><span>24</span><span>5</span></span>.`},
+ {q:`Cho tỉ lệ thức x/4 = \(\dfrac{6}{8}\). Giá trị của x là:`,
+  opts:[`3`, `4`, `2`, `\(\dfrac{16}{3}\)`], ans:0,
+  why:`x = 4\(\cdot\)\(\dfrac{6}{8}\) = 3.`},
+ {q:`Cho tỉ lệ thức x/5 = \(\dfrac{10}{15}\). Giá trị của x là:`,
+  opts:[`\(\dfrac{13}{3}\)`, `\(\dfrac{10}{3}\)`, `\(\dfrac{7}{3}\)`, `\(\dfrac{15}{2}\)`], ans:1,
+  why:`x = 5\(\cdot\)\(\dfrac{10}{15}\) = \(\dfrac{10}{3}\).`},
+ {q:`Cho tỉ lệ thức x/3 = \(\dfrac{12}{9}\). Giá trị của x là:`,
+  opts:[`5`, `3`, `4`, `\(\dfrac{9}{4}\)`], ans:2,
+  why:`x = 3\(\cdot\)\(\dfrac{12}{9}\) = 4.`},
+ {q:`Cho tỉ lệ thức x/6 = \(\dfrac{9}{10}\). Giá trị của x là:`,
+  opts:[`\(\dfrac{32}{5}\)`, `\(\dfrac{22}{5}\)`, `\(\dfrac{20}{3}\)`, `\(\dfrac{27}{5}\)`], ans:3,
+  why:`x = 6\(\cdot\)\(\dfrac{9}{10}\) = \(\dfrac{27}{5}\).`},
+ {q:`Cho tỉ lệ thức x/8 = \(\dfrac{12}{20}\). Giá trị của x là:`,
+  opts:[`\(\dfrac{24}{5}\)`, `\(\dfrac{29}{5}\)`, `\(\dfrac{19}{5}\)`, `\(\dfrac{40}{3}\)`], ans:0,
+  why:`x = 8\(\cdot\)\(\dfrac{12}{20}\) = \(\dfrac{24}{5}\).`},
  {q:`Với bốn số 2; 3; 4; 6, đẳng thức nào sau đây là một tỉ lệ thức?`,
-  opts:[`<span class="frac"><span>2</span><span>3</span></span> = <span class="frac"><span>5</span><span>6</span></span>`, `<span class="frac"><span>2</span><span>3</span></span> = <span class="frac"><span>4</span><span>6</span></span>`, `<span class="frac"><span>2</span><span>4</span></span> = <span class="frac"><span>4</span><span>6</span></span>`, `<span class="frac"><span>3</span><span>3</span></span> = <span class="frac"><span>4</span><span>6</span></span>`], ans:1,
-  why:`Vì 2·6 = 3·4 = 12 nên <span class="frac"><span>2</span><span>3</span></span> = <span class="frac"><span>4</span><span>6</span></span>.`},
+  opts:[`\(\dfrac{2}{3}\) = \(\dfrac{5}{6}\)`, `\(\dfrac{2}{3}\) = \(\dfrac{4}{6}\)`, `\(\dfrac{2}{4}\) = \(\dfrac{4}{6}\)`, `\(\dfrac{3}{3}\) = \(\dfrac{4}{6}\)`], ans:1,
+  why:`Vì 2\(\cdot\)6 = 3\(\cdot\)4 = 12 nên \(\dfrac{2}{3}\) = \(\dfrac{4}{6}\).`},
  {q:`Với bốn số 3; 5; 9; 15, đẳng thức nào sau đây là một tỉ lệ thức?`,
-  opts:[`<span class="frac"><span>3</span><span>5</span></span> = <span class="frac"><span>10</span><span>15</span></span>`, `<span class="frac"><span>3</span><span>6</span></span> = <span class="frac"><span>9</span><span>15</span></span>`, `<span class="frac"><span>3</span><span>5</span></span> = <span class="frac"><span>9</span><span>15</span></span>`, `<span class="frac"><span>4</span><span>5</span></span> = <span class="frac"><span>9</span><span>15</span></span>`], ans:2,
-  why:`Vì 3·15 = 5·9 = 45 nên <span class="frac"><span>3</span><span>5</span></span> = <span class="frac"><span>9</span><span>15</span></span>.`},
+  opts:[`\(\dfrac{3}{5}\) = \(\dfrac{10}{15}\)`, `\(\dfrac{3}{6}\) = \(\dfrac{9}{15}\)`, `\(\dfrac{3}{5}\) = \(\dfrac{9}{15}\)`, `\(\dfrac{4}{5}\) = \(\dfrac{9}{15}\)`], ans:2,
+  why:`Vì 3\(\cdot\)15 = 5\(\cdot\)9 = 45 nên \(\dfrac{3}{5}\) = \(\dfrac{9}{15}\).`},
  {q:`Với bốn số 4; 7; 8; 14, đẳng thức nào sau đây là một tỉ lệ thức?`,
-  opts:[`<span class="frac"><span>4</span><span>7</span></span> = <span class="frac"><span>9</span><span>14</span></span>`, `<span class="frac"><span>4</span><span>8</span></span> = <span class="frac"><span>8</span><span>14</span></span>`, `<span class="frac"><span>5</span><span>7</span></span> = <span class="frac"><span>8</span><span>14</span></span>`, `<span class="frac"><span>4</span><span>7</span></span> = <span class="frac"><span>8</span><span>14</span></span>`], ans:3,
-  why:`Vì 4·14 = 7·8 = 56 nên <span class="frac"><span>4</span><span>7</span></span> = <span class="frac"><span>8</span><span>14</span></span>.`},
+  opts:[`\(\dfrac{4}{7}\) = \(\dfrac{9}{14}\)`, `\(\dfrac{4}{8}\) = \(\dfrac{8}{14}\)`, `\(\dfrac{5}{7}\) = \(\dfrac{8}{14}\)`, `\(\dfrac{4}{7}\) = \(\dfrac{8}{14}\)`], ans:3,
+  why:`Vì 4\(\cdot\)14 = 7\(\cdot\)8 = 56 nên \(\dfrac{4}{7}\) = \(\dfrac{8}{14}\).`},
  {q:`Với bốn số 5; 8; 10; 16, đẳng thức nào sau đây là một tỉ lệ thức?`,
-  opts:[`<span class="frac"><span>5</span><span>8</span></span> = <span class="frac"><span>10</span><span>16</span></span>`, `<span class="frac"><span>5</span><span>8</span></span> = <span class="frac"><span>11</span><span>16</span></span>`, `<span class="frac"><span>5</span><span>9</span></span> = <span class="frac"><span>10</span><span>16</span></span>`, `<span class="frac"><span>6</span><span>8</span></span> = <span class="frac"><span>10</span><span>16</span></span>`], ans:0,
-  why:`Vì 5·16 = 8·10 = 80 nên <span class="frac"><span>5</span><span>8</span></span> = <span class="frac"><span>10</span><span>16</span></span>.`},
+  opts:[`\(\dfrac{5}{8}\) = \(\dfrac{10}{16}\)`, `\(\dfrac{5}{8}\) = \(\dfrac{11}{16}\)`, `\(\dfrac{5}{9}\) = \(\dfrac{10}{16}\)`, `\(\dfrac{6}{8}\) = \(\dfrac{10}{16}\)`], ans:0,
+  why:`Vì 5\(\cdot\)16 = 8\(\cdot\)10 = 80 nên \(\dfrac{5}{8}\) = \(\dfrac{10}{16}\).`},
  {q:`Với bốn số 6; 11; 12; 22, đẳng thức nào sau đây là một tỉ lệ thức?`,
-  opts:[`<span class="frac"><span>6</span><span>11</span></span> = <span class="frac"><span>13</span><span>22</span></span>`, `<span class="frac"><span>6</span><span>11</span></span> = <span class="frac"><span>12</span><span>22</span></span>`, `<span class="frac"><span>6</span><span>12</span></span> = <span class="frac"><span>12</span><span>22</span></span>`, `<span class="frac"><span>7</span><span>11</span></span> = <span class="frac"><span>12</span><span>22</span></span>`], ans:1,
-  why:`Vì 6·22 = 11·12 = 132 nên <span class="frac"><span>6</span><span>11</span></span> = <span class="frac"><span>12</span><span>22</span></span>.`},
+  opts:[`\(\dfrac{6}{11}\) = \(\dfrac{13}{22}\)`, `\(\dfrac{6}{11}\) = \(\dfrac{12}{22}\)`, `\(\dfrac{6}{12}\) = \(\dfrac{12}{22}\)`, `\(\dfrac{7}{11}\) = \(\dfrac{12}{22}\)`], ans:1,
+  why:`Vì 6\(\cdot\)22 = 11\(\cdot\)12 = 132 nên \(\dfrac{6}{11}\) = \(\dfrac{12}{22}\).`},
  {q:`Từ tỉ lệ thức a/b = c/d (các mẫu khác 0), ta suy ra:`,
-  opts:[`a+d = b+c`, `a·c = b·d`, `a·d = b·c`, `a·d ≠ b·c`], ans:2,
-  why:`Tích chéo của tỉ lệ thức bằng nhau: a·d = b·c.`},
+  opts:[`a+d = b+c`, `a\(\cdot\)c = b\(\cdot\)d`, `a\(\cdot\)d = b\(\cdot\)c`, `a\(\cdot\)d \(\ne\) b\(\cdot\)c`], ans:2,
+  why:`Tích chéo của tỉ lệ thức bằng nhau: a\(\cdot\)d = b\(\cdot\)c.`},
  {q:`Từ tỉ lệ thức x/y = m/n (các mẫu khác 0), ta suy ra:`,
-  opts:[`x+n = y+m`, `x·m = y·n`, `x·n ≠ y·m`, `x·n = y·m`], ans:3,
-  why:`Tích chéo của tỉ lệ thức bằng nhau: x·n = y·m.`},
+  opts:[`x+n = y+m`, `x\(\cdot\)m = y\(\cdot\)n`, `x\(\cdot\)n \(\ne\) y\(\cdot\)m`, `x\(\cdot\)n = y\(\cdot\)m`], ans:3,
+  why:`Tích chéo của tỉ lệ thức bằng nhau: x\(\cdot\)n = y\(\cdot\)m.`},
  {q:`Từ tỉ lệ thức p/q = r/s (các mẫu khác 0), ta suy ra:`,
-  opts:[`p·s = q·r`, `p+s = q+r`, `p·r = q·s`, `p·s ≠ q·r`], ans:0,
-  why:`Tích chéo của tỉ lệ thức bằng nhau: p·s = q·r.`},
+  opts:[`p\(\cdot\)s = q\(\cdot\)r`, `p+s = q+r`, `p\(\cdot\)r = q\(\cdot\)s`, `p\(\cdot\)s \(\ne\) q\(\cdot\)r`], ans:0,
+  why:`Tích chéo của tỉ lệ thức bằng nhau: p\(\cdot\)s = q\(\cdot\)r.`},
  {q:`Từ tỉ lệ thức u/v = s/t (các mẫu khác 0), ta suy ra:`,
-  opts:[`u+t = v+s`, `u·t = v·s`, `u·s = v·t`, `u·t ≠ v·s`], ans:1,
-  why:`Tích chéo của tỉ lệ thức bằng nhau: u·t = v·s.`},
+  opts:[`u+t = v+s`, `u\(\cdot\)t = v\(\cdot\)s`, `u\(\cdot\)s = v\(\cdot\)t`, `u\(\cdot\)t \(\ne\) v\(\cdot\)s`], ans:1,
+  why:`Tích chéo của tỉ lệ thức bằng nhau: u\(\cdot\)t = v\(\cdot\)s.`},
  {q:`Từ tỉ lệ thức m/n = p/q (các mẫu khác 0), ta suy ra:`,
-  opts:[`m+q = n+p`, `m·p = n·q`, `m·q = n·p`, `m·q ≠ n·p`], ans:2,
-  why:`Tích chéo của tỉ lệ thức bằng nhau: m·q = n·p.`},
- {q:`Cho tỉ lệ thức <span class="frac"><span>2</span><span>3</span></span> = 10/x. Giá trị của x là:`,
-  opts:[`17`, `13`, `<span class="frac"><span>20</span><span>3</span></span>`, `15`], ans:3,
-  why:`x = 3·<span class="frac"><span>10</span><span>2</span></span> = 15.`},
- {q:`Cho tỉ lệ thức <span class="frac"><span>3</span><span>4</span></span> = 12/x. Giá trị của x là:`,
+  opts:[`m+q = n+p`, `m\(\cdot\)p = n\(\cdot\)q`, `m\(\cdot\)q = n\(\cdot\)p`, `m\(\cdot\)q \(\ne\) n\(\cdot\)p`], ans:2,
+  why:`Tích chéo của tỉ lệ thức bằng nhau: m\(\cdot\)q = n\(\cdot\)p.`},
+ {q:`Cho tỉ lệ thức \(\dfrac{2}{3}\) = 10/x. Giá trị của x là:`,
+  opts:[`17`, `13`, `\(\dfrac{20}{3}\)`, `15`], ans:3,
+  why:`x = 3\(\cdot\)\(\dfrac{10}{2}\) = 15.`},
+ {q:`Cho tỉ lệ thức \(\dfrac{3}{4}\) = 12/x. Giá trị của x là:`,
   opts:[`16`, `18`, `14`, `9`], ans:0,
-  why:`x = 4·<span class="frac"><span>12</span><span>3</span></span> = 16.`},
- {q:`Cho tỉ lệ thức <span class="frac"><span>5</span><span>6</span></span> = 20/x. Giá trị của x là:`,
-  opts:[`26`, `24`, `22`, `<span class="frac"><span>50</span><span>3</span></span>`], ans:1,
-  why:`x = 6·<span class="frac"><span>20</span><span>5</span></span> = 24.`},
- {q:`Cho tỉ lệ thức <span class="frac"><span>4</span><span>9</span></span> = 8/x. Giá trị của x là:`,
-  opts:[`20`, `16`, `18`, `<span class="frac"><span>32</span><span>9</span></span>`], ans:2,
-  why:`x = 9·<span class="frac"><span>8</span><span>4</span></span> = 18.`},
- {q:`Cho tỉ lệ thức <span class="frac"><span>7</span><span>8</span></span> = 21/x. Giá trị của x là:`,
-  opts:[`26`, `22`, `<span class="frac"><span>147</span><span>8</span></span>`, `24`], ans:3,
-  why:`x = 8·<span class="frac"><span>21</span><span>7</span></span> = 24.`},
+  why:`x = 4\(\cdot\)\(\dfrac{12}{3}\) = 16.`},
+ {q:`Cho tỉ lệ thức \(\dfrac{5}{6}\) = 20/x. Giá trị của x là:`,
+  opts:[`26`, `24`, `22`, `\(\dfrac{50}{3}\)`], ans:1,
+  why:`x = 6\(\cdot\)\(\dfrac{20}{5}\) = 24.`},
+ {q:`Cho tỉ lệ thức \(\dfrac{4}{9}\) = 8/x. Giá trị của x là:`,
+  opts:[`20`, `16`, `18`, `\(\dfrac{32}{9}\)`], ans:2,
+  why:`x = 9\(\cdot\)\(\dfrac{8}{4}\) = 18.`},
+ {q:`Cho tỉ lệ thức \(\dfrac{7}{8}\) = 21/x. Giá trị của x là:`,
+  opts:[`26`, `22`, `\(\dfrac{147}{8}\)`, `24`], ans:3,
+  why:`x = 8\(\cdot\)\(\dfrac{21}{7}\) = 24.`},
  {q:`Từ bốn số 2; 6; 3; 9, tỉ lệ thức nào sau đây đúng?`,
-  opts:[`<span class="frac"><span>2</span><span>3</span></span> = <span class="frac"><span>6</span><span>9</span></span>`, `<span class="frac"><span>2</span><span>6</span></span> = <span class="frac"><span>9</span><span>3</span></span>`, `<span class="frac"><span>2</span><span>9</span></span> = <span class="frac"><span>6</span><span>3</span></span>`, `<span class="frac"><span>3</span><span>2</span></span> = <span class="frac"><span>6</span><span>9</span></span>`], ans:0,
-  why:`Vì 2·9 = 3·6 = 18 nên <span class="frac"><span>2</span><span>3</span></span> = <span class="frac"><span>6</span><span>9</span></span>.`},
+  opts:[`\(\dfrac{2}{3}\) = \(\dfrac{6}{9}\)`, `\(\dfrac{2}{6}\) = \(\dfrac{9}{3}\)`, `\(\dfrac{2}{9}\) = \(\dfrac{6}{3}\)`, `\(\dfrac{3}{2}\) = \(\dfrac{6}{9}\)`], ans:0,
+  why:`Vì 2\(\cdot\)9 = 3\(\cdot\)6 = 18 nên \(\dfrac{2}{3}\) = \(\dfrac{6}{9}\).`},
  {q:`Từ bốn số 4; 10; 6; 15, tỉ lệ thức nào sau đây đúng?`,
-  opts:[`<span class="frac"><span>4</span><span>10</span></span> = <span class="frac"><span>15</span><span>6</span></span>`, `<span class="frac"><span>4</span><span>6</span></span> = <span class="frac"><span>10</span><span>15</span></span>`, `<span class="frac"><span>4</span><span>15</span></span> = <span class="frac"><span>10</span><span>6</span></span>`, `<span class="frac"><span>6</span><span>4</span></span> = <span class="frac"><span>10</span><span>15</span></span>`], ans:1,
-  why:`Vì 4·15 = 6·10 = 60 nên <span class="frac"><span>4</span><span>6</span></span> = <span class="frac"><span>10</span><span>15</span></span>.`},
+  opts:[`\(\dfrac{4}{10}\) = \(\dfrac{15}{6}\)`, `\(\dfrac{4}{6}\) = \(\dfrac{10}{15}\)`, `\(\dfrac{4}{15}\) = \(\dfrac{10}{6}\)`, `\(\dfrac{6}{4}\) = \(\dfrac{10}{15}\)`], ans:1,
+  why:`Vì 4\(\cdot\)15 = 6\(\cdot\)10 = 60 nên \(\dfrac{4}{6}\) = \(\dfrac{10}{15}\).`},
  {q:`Từ bốn số 3; 12; 5; 20, tỉ lệ thức nào sau đây đúng?`,
-  opts:[`<span class="frac"><span>3</span><span>12</span></span> = <span class="frac"><span>20</span><span>5</span></span>`, `<span class="frac"><span>3</span><span>20</span></span> = <span class="frac"><span>12</span><span>5</span></span>`, `<span class="frac"><span>3</span><span>5</span></span> = <span class="frac"><span>12</span><span>20</span></span>`, `<span class="frac"><span>5</span><span>3</span></span> = <span class="frac"><span>12</span><span>20</span></span>`], ans:2,
-  why:`Vì 3·20 = 5·12 = 60 nên <span class="frac"><span>3</span><span>5</span></span> = <span class="frac"><span>12</span><span>20</span></span>.`},
+  opts:[`\(\dfrac{3}{12}\) = \(\dfrac{20}{5}\)`, `\(\dfrac{3}{20}\) = \(\dfrac{12}{5}\)`, `\(\dfrac{3}{5}\) = \(\dfrac{12}{20}\)`, `\(\dfrac{5}{3}\) = \(\dfrac{12}{20}\)`], ans:2,
+  why:`Vì 3\(\cdot\)20 = 5\(\cdot\)12 = 60 nên \(\dfrac{3}{5}\) = \(\dfrac{12}{20}\).`},
  {q:`Từ bốn số 8; 12; 10; 15, tỉ lệ thức nào sau đây đúng?`,
-  opts:[`<span class="frac"><span>8</span><span>12</span></span> = <span class="frac"><span>15</span><span>10</span></span>`, `<span class="frac"><span>8</span><span>15</span></span> = <span class="frac"><span>12</span><span>10</span></span>`, `<span class="frac"><span>10</span><span>8</span></span> = <span class="frac"><span>12</span><span>15</span></span>`, `<span class="frac"><span>8</span><span>10</span></span> = <span class="frac"><span>12</span><span>15</span></span>`], ans:3,
-  why:`Vì 8·15 = 10·12 = 120 nên <span class="frac"><span>8</span><span>10</span></span> = <span class="frac"><span>12</span><span>15</span></span>.`},
+  opts:[`\(\dfrac{8}{12}\) = \(\dfrac{15}{10}\)`, `\(\dfrac{8}{15}\) = \(\dfrac{12}{10}\)`, `\(\dfrac{10}{8}\) = \(\dfrac{12}{15}\)`, `\(\dfrac{8}{10}\) = \(\dfrac{12}{15}\)`], ans:3,
+  why:`Vì 8\(\cdot\)15 = 10\(\cdot\)12 = 120 nên \(\dfrac{8}{10}\) = \(\dfrac{12}{15}\).`},
  {q:`Từ bốn số 9; 15; 12; 20, tỉ lệ thức nào sau đây đúng?`,
-  opts:[`<span class="frac"><span>9</span><span>12</span></span> = <span class="frac"><span>15</span><span>20</span></span>`, `<span class="frac"><span>9</span><span>15</span></span> = <span class="frac"><span>20</span><span>12</span></span>`, `<span class="frac"><span>9</span><span>20</span></span> = <span class="frac"><span>15</span><span>12</span></span>`, `<span class="frac"><span>12</span><span>9</span></span> = <span class="frac"><span>15</span><span>20</span></span>`], ans:0,
-  why:`Vì 9·20 = 12·15 = 180 nên <span class="frac"><span>9</span><span>12</span></span> = <span class="frac"><span>15</span><span>20</span></span>.`},
- {q:`Biết a/b = <span class="frac"><span>3</span><span>5</span></span> và a = 12. Giá trị của b là:`,
-  opts:[`21`, `20`, `19`, `<span class="frac"><span>36</span><span>5</span></span>`], ans:1,
-  why:`Từ <span class="frac"><span>3</span><span>5</span></span> = 12/b suy ra b = 5·<span class="frac"><span>12</span><span>3</span></span> = 20.`},
- {q:`Biết a/b = <span class="frac"><span>2</span><span>7</span></span> và a = 14. Giá trị của b là:`,
+  opts:[`\(\dfrac{9}{12}\) = \(\dfrac{15}{20}\)`, `\(\dfrac{9}{15}\) = \(\dfrac{20}{12}\)`, `\(\dfrac{9}{20}\) = \(\dfrac{15}{12}\)`, `\(\dfrac{12}{9}\) = \(\dfrac{15}{20}\)`], ans:0,
+  why:`Vì 9\(\cdot\)20 = 12\(\cdot\)15 = 180 nên \(\dfrac{9}{12}\) = \(\dfrac{15}{20}\).`},
+ {q:`Biết a/b = \(\dfrac{3}{5}\) và a = 12. Giá trị của b là:`,
+  opts:[`21`, `20`, `19`, `\(\dfrac{36}{5}\)`], ans:1,
+  why:`Từ \(\dfrac{3}{5}\) = 12/b suy ra b = 5\(\cdot\)\(\dfrac{12}{3}\) = 20.`},
+ {q:`Biết a/b = \(\dfrac{2}{7}\) và a = 14. Giá trị của b là:`,
   opts:[`50`, `48`, `49`, `4`], ans:2,
-  why:`Từ <span class="frac"><span>2</span><span>7</span></span> = 14/b suy ra b = 7·<span class="frac"><span>14</span><span>2</span></span> = 49.`},
- {q:`Biết a/b = <span class="frac"><span>4</span><span>9</span></span> và a = 20. Giá trị của b là:`,
-  opts:[`46`, `44`, `<span class="frac"><span>80</span><span>9</span></span>`, `45`], ans:3,
-  why:`Từ <span class="frac"><span>4</span><span>9</span></span> = 20/b suy ra b = 9·<span class="frac"><span>20</span><span>4</span></span> = 45.`},
- {q:`Biết a/b = <span class="frac"><span>5</span><span>8</span></span> và a = 25. Giá trị của b là:`,
-  opts:[`40`, `41`, `39`, `<span class="frac"><span>125</span><span>8</span></span>`], ans:0,
-  why:`Từ <span class="frac"><span>5</span><span>8</span></span> = 25/b suy ra b = 8·<span class="frac"><span>25</span><span>5</span></span> = 40.`},
- {q:`Biết a/b = <span class="frac"><span>6</span><span>11</span></span> và a = 18. Giá trị của b là:`,
-  opts:[`34`, `33`, `32`, `<span class="frac"><span>108</span><span>11</span></span>`], ans:1,
-  why:`Từ <span class="frac"><span>6</span><span>11</span></span> = 18/b suy ra b = 11·<span class="frac"><span>18</span><span>6</span></span> = 33.`}
+  why:`Từ \(\dfrac{2}{7}\) = 14/b suy ra b = 7\(\cdot\)\(\dfrac{14}{2}\) = 49.`},
+ {q:`Biết a/b = \(\dfrac{4}{9}\) và a = 20. Giá trị của b là:`,
+  opts:[`46`, `44`, `\(\dfrac{80}{9}\)`, `45`], ans:3,
+  why:`Từ \(\dfrac{4}{9}\) = 20/b suy ra b = 9\(\cdot\)\(\dfrac{20}{4}\) = 45.`},
+ {q:`Biết a/b = \(\dfrac{5}{8}\) và a = 25. Giá trị của b là:`,
+  opts:[`40`, `41`, `39`, `\(\dfrac{125}{8}\)`], ans:0,
+  why:`Từ \(\dfrac{5}{8}\) = 25/b suy ra b = 8\(\cdot\)\(\dfrac{25}{5}\) = 40.`},
+ {q:`Biết a/b = \(\dfrac{6}{11}\) và a = 18. Giá trị của b là:`,
+  opts:[`34`, `33`, `32`, `\(\dfrac{108}{11}\)`], ans:1,
+  why:`Từ \(\dfrac{6}{11}\) = 18/b suy ra b = 11\(\cdot\)\(\dfrac{18}{6}\) = 33.`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

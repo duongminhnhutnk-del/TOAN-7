@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ghép hình tam giác — Toán 7 · Bài 12. Tổng các góc trong một tam giác</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,98 +208,98 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Tổng số đo ba góc trong một tam giác bằng bao nhiêu?`,
-  opts:[`180°`, `90°`, `270°`, `360°`], ans:0,
-  why:`Định lí tổng ba góc trong một tam giác: tổng số đo ba góc bằng 180°.`},
- {q:`Tam giác ABC có ∠A = 50°, ∠B = 60°. Số đo ∠C bằng bao nhiêu?`,
-  opts:[`60°`, `70°`, `80°`, `110°`], ans:1,
-  why:`∠C = 180° − 50° − 60° = 70°.`},
- {q:`Tam giác ABC có ∠A = 35°, ∠B = 85°. Số đo ∠C bằng bao nhiêu?`,
-  opts:[`50°`, `70°`, `60°`, `120°`], ans:2,
-  why:`∠C = 180° − 35° − 85° = 60°.`},
- {q:`Tam giác ABC vuông tại A, ∠B = 37°. Số đo ∠C bằng bao nhiêu?`,
-  opts:[`43°`, `63°`, `143°`, `53°`], ans:3,
-  why:`∠C = 180° − 90° − 37° = 53°.`},
+  opts:[`\(180^{\circ}\)`, `\(90^{\circ}\)`, `\(270^{\circ}\)`, `\(360^{\circ}\)`], ans:0,
+  why:`Định lí tổng ba góc trong một tam giác: tổng số đo ba góc bằng \(180^{\circ}\).`},
+ {q:`Tam giác ABC có \(\angle A\) = \(50^{\circ}\), \(\angle B\) = \(60^{\circ}\). Số đo \(\angle C\) bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(70^{\circ}\)`, `\(80^{\circ}\)`, `\(110^{\circ}\)`], ans:1,
+  why:`\(\angle C\) = \(180^{\circ}\) − \(50^{\circ}\) − \(60^{\circ}\) = \(70^{\circ}\).`},
+ {q:`Tam giác ABC có \(\angle A\) = \(35^{\circ}\), \(\angle B\) = \(85^{\circ}\). Số đo \(\angle C\) bằng bao nhiêu?`,
+  opts:[`\(50^{\circ}\)`, `\(70^{\circ}\)`, `\(60^{\circ}\)`, `\(120^{\circ}\)`], ans:2,
+  why:`\(\angle C\) = \(180^{\circ}\) − \(35^{\circ}\) − \(85^{\circ}\) = \(60^{\circ}\).`},
+ {q:`Tam giác ABC vuông tại A, \(\angle B\) = \(37^{\circ}\). Số đo \(\angle C\) bằng bao nhiêu?`,
+  opts:[`\(43^{\circ}\)`, `\(63^{\circ}\)`, `\(143^{\circ}\)`, `\(53^{\circ}\)`], ans:3,
+  why:`\(\angle C\) = \(180^{\circ}\) − \(90^{\circ}\) − \(37^{\circ}\) = \(53^{\circ}\).`},
  {q:`Trong một tam giác vuông, hai góc nhọn có quan hệ gì?`,
-  opts:[`Phụ nhau, tổng số đo bằng 90°`, `Bù nhau, tổng số đo bằng 180°`, `Luôn bằng nhau`, `Tổng số đo bằng 45°`], ans:0,
-  why:`Góc vuông bằng 90° nên hai góc nhọn còn lại có tổng 180° − 90° = 90°, tức là phụ nhau.`},
- {q:`Tam giác ABC có ∠A = 40°, ∠B = 70°. Góc ngoài tại đỉnh C có số đo bằng bao nhiêu?`,
-  opts:[`70°`, `110°`, `90°`, `130°`], ans:1,
-  why:`Góc ngoài tại C bằng tổng hai góc trong không kề: 40° + 70° = 110°.`},
- {q:`Góc ngoài tại đỉnh C của tam giác ABC bằng 120°, ∠A = 45°. Số đo ∠B bằng bao nhiêu?`,
-  opts:[`60°`, `65°`, `75°`, `165°`], ans:2,
-  why:`Góc ngoài tại C bằng ∠A + ∠B nên ∠B = 120° − 45° = 75°.`},
- {q:`Tam giác ABC có ∠A = ∠B và ∠C = 40°. Số đo ∠A bằng bao nhiêu?`,
-  opts:[`60°`, `80°`, `140°`, `70°`], ans:3,
-  why:`2∠A = 180° − 40° = 140° nên ∠A = 70°.`},
+  opts:[`Phụ nhau, tổng số đo bằng \(90^{\circ}\)`, `Bù nhau, tổng số đo bằng \(180^{\circ}\)`, `Luôn bằng nhau`, `Tổng số đo bằng \(45^{\circ}\)`], ans:0,
+  why:`Góc vuông bằng \(90^{\circ}\) nên hai góc nhọn còn lại có tổng \(180^{\circ}\) − \(90^{\circ}\) = \(90^{\circ}\), tức là phụ nhau.`},
+ {q:`Tam giác ABC có \(\angle A\) = \(40^{\circ}\), \(\angle B\) = \(70^{\circ}\). Góc ngoài tại đỉnh C có số đo bằng bao nhiêu?`,
+  opts:[`\(70^{\circ}\)`, `\(110^{\circ}\)`, `\(90^{\circ}\)`, `\(130^{\circ}\)`], ans:1,
+  why:`Góc ngoài tại C bằng tổng hai góc trong không kề: \(40^{\circ}\) + \(70^{\circ}\) = \(110^{\circ}\).`},
+ {q:`Góc ngoài tại đỉnh C của tam giác ABC bằng \(120^{\circ}\), \(\angle A\) = \(45^{\circ}\). Số đo \(\angle B\) bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(65^{\circ}\)`, `\(75^{\circ}\)`, `\(165^{\circ}\)`], ans:2,
+  why:`Góc ngoài tại C bằng \(\angle A\) + \(\angle B\) nên \(\angle B\) = \(120^{\circ}\) − \(45^{\circ}\) = \(75^{\circ}\).`},
+ {q:`Tam giác ABC có \(\angle A\) = \(\angle B\) và \(\angle C\) = \(40^{\circ}\). Số đo \(\angle A\) bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(80^{\circ}\)`, `\(140^{\circ}\)`, `\(70^{\circ}\)`], ans:3,
+  why:`2\(\angle A\) = \(180^{\circ}\) − \(40^{\circ}\) = \(140^{\circ}\) nên \(\angle A\) = \(70^{\circ}\).`},
  {q:`Ba góc của một tam giác tỉ lệ với 1 : 2 : 3. Góc lớn nhất có số đo bằng bao nhiêu?`,
-  opts:[`90°`, `60°`, `75°`, `120°`], ans:0,
-  why:`Mỗi phần bằng 180° : (1 + 2 + 3) = 30°, góc lớn nhất bằng 3 · 30° = 90°.`},
+  opts:[`\(90^{\circ}\)`, `\(60^{\circ}\)`, `\(75^{\circ}\)`, `\(120^{\circ}\)`], ans:0,
+  why:`Mỗi phần bằng \(180^{\circ}\) : (1 + 2 + 3) = \(30^{\circ}\), góc lớn nhất bằng 3 \(\cdot\) \(30^{\circ}\) = \(90^{\circ}\).`},
  {q:`Ba góc của một tam giác tỉ lệ với 2 : 3 : 4. Góc nhỏ nhất có số đo bằng bao nhiêu?`,
-  opts:[`30°`, `40°`, `45°`, `60°`], ans:1,
-  why:`Mỗi phần bằng 180° : (2 + 3 + 4) = 20°, góc nhỏ nhất bằng 2 · 20° = 40°.`},
- {q:`Tam giác ABC có ∠A = 2∠B và ∠C = 60°. Số đo ∠B bằng bao nhiêu?`,
-  opts:[`30°`, `45°`, `40°`, `80°`], ans:2,
-  why:`2∠B + ∠B + 60° = 180° nên 3∠B = 120°, ∠B = 40°.`},
+  opts:[`\(30^{\circ}\)`, `\(40^{\circ}\)`, `\(45^{\circ}\)`, `\(60^{\circ}\)`], ans:1,
+  why:`Mỗi phần bằng \(180^{\circ}\) : (2 + 3 + 4) = \(20^{\circ}\), góc nhỏ nhất bằng 2 \(\cdot\) \(20^{\circ}\) = \(40^{\circ}\).`},
+ {q:`Tam giác ABC có \(\angle A\) = 2\(\angle B\) và \(\angle C\) = \(60^{\circ}\). Số đo \(\angle B\) bằng bao nhiêu?`,
+  opts:[`\(30^{\circ}\)`, `\(45^{\circ}\)`, `\(40^{\circ}\)`, `\(80^{\circ}\)`], ans:2,
+  why:`2\(\angle B\) + \(\angle B\) + \(60^{\circ}\) = \(180^{\circ}\) nên 3\(\angle B\) = \(120^{\circ}\), \(\angle B\) = \(40^{\circ}\).`},
  {q:`Góc ngoài của một tam giác so với mỗi góc trong không kề với nó thì thế nào?`,
   opts:[`Nhỏ hơn mỗi góc trong không kề với nó`, `Luôn bằng mỗi góc trong không kề với nó`, `Không so sánh được`, `Lớn hơn mỗi góc trong không kề với nó`], ans:3,
   why:`Góc ngoài bằng tổng hai góc trong không kề nên lớn hơn từng góc trong không kề đó.`},
- {q:`Một tam giác có ba góc là 90°, 45°, 45°. Đó là tam giác gì?`,
+ {q:`Một tam giác có ba góc là \(90^{\circ}\), \(45^{\circ}\), \(45^{\circ}\). Đó là tam giác gì?`,
   opts:[`Tam giác vuông cân`, `Tam giác đều`, `Tam giác tù`, `Tam giác nhọn không cân`], ans:0,
   why:`Tam giác có một góc vuông và hai góc còn lại bằng nhau nên là tam giác vuông cân.`},
  {q:`Bộ ba số đo nào không thể là ba góc của một tam giác?`,
-  opts:[`30°, 60°, 90°`, `30°, 60°, 100°`, `50°, 60°, 70°`, `40°, 40°, 100°`], ans:1,
-  why:`30° + 60° + 100° = 190° ≠ 180° nên không thể là ba góc của một tam giác.`},
- {q:`Tam giác ABC có ∠A = x, ∠B = x + 20°, ∠C = x + 40°. Số đo ∠A bằng bao nhiêu?`,
-  opts:[`30°`, `50°`, `40°`, `60°`], ans:2,
-  why:`x + (x + 20°) + (x + 40°) = 180° nên 3x = 120°, x = 40°.`},
- {q:`Góc ngoài tại đỉnh A của tam giác ABC bằng 130°. Số đo ∠A bằng bao nhiêu?`,
-  opts:[`40°`, `60°`, `130°`, `50°`], ans:3,
-  why:`Góc ngoài và góc trong tại cùng một đỉnh bù nhau: ∠A = 180° − 130° = 50°.`},
- {q:`Tam giác ABC vuông tại A, ∠B − ∠C = 20°. Số đo ∠B bằng bao nhiêu?`,
-  opts:[`55°`, `35°`, `45°`, `65°`], ans:0,
-  why:`∠B + ∠C = 90° và ∠B − ∠C = 20° nên ∠B = (90° + 20°) : 2 = 55°.`},
- {q:`Tam giác ABC có ∠A = 60°, góc ngoài tại đỉnh B bằng 140°. Số đo ∠C bằng bao nhiêu?`,
-  opts:[`60°`, `80°`, `70°`, `100°`], ans:1,
-  why:`∠B = 180° − 140° = 40°, nên ∠C = 180° − 60° − 40° = 80°.`},
- {q:`Một tam giác có hai góc là 25° và 65°. Tam giác đó là tam giác gì?`,
+  opts:[`\(30^{\circ}\), \(60^{\circ}\), \(90^{\circ}\)`, `\(30^{\circ}\), \(60^{\circ}\), \(100^{\circ}\)`, `\(50^{\circ}\), \(60^{\circ}\), \(70^{\circ}\)`, `\(40^{\circ}\), \(40^{\circ}\), \(100^{\circ}\)`], ans:1,
+  why:`\(30^{\circ}\) + \(60^{\circ}\) + \(100^{\circ}\) = \(190^{\circ}\) \(\ne\) \(180^{\circ}\) nên không thể là ba góc của một tam giác.`},
+ {q:`Tam giác ABC có \(\angle A\) = x, \(\angle B\) = x + \(20^{\circ}\), \(\angle C\) = x + \(40^{\circ}\). Số đo \(\angle A\) bằng bao nhiêu?`,
+  opts:[`\(30^{\circ}\)`, `\(50^{\circ}\)`, `\(40^{\circ}\)`, `\(60^{\circ}\)`], ans:2,
+  why:`x + (x + \(20^{\circ}\)) + (x + \(40^{\circ}\)) = \(180^{\circ}\) nên 3x = \(120^{\circ}\), x = \(40^{\circ}\).`},
+ {q:`Góc ngoài tại đỉnh A của tam giác ABC bằng \(130^{\circ}\). Số đo \(\angle A\) bằng bao nhiêu?`,
+  opts:[`\(40^{\circ}\)`, `\(60^{\circ}\)`, `\(130^{\circ}\)`, `\(50^{\circ}\)`], ans:3,
+  why:`Góc ngoài và góc trong tại cùng một đỉnh bù nhau: \(\angle A\) = \(180^{\circ}\) − \(130^{\circ}\) = \(50^{\circ}\).`},
+ {q:`Tam giác ABC vuông tại A, \(\angle B\) − \(\angle C\) = \(20^{\circ}\). Số đo \(\angle B\) bằng bao nhiêu?`,
+  opts:[`\(55^{\circ}\)`, `\(35^{\circ}\)`, `\(45^{\circ}\)`, `\(65^{\circ}\)`], ans:0,
+  why:`\(\angle B\) + \(\angle C\) = \(90^{\circ}\) và \(\angle B\) − \(\angle C\) = \(20^{\circ}\) nên \(\angle B\) = (\(90^{\circ}\) + \(20^{\circ}\)) : 2 = \(55^{\circ}\).`},
+ {q:`Tam giác ABC có \(\angle A\) = \(60^{\circ}\), góc ngoài tại đỉnh B bằng \(140^{\circ}\). Số đo \(\angle C\) bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(80^{\circ}\)`, `\(70^{\circ}\)`, `\(100^{\circ}\)`], ans:1,
+  why:`\(\angle B\) = \(180^{\circ}\) − \(140^{\circ}\) = \(40^{\circ}\), nên \(\angle C\) = \(180^{\circ}\) − \(60^{\circ}\) − \(40^{\circ}\) = \(80^{\circ}\).`},
+ {q:`Một tam giác có hai góc là \(25^{\circ}\) và \(65^{\circ}\). Tam giác đó là tam giác gì?`,
   opts:[`Tam giác nhọn`, `Tam giác tù`, `Tam giác vuông`, `Tam giác đều`], ans:2,
-  why:`Góc còn lại bằng 180° − 25° − 65° = 90° nên tam giác vuông.`},
+  why:`Góc còn lại bằng \(180^{\circ}\) − \(25^{\circ}\) − \(65^{\circ}\) = \(90^{\circ}\) nên tam giác vuông.`},
  {q:`Ba góc của một tam giác tỉ lệ với 3 : 4 : 5. Góc lớn nhất có số đo bằng bao nhiêu?`,
-  opts:[`60°`, `80°`, `90°`, `75°`], ans:3,
-  why:`Mỗi phần bằng 180° : (3 + 4 + 5) = 15°, góc lớn nhất bằng 5 · 15° = 75°.`},
- {q:`Góc ngoài tại một đỉnh của tam giác bằng 95°. Góc trong tại đỉnh đó bằng bao nhiêu?`,
-  opts:[`85°`, `75°`, `95°`, `105°`], ans:0,
-  why:`Góc trong và góc ngoài tại cùng một đỉnh bù nhau: 180° − 95° = 85°.`},
- {q:`Tam giác ABC có ∠A = 3x, ∠B = 2x, ∠C = x. Số đo ∠A bằng bao nhiêu?`,
-  opts:[`30°`, `90°`, `60°`, `120°`], ans:1,
-  why:`3x + 2x + x = 180° nên x = 30°, ∠A = 3 · 30° = 90°.`},
- {q:`Tam giác ABC có ∠A = 110°, ∠B = ∠C. Số đo ∠B bằng bao nhiêu?`,
-  opts:[`25°`, `45°`, `35°`, `70°`], ans:2,
-  why:`2∠B = 180° − 110° = 70° nên ∠B = 35°.`},
- {q:`Tam giác ABC có ∠B = 70°, ∠C = 50°. Góc ngoài tại đỉnh A bằng bao nhiêu?`,
-  opts:[`60°`, `110°`, `130°`, `120°`], ans:3,
-  why:`Góc ngoài tại A bằng ∠B + ∠C = 70° + 50° = 120°.`},
- {q:`Tam giác ABC có ∠A = 30°, ∠B = 2∠C. Số đo ∠C bằng bao nhiêu?`,
-  opts:[`50°`, `40°`, `60°`, `100°`], ans:0,
-  why:`30° + 2∠C + ∠C = 180° nên 3∠C = 150°, ∠C = 50°.`},
- {q:`Tam giác ABC vuông tại A, ∠B = 28°. Số đo ∠C bằng bao nhiêu?`,
-  opts:[`52°`, `62°`, `72°`, `152°`], ans:1,
-  why:`Hai góc nhọn phụ nhau: ∠C = 90° − 28° = 62°.`},
- {q:`Tam giác ABC có ∠A = x, ∠B = x + 10°, ∠C = 2x − 10°. Góc lớn nhất có số đo bằng bao nhiêu?`,
-  opts:[`45°`, `55°`, `80°`, `90°`], ans:2,
-  why:`x + (x + 10°) + (2x − 10°) = 180° nên x = 45°, các góc là 45°, 55°, 80°; góc lớn nhất là 80°.`},
+  opts:[`\(60^{\circ}\)`, `\(80^{\circ}\)`, `\(90^{\circ}\)`, `\(75^{\circ}\)`], ans:3,
+  why:`Mỗi phần bằng \(180^{\circ}\) : (3 + 4 + 5) = \(15^{\circ}\), góc lớn nhất bằng 5 \(\cdot\) \(15^{\circ}\) = \(75^{\circ}\).`},
+ {q:`Góc ngoài tại một đỉnh của tam giác bằng \(95^{\circ}\). Góc trong tại đỉnh đó bằng bao nhiêu?`,
+  opts:[`\(85^{\circ}\)`, `\(75^{\circ}\)`, `\(95^{\circ}\)`, `\(105^{\circ}\)`], ans:0,
+  why:`Góc trong và góc ngoài tại cùng một đỉnh bù nhau: \(180^{\circ}\) − \(95^{\circ}\) = \(85^{\circ}\).`},
+ {q:`Tam giác ABC có \(\angle A\) = 3x, \(\angle B\) = 2x, \(\angle C\) = x. Số đo \(\angle A\) bằng bao nhiêu?`,
+  opts:[`\(30^{\circ}\)`, `\(90^{\circ}\)`, `\(60^{\circ}\)`, `\(120^{\circ}\)`], ans:1,
+  why:`3x + 2x + x = \(180^{\circ}\) nên x = \(30^{\circ}\), \(\angle A\) = 3 \(\cdot\) \(30^{\circ}\) = \(90^{\circ}\).`},
+ {q:`Tam giác ABC có \(\angle A\) = \(110^{\circ}\), \(\angle B\) = \(\angle C\). Số đo \(\angle B\) bằng bao nhiêu?`,
+  opts:[`\(25^{\circ}\)`, `\(45^{\circ}\)`, `\(35^{\circ}\)`, `\(70^{\circ}\)`], ans:2,
+  why:`2\(\angle B\) = \(180^{\circ}\) − \(110^{\circ}\) = \(70^{\circ}\) nên \(\angle B\) = \(35^{\circ}\).`},
+ {q:`Tam giác ABC có \(\angle B\) = \(70^{\circ}\), \(\angle C\) = \(50^{\circ}\). Góc ngoài tại đỉnh A bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(110^{\circ}\)`, `\(130^{\circ}\)`, `\(120^{\circ}\)`], ans:3,
+  why:`Góc ngoài tại A bằng \(\angle B\) + \(\angle C\) = \(70^{\circ}\) + \(50^{\circ}\) = \(120^{\circ}\).`},
+ {q:`Tam giác ABC có \(\angle A\) = \(30^{\circ}\), \(\angle B\) = 2\(\angle C\). Số đo \(\angle C\) bằng bao nhiêu?`,
+  opts:[`\(50^{\circ}\)`, `\(40^{\circ}\)`, `\(60^{\circ}\)`, `\(100^{\circ}\)`], ans:0,
+  why:`\(30^{\circ}\) + 2\(\angle C\) + \(\angle C\) = \(180^{\circ}\) nên 3\(\angle C\) = \(150^{\circ}\), \(\angle C\) = \(50^{\circ}\).`},
+ {q:`Tam giác ABC vuông tại A, \(\angle B\) = \(28^{\circ}\). Số đo \(\angle C\) bằng bao nhiêu?`,
+  opts:[`\(52^{\circ}\)`, `\(62^{\circ}\)`, `\(72^{\circ}\)`, `\(152^{\circ}\)`], ans:1,
+  why:`Hai góc nhọn phụ nhau: \(\angle C\) = \(90^{\circ}\) − \(28^{\circ}\) = \(62^{\circ}\).`},
+ {q:`Tam giác ABC có \(\angle A\) = x, \(\angle B\) = x + \(10^{\circ}\), \(\angle C\) = 2x − \(10^{\circ}\). Góc lớn nhất có số đo bằng bao nhiêu?`,
+  opts:[`\(45^{\circ}\)`, `\(55^{\circ}\)`, `\(80^{\circ}\)`, `\(90^{\circ}\)`], ans:2,
+  why:`x + (x + \(10^{\circ}\)) + (2x − \(10^{\circ}\)) = \(180^{\circ}\) nên x = \(45^{\circ}\), các góc là \(45^{\circ}\), \(55^{\circ}\), \(80^{\circ}\); góc lớn nhất là \(80^{\circ}\).`},
  {q:`Phát biểu nào đúng về góc ngoài của tam giác?`,
-  opts:[`Góc ngoài bằng tổng ba góc trong của tam giác`, `Góc ngoài luôn bằng 90°`, `Góc ngoài bằng góc trong kề với nó`, `Góc ngoài bằng tổng hai góc trong không kề với nó`], ans:3,
+  opts:[`Góc ngoài bằng tổng ba góc trong của tam giác`, `Góc ngoài luôn bằng \(90^{\circ}\)`, `Góc ngoài bằng góc trong kề với nó`, `Góc ngoài bằng tổng hai góc trong không kề với nó`], ans:3,
   why:`Theo tính chất góc ngoài của tam giác, góc ngoài bằng tổng hai góc trong không kề với nó.`},
- {q:`Tam giác ABC có ∠A = 55°, ∠B = 55°. Số đo ∠C bằng bao nhiêu?`,
-  opts:[`70°`, `60°`, `80°`, `125°`], ans:0,
-  why:`∠C = 180° − 55° − 55° = 70°.`},
- {q:`Mái nhà có dạng tam giác với góc ở đỉnh bằng 40°, hai góc ở đáy bằng nhau. Mỗi góc ở đáy bằng bao nhiêu?`,
-  opts:[`60°`, `70°`, `80°`, `140°`], ans:1,
-  why:`Mỗi góc ở đáy bằng (180° − 40°) : 2 = 70°.`}
+ {q:`Tam giác ABC có \(\angle A\) = \(55^{\circ}\), \(\angle B\) = \(55^{\circ}\). Số đo \(\angle C\) bằng bao nhiêu?`,
+  opts:[`\(70^{\circ}\)`, `\(60^{\circ}\)`, `\(80^{\circ}\)`, `\(125^{\circ}\)`], ans:0,
+  why:`\(\angle C\) = \(180^{\circ}\) − \(55^{\circ}\) − \(55^{\circ}\) = \(70^{\circ}\).`},
+ {q:`Mái nhà có dạng tam giác với góc ở đỉnh bằng \(40^{\circ}\), hai góc ở đáy bằng nhau. Mỗi góc ở đáy bằng bao nhiêu?`,
+  opts:[`\(60^{\circ}\)`, `\(70^{\circ}\)`, `\(80^{\circ}\)`, `\(140^{\circ}\)`], ans:1,
+  why:`Mỗi góc ở đáy bằng (\(180^{\circ}\) − \(40^{\circ}\)) : 2 = \(70^{\circ}\).`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

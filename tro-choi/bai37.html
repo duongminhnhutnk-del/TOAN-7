@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Xếp khối thần kỳ — Toán 7 · Bài 37. Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,7 +208,7 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Hình lăng trụ đứng tam giác có hai mặt đáy là hình gì?`,
   opts:[`Hình thang`, `Hình tam giác bằng nhau`, `Hình chữ nhật`, `Hình vuông`], ans:1,
@@ -243,39 +244,39 @@ const BANK = [
   opts:[`Cạnh bên`, `Cạnh đáy`, `Đường chéo đáy`, `Chu vi đáy`], ans:0,
   why:`Chiều cao bằng độ dài cạnh bên vì cạnh bên vuông góc với đáy.`},
  {q:`Diện tích xung quanh của hình lăng trụ đứng được tính bằng công thức nào?`,
-  opts:[`Diện tích đáy × 2`, `Diện tích đáy × chiều cao`, `Chu vi đáy × chiều cao`, `Chu vi đáy + chiều cao`], ans:2,
-  why:`Sxq = chu vi đáy × chiều cao.`},
+  opts:[`Diện tích đáy \(\times\) 2`, `Diện tích đáy \(\times\) chiều cao`, `Chu vi đáy \(\times\) chiều cao`, `Chu vi đáy + chiều cao`], ans:2,
+  why:`Sxq = chu vi đáy \(\times\) chiều cao.`},
  {q:`Thể tích của hình lăng trụ đứng được tính bằng công thức nào?`,
-  opts:[`Chu vi đáy × chiều cao`, `Tổng các cạnh`, `Diện tích đáy × chiều cao`, `Diện tích xung quanh × 2`], ans:2,
-  why:`V = diện tích đáy × chiều cao.`},
+  opts:[`Chu vi đáy \(\times\) chiều cao`, `Tổng các cạnh`, `Diện tích đáy \(\times\) chiều cao`, `Diện tích xung quanh \(\times\) 2`], ans:2,
+  why:`V = diện tích đáy \(\times\) chiều cao.`},
  {q:`Diện tích toàn phần của hình lăng trụ đứng bằng gì?`,
-  opts:[`Thể tích + Sxq`, `Sxq × diện tích đáy`, `Sxq + 2 × diện tích đáy`, `Sxq + diện tích một đáy`], ans:2,
+  opts:[`Thể tích + Sxq`, `Sxq \(\times\) diện tích đáy`, `Sxq + 2 \(\times\) diện tích đáy`, `Sxq + diện tích một đáy`], ans:2,
   why:`Stp = Sxq + 2Sđáy.`},
  {q:`Lăng trụ đứng tam giác có đáy là tam giác cạnh 3 cm, 4 cm, 5 cm, chiều cao 10 cm. Diện tích xung quanh bằng bao nhiêu?`,
-  opts:[`120 cm²`, `60 cm²`, `12 cm²`, `150 cm²`], ans:0,
-  why:`Chu vi đáy = 12 cm; Sxq = 12 × 10 = 120 cm².`},
- {q:`Lăng trụ đứng tam giác có diện tích đáy 24 cm², chiều cao 5 cm. Thể tích bằng bao nhiêu?`,
-  opts:[`120 cm³`, `29 cm³`, `60 cm³`, `240 cm³`], ans:0,
-  why:`V = 24 × 5 = 120 cm³.`},
+  opts:[`120 c\(m^{2}\)`, `60 c\(m^{2}\)`, `12 c\(m^{2}\)`, `150 c\(m^{2}\)`], ans:0,
+  why:`Chu vi đáy = 12 cm; Sxq = 12 \(\times\) 10 = 120 c\(m^{2}\).`},
+ {q:`Lăng trụ đứng tam giác có diện tích đáy 24 c\(m^{2}\), chiều cao 5 cm. Thể tích bằng bao nhiêu?`,
+  opts:[`120 c\(m^{3}\)`, `29 c\(m^{3}\)`, `60 c\(m^{3}\)`, `240 c\(m^{3}\)`], ans:0,
+  why:`V = 24 \(\times\) 5 = 120 c\(m^{3}\).`},
  {q:`Lăng trụ đứng có chu vi đáy 20 cm, chiều cao 7 cm. Diện tích xung quanh bằng bao nhiêu?`,
-  opts:[`70 cm²`, `280 cm²`, `140 cm²`, `27 cm²`], ans:2,
-  why:`Sxq = 20 × 7 = 140 cm².`},
- {q:`Lăng trụ đứng tứ giác có đáy là hình chữ nhật 6 cm × 4 cm, chiều cao 5 cm. Thể tích bằng bao nhiêu?`,
-  opts:[`100 cm³`, `240 cm³`, `60 cm³`, `120 cm³`], ans:3,
-  why:`Diện tích đáy = 24 cm²; V = 24 × 5 = 120 cm³.`},
+  opts:[`70 c\(m^{2}\)`, `280 c\(m^{2}\)`, `140 c\(m^{2}\)`, `27 c\(m^{2}\)`], ans:2,
+  why:`Sxq = 20 \(\times\) 7 = 140 c\(m^{2}\).`},
+ {q:`Lăng trụ đứng tứ giác có đáy là hình chữ nhật 6 cm \(\times\) 4 cm, chiều cao 5 cm. Thể tích bằng bao nhiêu?`,
+  opts:[`100 c\(m^{3}\)`, `240 c\(m^{3}\)`, `60 c\(m^{3}\)`, `120 c\(m^{3}\)`], ans:3,
+  why:`Diện tích đáy = 24 c\(m^{2}\); V = 24 \(\times\) 5 = 120 c\(m^{3}\).`},
  {q:`Lăng trụ đứng tứ giác có đáy là hình vuông cạnh 5 cm, chiều cao 8 cm. Diện tích xung quanh bằng bao nhiêu?`,
-  opts:[`80 cm²`, `160 cm²`, `40 cm²`, `200 cm²`], ans:1,
-  why:`Chu vi đáy = 20 cm; Sxq = 20 × 8 = 160 cm².`},
+  opts:[`80 c\(m^{2}\)`, `160 c\(m^{2}\)`, `40 c\(m^{2}\)`, `200 c\(m^{2}\)`], ans:1,
+  why:`Chu vi đáy = 20 cm; Sxq = 20 \(\times\) 8 = 160 c\(m^{2}\).`},
  {q:`Lăng trụ đứng tam giác có đáy là tam giác vuông hai cạnh góc vuông 6 cm và 8 cm, chiều cao lăng trụ 10 cm. Thể tích bằng bao nhiêu?`,
-  opts:[`480 cm³`, `60 cm³`, `120 cm³`, `240 cm³`], ans:3,
-  why:`Diện tích đáy = 6×8:2 = 24 cm²; V = 24 × 10 = 240 cm³.`},
- {q:`Một chiếc lều dạng lăng trụ đứng tam giác có diện tích đáy 3 m², chiều dài lều (chiều cao lăng trụ) 4 m. Thể tích lều bằng bao nhiêu?`,
-  opts:[`1,5 m³`, `12 m³`, `7 m³`, `24 m³`], ans:1,
-  why:`V = 3 × 4 = 12 m³.`},
- {q:`Lăng trụ đứng có diện tích xung quanh 180 cm², chu vi đáy 30 cm. Chiều cao bằng bao nhiêu?`,
+  opts:[`480 c\(m^{3}\)`, `60 c\(m^{3}\)`, `120 c\(m^{3}\)`, `240 c\(m^{3}\)`], ans:3,
+  why:`Diện tích đáy = 6\(\times\)8:2 = 24 c\(m^{2}\); V = 24 \(\times\) 10 = 240 c\(m^{3}\).`},
+ {q:`Một chiếc lều dạng lăng trụ đứng tam giác có diện tích đáy 3 \(m^{2}\), chiều dài lều (chiều cao lăng trụ) 4 m. Thể tích lều bằng bao nhiêu?`,
+  opts:[`1,5 \(m^{3}\)`, `12 \(m^{3}\)`, `7 \(m^{3}\)`, `24 \(m^{3}\)`], ans:1,
+  why:`V = 3 \(\times\) 4 = 12 \(m^{3}\).`},
+ {q:`Lăng trụ đứng có diện tích xung quanh 180 c\(m^{2}\), chu vi đáy 30 cm. Chiều cao bằng bao nhiêu?`,
   opts:[`5 cm`, `9 cm`, `15 cm`, `6 cm`], ans:3,
   why:`Chiều cao = 180 : 30 = 6 cm.`},
- {q:`Lăng trụ đứng có thể tích 200 cm³, diện tích đáy 25 cm². Chiều cao bằng bao nhiêu?`,
+ {q:`Lăng trụ đứng có thể tích 200 c\(m^{3}\), diện tích đáy 25 c\(m^{2}\). Chiều cao bằng bao nhiêu?`,
   opts:[`4 cm`, `10 cm`, `25 cm`, `8 cm`], ans:3,
   why:`Chiều cao = 200 : 25 = 8 cm.`},
  {q:`Khẳng định nào sau đây đúng?`,
@@ -285,20 +286,20 @@ const BANK = [
   opts:[`Hình chóp`, `Lăng trụ đứng tam giác`, `Lăng trụ đứng tứ giác`, `Hình trụ`], ans:2,
   why:`Đáy hình lập phương là hình vuông, một tứ giác, nên nó là lăng trụ đứng tứ giác đặc biệt.`},
  {q:`Lăng trụ đứng tam giác có các cạnh đáy 5 cm, 5 cm, 6 cm, chiều cao 9 cm. Diện tích xung quanh bằng bao nhiêu?`,
-  opts:[`144 cm²`, `162 cm²`, `45 cm²`, `72 cm²`], ans:0,
-  why:`Chu vi đáy = 16 cm; Sxq = 16 × 9 = 144 cm².`},
- {q:`Lăng trụ đứng có Sxq = 96 cm², diện tích đáy 20 cm². Diện tích toàn phần bằng bao nhiêu?`,
-  opts:[`76 cm²`, `136 cm²`, `116 cm²`, `192 cm²`], ans:1,
-  why:`Stp = 96 + 2×20 = 136 cm².`},
+  opts:[`144 c\(m^{2}\)`, `162 c\(m^{2}\)`, `45 c\(m^{2}\)`, `72 c\(m^{2}\)`], ans:0,
+  why:`Chu vi đáy = 16 cm; Sxq = 16 \(\times\) 9 = 144 c\(m^{2}\).`},
+ {q:`Lăng trụ đứng có Sxq = 96 c\(m^{2}\), diện tích đáy 20 c\(m^{2}\). Diện tích toàn phần bằng bao nhiêu?`,
+  opts:[`76 c\(m^{2}\)`, `136 c\(m^{2}\)`, `116 c\(m^{2}\)`, `192 c\(m^{2}\)`], ans:1,
+  why:`Stp = 96 + 2\(\times\)20 = 136 c\(m^{2}\).`},
  {q:`Một khối gỗ dạng lăng trụ đứng tam giác, đáy là tam giác có cạnh đáy 8 cm và chiều cao tương ứng 5 cm, chiều cao lăng trụ 12 cm. Thể tích khối gỗ bằng bao nhiêu?`,
-  opts:[`120 cm³`, `480 cm³`, `96 cm³`, `240 cm³`], ans:3,
-  why:`Diện tích đáy = 8×5:2 = 20 cm²; V = 20 × 12 = 240 cm³.`},
+  opts:[`120 c\(m^{3}\)`, `480 c\(m^{3}\)`, `96 c\(m^{3}\)`, `240 c\(m^{3}\)`], ans:3,
+  why:`Diện tích đáy = 8\(\times\)5:2 = 20 c\(m^{2}\); V = 20 \(\times\) 12 = 240 c\(m^{3}\).`},
  {q:`Số mặt bên của hình lăng trụ đứng tứ giác là bao nhiêu?`,
   opts:[`2`, `4`, `6`, `3`], ans:1,
   why:`Đáy tứ giác có 4 cạnh nên có 4 mặt bên.`},
  {q:`Chiều cao của lăng trụ đứng tăng gấp đôi, đáy giữ nguyên, thì thể tích thay đổi thế nào?`,
   opts:[`Tăng gấp bốn`, `Tăng gấp đôi`, `Giảm một nửa`, `Không đổi`], ans:1,
-  why:`V = Sđáy × chiều cao nên chiều cao gấp đôi thì thể tích gấp đôi.`}
+  why:`V = Sđáy \(\times\) chiều cao nên chiều cao gấp đôi thì thể tích gấp đôi.`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ai là triệu phú — Toán 7 · Bài 35. Sự đồng quy của ba đường trung trực, ba đường cao trong một tam giác</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,7 +208,7 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
  {q:`Đường trung trực của một đoạn thẳng là đường thẳng có tính chất gì?`,
   opts:[`Đi qua trung điểm và vuông góc với đoạn thẳng`, `Đi qua một đầu mút`, `Chia đoạn thẳng thành ba phần`, `Song song với đoạn thẳng`], ans:0,
@@ -247,7 +248,7 @@ const BANK = [
   why:`Trực tâm của tam giác tù nằm bên ngoài tam giác.`},
  {q:`Tam giác ABC vuông tại A. Đường cao kẻ từ B là đoạn nào?`,
   opts:[`Đường qua B song song AC`, `BA`, `AC`, `BC`], ans:1,
-  why:`BA ⊥ AC nên BA là đường cao kẻ từ B.`},
+  why:`BA \(\perp\) AC nên BA là đường cao kẻ từ B.`},
  {q:`Tam giác ABC vuông tại A. Trực tâm của tam giác là điểm nào?`,
   opts:[`C`, `B`, `A`, `Trung điểm BC`], ans:2,
   why:`Trực tâm tam giác vuông tại đỉnh góc vuông A.`},
@@ -276,10 +277,10 @@ const BANK = [
   opts:[`Ba trung trực đồng quy tại điểm cách đều ba đỉnh`, `Ba đường cao đồng quy tại trực tâm`, `Giao điểm ba trung trực cách đều ba cạnh của mọi tam giác`, `Trực tâm tam giác vuông nằm tại đỉnh góc vuông`], ans:2,
   why:`Giao điểm ba trung trực cách đều ba đỉnh; điểm cách đều ba cạnh là giao điểm ba phân giác.`},
  {q:`Tam giác ABC nhọn có AH là đường cao, H thuộc BC. Góc AHB bằng bao nhiêu?`,
-  opts:[`60°`, `45°`, `180°`, `90°`], ans:3,
-  why:`AH ⊥ BC nên góc AHB = 90°.`},
+  opts:[`\(60^{\circ}\)`, `\(45^{\circ}\)`, `\(180^{\circ}\)`, `\(90^{\circ}\)`], ans:3,
+  why:`AH \(\perp\) BC nên góc AHB = \(90^{\circ}\).`},
  {q:`Cho đoạn AB = 10 cm, M là trung điểm, d là trung trực của AB. Điểm M có tính chất gì với d?`,
-  opts:[`M thuộc d và d ⊥ AB`, `d đi qua A`, `d song song AB`, `M không thuộc d`], ans:0,
+  opts:[`M thuộc d và d \(\perp\) AB`, `d đi qua A`, `d song song AB`, `M không thuộc d`], ans:0,
   why:`Trung trực đi qua trung điểm M và vuông góc AB.`},
  {q:`Điểm O là giao điểm ba trung trực của tam giác ABC, OA = 7 cm. Độ dài OB và OC bằng bao nhiêu?`,
   opts:[`Không xác định được`, `OB = OC = 14 cm`, `OB = OC = 7 cm`, `OB = 7 cm, OC khác 7 cm`], ans:2,
@@ -290,7 +291,7 @@ const BANK = [
  {q:`Một biển báo hình tam giác cần treo sao cho điểm treo cách đều ba đỉnh. Điểm treo là giao điểm của ba đường nào?`,
   opts:[`Ba trung trực`, `Ba trung tuyến`, `Ba đường cao`, `Ba phân giác`], ans:0,
   why:`Điểm cách đều ba đỉnh là giao điểm ba trung trực.`},
- {q:`Tam giác ABC có H là trực tâm và góc A = 90°. Điểm H trùng với điểm nào?`,
+ {q:`Tam giác ABC có H là trực tâm và góc A = \(90^{\circ}\). Điểm H trùng với điểm nào?`,
   opts:[`A`, `B`, `Trung điểm BC`, `C`], ans:0,
   why:`Trực tâm tam giác vuông tại A trùng đỉnh A.`},
  {q:`Khẳng định nào đúng về đường cao trong tam giác tù?`,
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

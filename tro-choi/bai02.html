@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đua xe tốc độ — Toán 7 · Bài 2. Cộng, trừ, nhân, chia số hữu tỉ</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,67 +208,67 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
- {q:`Kết quả của phép tính <span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span> là:`,
-  opts:[`<span class="frac"><span>5</span><span>6</span></span>`, `−<span class="frac"><span>5</span><span>6</span></span>`, `1`, `<span class="frac"><span>2</span><span>3</span></span>`], ans:0,
-  why:`Quy đồng mẫu rồi cộng tử: <span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span> = <span class="frac"><span>5</span><span>6</span></span>.`},
- {q:`Kết quả của phép tính −<span class="frac"><span>3</span><span>4</span></span> + <span class="frac"><span>5</span><span>6</span></span> là:`,
-  opts:[`−<span class="frac"><span>1</span><span>12</span></span>`, `<span class="frac"><span>1</span><span>12</span></span>`, `<span class="frac"><span>1</span><span>4</span></span>`, `<span class="frac"><span>13</span><span>12</span></span>`], ans:1,
-  why:`Quy đồng mẫu rồi cộng tử: −<span class="frac"><span>3</span><span>4</span></span> + <span class="frac"><span>5</span><span>6</span></span> = <span class="frac"><span>1</span><span>12</span></span>.`},
- {q:`Kết quả của phép tính <span class="frac"><span>2</span><span>5</span></span> + −<span class="frac"><span>7</span><span>10</span></span> là:`,
-  opts:[`<span class="frac"><span>3</span><span>10</span></span>`, `−<span class="frac"><span>2</span><span>15</span></span>`, `−<span class="frac"><span>3</span><span>10</span></span>`, `−<span class="frac"><span>7</span><span>15</span></span>`], ans:2,
-  why:`Quy đồng mẫu rồi cộng tử: <span class="frac"><span>2</span><span>5</span></span> + −<span class="frac"><span>7</span><span>10</span></span> = −<span class="frac"><span>3</span><span>10</span></span>.`},
- {q:`Kết quả của phép tính −<span class="frac"><span>1</span><span>6</span></span> + −<span class="frac"><span>1</span><span>3</span></span> là:`,
-  opts:[`<span class="frac"><span>1</span><span>2</span></span>`, `−<span class="frac"><span>1</span><span>3</span></span>`, `−<span class="frac"><span>2</span><span>3</span></span>`, `−<span class="frac"><span>1</span><span>2</span></span>`], ans:3,
-  why:`Quy đồng mẫu rồi cộng tử: −<span class="frac"><span>1</span><span>6</span></span> + −<span class="frac"><span>1</span><span>3</span></span> = −<span class="frac"><span>1</span><span>2</span></span>.`},
- {q:`Kết quả của phép tính <span class="frac"><span>5</span><span>8</span></span> + −<span class="frac"><span>1</span><span>4</span></span> là:`,
-  opts:[`<span class="frac"><span>3</span><span>8</span></span>`, `−<span class="frac"><span>3</span><span>8</span></span>`, `<span class="frac"><span>13</span><span>24</span></span>`, `<span class="frac"><span>5</span><span>24</span></span>`], ans:0,
-  why:`Quy đồng mẫu rồi cộng tử: <span class="frac"><span>5</span><span>8</span></span> + −<span class="frac"><span>1</span><span>4</span></span> = <span class="frac"><span>3</span><span>8</span></span>.`},
- {q:`Kết quả của phép tính <span class="frac"><span>3</span><span>4</span></span> − (<span class="frac"><span>5</span><span>8</span></span>) là:`,
-  opts:[`−<span class="frac"><span>1</span><span>8</span></span>`, `<span class="frac"><span>1</span><span>8</span></span>`, `<span class="frac"><span>7</span><span>24</span></span>`, `−<span class="frac"><span>1</span><span>24</span></span>`], ans:1,
-  why:`Trừ một số là cộng số đối: <span class="frac"><span>3</span><span>4</span></span> − (<span class="frac"><span>5</span><span>8</span></span>) = <span class="frac"><span>1</span><span>8</span></span>.`},
- {q:`Kết quả của phép tính −<span class="frac"><span>2</span><span>3</span></span> − (<span class="frac"><span>1</span><span>6</span></span>) là:`,
-  opts:[`<span class="frac"><span>5</span><span>6</span></span>`, `−<span class="frac"><span>2</span><span>3</span></span>`, `−<span class="frac"><span>5</span><span>6</span></span>`, `−1`], ans:2,
-  why:`Trừ một số là cộng số đối: −<span class="frac"><span>2</span><span>3</span></span> − (<span class="frac"><span>1</span><span>6</span></span>) = −<span class="frac"><span>5</span><span>6</span></span>.`},
- {q:`Kết quả của phép tính <span class="frac"><span>1</span><span>5</span></span> − (−<span class="frac"><span>3</span><span>10</span></span>) là:`,
-  opts:[`−<span class="frac"><span>1</span><span>2</span></span>`, `<span class="frac"><span>2</span><span>3</span></span>`, `<span class="frac"><span>1</span><span>3</span></span>`, `<span class="frac"><span>1</span><span>2</span></span>`], ans:3,
-  why:`Trừ một số là cộng số đối: <span class="frac"><span>1</span><span>5</span></span> − (−<span class="frac"><span>3</span><span>10</span></span>) = <span class="frac"><span>1</span><span>2</span></span>.`},
- {q:`Kết quả của phép tính (−<span class="frac"><span>2</span><span>3</span></span>) · (<span class="frac"><span>9</span><span>10</span></span>) là:`,
-  opts:[`−<span class="frac"><span>3</span><span>5</span></span>`, `<span class="frac"><span>3</span><span>5</span></span>`, `−<span class="frac"><span>13</span><span>30</span></span>`, `−<span class="frac"><span>23</span><span>30</span></span>`], ans:0,
-  why:`Nhân tử với tử, mẫu với mẫu rồi rút gọn: (−<span class="frac"><span>2</span><span>3</span></span>) · (<span class="frac"><span>9</span><span>10</span></span>) = −<span class="frac"><span>3</span><span>5</span></span>.`},
- {q:`Kết quả của phép tính (<span class="frac"><span>5</span><span>6</span></span>) · (−<span class="frac"><span>12</span><span>5</span></span>) là:`,
-  opts:[`2`, `−2`, `−<span class="frac"><span>11</span><span>6</span></span>`, `−<span class="frac"><span>13</span><span>6</span></span>`], ans:1,
-  why:`Nhân tử với tử, mẫu với mẫu rồi rút gọn: (<span class="frac"><span>5</span><span>6</span></span>) · (−<span class="frac"><span>12</span><span>5</span></span>) = −2.`},
- {q:`Kết quả của phép tính (−<span class="frac"><span>3</span><span>7</span></span>) · (−<span class="frac"><span>14</span><span>9</span></span>) là:`,
-  opts:[`−<span class="frac"><span>2</span><span>3</span></span>`, `<span class="frac"><span>5</span><span>6</span></span>`, `<span class="frac"><span>2</span><span>3</span></span>`, `<span class="frac"><span>1</span><span>2</span></span>`], ans:2,
-  why:`Nhân tử với tử, mẫu với mẫu rồi rút gọn: (−<span class="frac"><span>3</span><span>7</span></span>) · (−<span class="frac"><span>14</span><span>9</span></span>) = <span class="frac"><span>2</span><span>3</span></span>.`},
- {q:`Kết quả của phép tính (<span class="frac"><span>4</span><span>5</span></span>) : (−<span class="frac"><span>8</span><span>15</span></span>) là:`,
-  opts:[`<span class="frac"><span>3</span><span>2</span></span>`, `−<span class="frac"><span>4</span><span>3</span></span>`, `−<span class="frac"><span>5</span><span>3</span></span>`, `−<span class="frac"><span>3</span><span>2</span></span>`], ans:3,
-  why:`Chia cho một số là nhân với số nghịch đảo của nó: (<span class="frac"><span>4</span><span>5</span></span>) : (−<span class="frac"><span>8</span><span>15</span></span>) = −<span class="frac"><span>3</span><span>2</span></span>.`},
- {q:`Kết quả của phép tính (−<span class="frac"><span>9</span><span>10</span></span>) : (<span class="frac"><span>3</span><span>5</span></span>) là:`,
-  opts:[`−<span class="frac"><span>3</span><span>2</span></span>`, `<span class="frac"><span>3</span><span>2</span></span>`, `−<span class="frac"><span>4</span><span>3</span></span>`, `−<span class="frac"><span>5</span><span>3</span></span>`], ans:0,
-  why:`Chia cho một số là nhân với số nghịch đảo của nó: (−<span class="frac"><span>9</span><span>10</span></span>) : (<span class="frac"><span>3</span><span>5</span></span>) = −<span class="frac"><span>3</span><span>2</span></span>.`},
- {q:`Kết quả của phép tính (−<span class="frac"><span>7</span><span>12</span></span>) : (−<span class="frac"><span>14</span><span>3</span></span>) là:`,
-  opts:[`−<span class="frac"><span>1</span><span>8</span></span>`, `<span class="frac"><span>1</span><span>8</span></span>`, `<span class="frac"><span>7</span><span>24</span></span>`, `−<span class="frac"><span>1</span><span>24</span></span>`], ans:1,
-  why:`Chia cho một số là nhân với số nghịch đảo của nó: (−<span class="frac"><span>7</span><span>12</span></span>) : (−<span class="frac"><span>14</span><span>3</span></span>) = <span class="frac"><span>1</span><span>8</span></span>.`},
+ {q:`Kết quả của phép tính \(\dfrac{1}{2}\) + \(\dfrac{1}{3}\) là:`,
+  opts:[`\(\dfrac{5}{6}\)`, `\(\dfrac{-5}{6}\)`, `1`, `\(\dfrac{2}{3}\)`], ans:0,
+  why:`Quy đồng mẫu rồi cộng tử: \(\dfrac{1}{2}\) + \(\dfrac{1}{3}\) = \(\dfrac{5}{6}\).`},
+ {q:`Kết quả của phép tính \(\dfrac{-3}{4}\) + \(\dfrac{5}{6}\) là:`,
+  opts:[`\(\dfrac{-1}{12}\)`, `\(\dfrac{1}{12}\)`, `\(\dfrac{1}{4}\)`, `\(\dfrac{13}{12}\)`], ans:1,
+  why:`Quy đồng mẫu rồi cộng tử: \(\dfrac{-3}{4}\) + \(\dfrac{5}{6}\) = \(\dfrac{1}{12}\).`},
+ {q:`Kết quả của phép tính \(\dfrac{2}{5}\) + \(\dfrac{-7}{10}\) là:`,
+  opts:[`\(\dfrac{3}{10}\)`, `\(\dfrac{-2}{15}\)`, `\(\dfrac{-3}{10}\)`, `\(\dfrac{-7}{15}\)`], ans:2,
+  why:`Quy đồng mẫu rồi cộng tử: \(\dfrac{2}{5}\) + \(\dfrac{-7}{10}\) = \(\dfrac{-3}{10}\).`},
+ {q:`Kết quả của phép tính \(\dfrac{-1}{6}\) + \(\dfrac{-1}{3}\) là:`,
+  opts:[`\(\dfrac{1}{2}\)`, `\(\dfrac{-1}{3}\)`, `\(\dfrac{-2}{3}\)`, `\(\dfrac{-1}{2}\)`], ans:3,
+  why:`Quy đồng mẫu rồi cộng tử: \(\dfrac{-1}{6}\) + \(\dfrac{-1}{3}\) = \(\dfrac{-1}{2}\).`},
+ {q:`Kết quả của phép tính \(\dfrac{5}{8}\) + \(\dfrac{-1}{4}\) là:`,
+  opts:[`\(\dfrac{3}{8}\)`, `\(\dfrac{-3}{8}\)`, `\(\dfrac{13}{24}\)`, `\(\dfrac{5}{24}\)`], ans:0,
+  why:`Quy đồng mẫu rồi cộng tử: \(\dfrac{5}{8}\) + \(\dfrac{-1}{4}\) = \(\dfrac{3}{8}\).`},
+ {q:`Kết quả của phép tính \(\dfrac{3}{4}\) − (\(\dfrac{5}{8}\)) là:`,
+  opts:[`\(\dfrac{-1}{8}\)`, `\(\dfrac{1}{8}\)`, `\(\dfrac{7}{24}\)`, `\(\dfrac{-1}{24}\)`], ans:1,
+  why:`Trừ một số là cộng số đối: \(\dfrac{3}{4}\) − (\(\dfrac{5}{8}\)) = \(\dfrac{1}{8}\).`},
+ {q:`Kết quả của phép tính \(\dfrac{-2}{3}\) − (\(\dfrac{1}{6}\)) là:`,
+  opts:[`\(\dfrac{5}{6}\)`, `\(\dfrac{-2}{3}\)`, `\(\dfrac{-5}{6}\)`, `−1`], ans:2,
+  why:`Trừ một số là cộng số đối: \(\dfrac{-2}{3}\) − (\(\dfrac{1}{6}\)) = \(\dfrac{-5}{6}\).`},
+ {q:`Kết quả của phép tính \(\dfrac{1}{5}\) − (\(\dfrac{-3}{10}\)) là:`,
+  opts:[`\(\dfrac{-1}{2}\)`, `\(\dfrac{2}{3}\)`, `\(\dfrac{1}{3}\)`, `\(\dfrac{1}{2}\)`], ans:3,
+  why:`Trừ một số là cộng số đối: \(\dfrac{1}{5}\) − (\(\dfrac{-3}{10}\)) = \(\dfrac{1}{2}\).`},
+ {q:`Kết quả của phép tính (\(\dfrac{-2}{3}\)) \(\cdot\) (\(\dfrac{9}{10}\)) là:`,
+  opts:[`\(\dfrac{-3}{5}\)`, `\(\dfrac{3}{5}\)`, `\(\dfrac{-13}{30}\)`, `\(\dfrac{-23}{30}\)`], ans:0,
+  why:`Nhân tử với tử, mẫu với mẫu rồi rút gọn: (\(\dfrac{-2}{3}\)) \(\cdot\) (\(\dfrac{9}{10}\)) = \(\dfrac{-3}{5}\).`},
+ {q:`Kết quả của phép tính (\(\dfrac{5}{6}\)) \(\cdot\) (\(\dfrac{-12}{5}\)) là:`,
+  opts:[`2`, `−2`, `\(\dfrac{-11}{6}\)`, `\(\dfrac{-13}{6}\)`], ans:1,
+  why:`Nhân tử với tử, mẫu với mẫu rồi rút gọn: (\(\dfrac{5}{6}\)) \(\cdot\) (\(\dfrac{-12}{5}\)) = −2.`},
+ {q:`Kết quả của phép tính (\(\dfrac{-3}{7}\)) \(\cdot\) (\(\dfrac{-14}{9}\)) là:`,
+  opts:[`\(\dfrac{-2}{3}\)`, `\(\dfrac{5}{6}\)`, `\(\dfrac{2}{3}\)`, `\(\dfrac{1}{2}\)`], ans:2,
+  why:`Nhân tử với tử, mẫu với mẫu rồi rút gọn: (\(\dfrac{-3}{7}\)) \(\cdot\) (\(\dfrac{-14}{9}\)) = \(\dfrac{2}{3}\).`},
+ {q:`Kết quả của phép tính (\(\dfrac{4}{5}\)) : (\(\dfrac{-8}{15}\)) là:`,
+  opts:[`\(\dfrac{3}{2}\)`, `\(\dfrac{-4}{3}\)`, `\(\dfrac{-5}{3}\)`, `\(\dfrac{-3}{2}\)`], ans:3,
+  why:`Chia cho một số là nhân với số nghịch đảo của nó: (\(\dfrac{4}{5}\)) : (\(\dfrac{-8}{15}\)) = \(\dfrac{-3}{2}\).`},
+ {q:`Kết quả của phép tính (\(\dfrac{-9}{10}\)) : (\(\dfrac{3}{5}\)) là:`,
+  opts:[`\(\dfrac{-3}{2}\)`, `\(\dfrac{3}{2}\)`, `\(\dfrac{-4}{3}\)`, `\(\dfrac{-5}{3}\)`], ans:0,
+  why:`Chia cho một số là nhân với số nghịch đảo của nó: (\(\dfrac{-9}{10}\)) : (\(\dfrac{3}{5}\)) = \(\dfrac{-3}{2}\).`},
+ {q:`Kết quả của phép tính (\(\dfrac{-7}{12}\)) : (\(\dfrac{-14}{3}\)) là:`,
+  opts:[`\(\dfrac{-1}{8}\)`, `\(\dfrac{1}{8}\)`, `\(\dfrac{7}{24}\)`, `\(\dfrac{-1}{24}\)`], ans:1,
+  why:`Chia cho một số là nhân với số nghịch đảo của nó: (\(\dfrac{-7}{12}\)) : (\(\dfrac{-14}{3}\)) = \(\dfrac{1}{8}\).`},
  {q:`Kết quả của phép tính −1,25 + 2,5 là:`,
   opts:[`−1,25`, `1,75`, `1,25`, `0,75`], ans:2,
   why:`Thực hiện phép tính với số thập phân, chú ý dấu: −1,25 + 2,5 = 1,25.`},
  {q:`Kết quả của phép tính 3,6 − 5,2 là:`,
   opts:[`1,6`, `−1,1`, `−2,1`, `−1,6`], ans:3,
   why:`Thực hiện phép tính với số thập phân, chú ý dấu: 3,6 − 5,2 = −1,6.`},
- {q:`Kết quả của phép tính (−0,8) · 1,5 là:`,
+ {q:`Kết quả của phép tính (−0,8) \(\cdot\) 1,5 là:`,
   opts:[`−1,2`, `1,2`, `−0,7`, `−1,7`], ans:0,
-  why:`Thực hiện phép tính với số thập phân, chú ý dấu: (−0,8) · 1,5 = −1,2.`},
+  why:`Thực hiện phép tính với số thập phân, chú ý dấu: (−0,8) \(\cdot\) 1,5 = −1,2.`},
  {q:`Kết quả của phép tính 4,5 : (−0,9) là:`,
   opts:[`5`, `−5`, `−4,5`, `−5,5`], ans:1,
   why:`Thực hiện phép tính với số thập phân, chú ý dấu: 4,5 : (−0,9) = −5.`},
- {q:`Số nghịch đảo của −<span class="frac"><span>3</span><span>7</span></span> là:`,
-  opts:[`<span class="frac"><span>7</span><span>3</span></span>`, `<span class="frac"><span>3</span><span>7</span></span>`, `−<span class="frac"><span>7</span><span>3</span></span>`, `−<span class="frac"><span>3</span><span>7</span></span>`], ans:2,
-  why:`Hai số nghịch đảo có tích bằng 1, nên số nghịch đảo của −<span class="frac"><span>3</span><span>7</span></span> là −<span class="frac"><span>7</span><span>3</span></span>.`},
+ {q:`Số nghịch đảo của \(\dfrac{-3}{7}\) là:`,
+  opts:[`\(\dfrac{7}{3}\)`, `\(\dfrac{3}{7}\)`, `\(\dfrac{-7}{3}\)`, `\(\dfrac{-3}{7}\)`], ans:2,
+  why:`Hai số nghịch đảo có tích bằng 1, nên số nghịch đảo của \(\dfrac{-3}{7}\) là \(\dfrac{-7}{3}\).`},
  {q:`Số đối của −2,75 là:`,
-  opts:[`−2,75`, `−<span class="frac"><span>4</span><span>11</span></span>`, `27,5`, `2,75`], ans:3,
+  opts:[`−2,75`, `\(\dfrac{-4}{11}\)`, `27,5`, `2,75`], ans:3,
   why:`Hai số đối nhau có tổng bằng 0, nên số đối của −2,75 là 2,75.`},
  {q:`Tích của hai số hữu tỉ âm là:`,
   opts:[`Một số hữu tỉ dương`, `Một số hữu tỉ âm`, `Số 0`, `Không xác định được dấu`], ans:0,
@@ -276,29 +277,29 @@ const BANK = [
   opts:[`Một số hữu tỉ dương`, `Một số hữu tỉ âm`, `Số 0`, `Số 1`], ans:1,
   why:`Dương chia âm cho kết quả âm.`},
  {q:`Khẳng định nào sau đây đúng với mọi số hữu tỉ a, b, c?`,
-  opts:[`a · (b + c) = a · b + c`, `a − (b + c) = a − b + c`, `a · (b + c) = a · b + a · c`, `a : (b + c) = a : b + a : c`], ans:2,
+  opts:[`a \(\cdot\) (b + c) = a \(\cdot\) b + c`, `a − (b + c) = a − b + c`, `a \(\cdot\) (b + c) = a \(\cdot\) b + a \(\cdot\) c`, `a : (b + c) = a : b + a : c`], ans:2,
   why:`Đây là tính chất phân phối của phép nhân đối với phép cộng.`},
  {q:`Với số hữu tỉ a khác 0, kết quả của a : a là:`,
   opts:[`0`, `a`, `−1`, `1`], ans:3,
   why:`Một số khác 0 chia cho chính nó bằng 1.`},
- {q:`Kết quả của phép tính (−<span class="frac"><span>5</span><span>6</span></span>) + 0 là:`,
-  opts:[`−<span class="frac"><span>5</span><span>6</span></span>`, `0`, `<span class="frac"><span>5</span><span>6</span></span>`, `−<span class="frac"><span>6</span><span>5</span></span>`], ans:0,
+ {q:`Kết quả của phép tính (\(\dfrac{-5}{6}\)) + 0 là:`,
+  opts:[`\(\dfrac{-5}{6}\)`, `0`, `\(\dfrac{5}{6}\)`, `\(\dfrac{-6}{5}\)`], ans:0,
   why:`Cộng với 0 không làm thay đổi số đó.`},
  {q:`Nhiệt độ buổi sáng là −2,5 °C, buổi trưa tăng thêm 6 °C. Nhiệt độ buổi trưa là:`,
   opts:[`−8,5 °C`, `3,5 °C`, `8,5 °C`, `−3,5 °C`], ans:1,
   why:`Nhiệt độ buổi trưa là −2,5 + 6 = 3,5 (°C).`},
- {q:`Một sợi dây dài <span class="frac"><span>7</span><span>8</span></span> m được cắt thành 7 đoạn bằng nhau. Mỗi đoạn dài:`,
-  opts:[`<span class="frac"><span>7</span><span>8</span></span> m`, `<span class="frac"><span>1</span><span>7</span></span> m`, `<span class="frac"><span>1</span><span>8</span></span> m`, `7 m`], ans:2,
-  why:`Mỗi đoạn dài (<span class="frac"><span>7</span><span>8</span></span>) : 7 = <span class="frac"><span>1</span><span>8</span></span> (m).`},
- {q:`Một hình chữ nhật có chiều dài <span class="frac"><span>3</span><span>4</span></span> m và chiều rộng <span class="frac"><span>2</span><span>5</span></span> m. Diện tích của nó là:`,
-  opts:[`<span class="frac"><span>5</span><span>9</span></span> m²`, `<span class="frac"><span>6</span><span>9</span></span> m²`, `<span class="frac"><span>3</span><span>20</span></span> m²`, `<span class="frac"><span>3</span><span>10</span></span> m²`], ans:3,
-  why:`Diện tích bằng (<span class="frac"><span>3</span><span>4</span></span>) · (<span class="frac"><span>2</span><span>5</span></span>) = <span class="frac"><span>6</span><span>20</span></span> = <span class="frac"><span>3</span><span>10</span></span> (m²).`},
- {q:`Giá trị của biểu thức <span class="frac"><span>1</span><span>2</span></span> − <span class="frac"><span>1</span><span>3</span></span> + <span class="frac"><span>1</span><span>6</span></span> là:`,
-  opts:[`<span class="frac"><span>1</span><span>3</span></span>`, `0`, `1`, `<span class="frac"><span>1</span><span>6</span></span>`], ans:0,
-  why:`<span class="frac"><span>1</span><span>2</span></span> − <span class="frac"><span>1</span><span>3</span></span> + <span class="frac"><span>1</span><span>6</span></span> = <span class="frac"><span>3</span><span>6</span></span> − <span class="frac"><span>2</span><span>6</span></span> + <span class="frac"><span>1</span><span>6</span></span> = <span class="frac"><span>2</span><span>6</span></span> = <span class="frac"><span>1</span><span>3</span></span>.`},
- {q:`Số hữu tỉ x thỏa mãn x + <span class="frac"><span>3</span><span>5</span></span> = 1 là:`,
-  opts:[`<span class="frac"><span>8</span><span>5</span></span>`, `<span class="frac"><span>2</span><span>5</span></span>`, `−<span class="frac"><span>2</span><span>5</span></span>`, `<span class="frac"><span>3</span><span>5</span></span>`], ans:1,
-  why:`x = 1 − <span class="frac"><span>3</span><span>5</span></span> = <span class="frac"><span>2</span><span>5</span></span>.`}
+ {q:`Một sợi dây dài \(\dfrac{7}{8}\) m được cắt thành 7 đoạn bằng nhau. Mỗi đoạn dài:`,
+  opts:[`\(\dfrac{7}{8}\) m`, `\(\dfrac{1}{7}\) m`, `\(\dfrac{1}{8}\) m`, `7 m`], ans:2,
+  why:`Mỗi đoạn dài (\(\dfrac{7}{8}\)) : 7 = \(\dfrac{1}{8}\) (m).`},
+ {q:`Một hình chữ nhật có chiều dài \(\dfrac{3}{4}\) m và chiều rộng \(\dfrac{2}{5}\) m. Diện tích của nó là:`,
+  opts:[`\(\dfrac{5}{9}\) \(m^{2}\)`, `\(\dfrac{6}{9}\) \(m^{2}\)`, `\(\dfrac{3}{20}\) \(m^{2}\)`, `\(\dfrac{3}{10}\) \(m^{2}\)`], ans:3,
+  why:`Diện tích bằng (\(\dfrac{3}{4}\)) \(\cdot\) (\(\dfrac{2}{5}\)) = \(\dfrac{6}{20}\) = \(\dfrac{3}{10}\) (\(m^{2}\)).`},
+ {q:`Giá trị của biểu thức \(\dfrac{1}{2}\) − \(\dfrac{1}{3}\) + \(\dfrac{1}{6}\) là:`,
+  opts:[`\(\dfrac{1}{3}\)`, `0`, `1`, `\(\dfrac{1}{6}\)`], ans:0,
+  why:`\(\dfrac{1}{2}\) − \(\dfrac{1}{3}\) + \(\dfrac{1}{6}\) = \(\dfrac{3}{6}\) − \(\dfrac{2}{6}\) + \(\dfrac{1}{6}\) = \(\dfrac{2}{6}\) = \(\dfrac{1}{3}\).`},
+ {q:`Số hữu tỉ x thỏa mãn x + \(\dfrac{3}{5}\) = 1 là:`,
+  opts:[`\(\dfrac{8}{5}\)`, `\(\dfrac{2}{5}\)`, `\(\dfrac{-2}{5}\)`, `\(\dfrac{3}{5}\)`], ans:1,
+  why:`x = 1 − \(\dfrac{3}{5}\) = \(\dfrac{2}{5}\).`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

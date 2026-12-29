@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vòng quay may mắn — Toán 7 · Bài 4. Thứ tự thực hiện các phép tính. Quy tắc chuyển vế</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,62 +208,62 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
- {q:`Giá trị của biểu thức 2 + 3 · 4 là:`,
+ {q:`Giá trị của biểu thức 2 + 3 \(\cdot\) 4 là:`,
   opts:[`14`, `−14`, `16`, `12`], ans:0,
-  why:`Nhân trước, cộng sau: 2 + 3 · 4 = 2 + 12 = 14.`},
- {q:`Giá trị của biểu thức (2 + 3) · 4 là:`,
+  why:`Nhân trước, cộng sau: 2 + 3 \(\cdot\) 4 = 2 + 12 = 14.`},
+ {q:`Giá trị của biểu thức (2 + 3) \(\cdot\) 4 là:`,
   opts:[`−20`, `20`, `22`, `18`], ans:1,
-  why:`Tính trong ngoặc trước: (2 + 3) · 4 = 5 · 4 = 20.`},
+  why:`Tính trong ngoặc trước: (2 + 3) \(\cdot\) 4 = 5 \(\cdot\) 4 = 20.`},
  {q:`Giá trị của biểu thức 20 − 12 : 3 là:`,
   opts:[`−16`, `18`, `16`, `14`], ans:2,
   why:`Chia trước, trừ sau: 20 − 12 : 3 = 20 − 4 = 16.`},
- {q:`Giá trị của biểu thức 2³ − 3 · 2 là:`,
+ {q:`Giá trị của biểu thức \(2^{3}\) − 3 \(\cdot\) 2 là:`,
   opts:[`−2`, `4`, `0`, `2`], ans:3,
-  why:`Lũy thừa trước, rồi nhân, rồi trừ: 2³ − 3 · 2 = 8 − 6 = 2.`},
- {q:`Giá trị của biểu thức (<span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span>) · 6 là:`,
+  why:`Lũy thừa trước, rồi nhân, rồi trừ: \(2^{3}\) − 3 \(\cdot\) 2 = 8 − 6 = 2.`},
+ {q:`Giá trị của biểu thức (\(\dfrac{1}{2}\) + \(\dfrac{1}{3}\)) \(\cdot\) 6 là:`,
   opts:[`5`, `−5`, `7`, `3`], ans:0,
-  why:`Trong ngoặc: <span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span> = <span class="frac"><span>5</span><span>6</span></span>; (<span class="frac"><span>5</span><span>6</span></span>) · 6 = 5.`},
- {q:`Giá trị của biểu thức <span class="frac"><span>3</span><span>4</span></span> : <span class="frac"><span>1</span><span>2</span></span> − <span class="frac"><span>1</span><span>4</span></span> là:`,
-  opts:[`−<span class="frac"><span>5</span><span>4</span></span>`, `<span class="frac"><span>5</span><span>4</span></span>`, `<span class="frac"><span>3</span><span>2</span></span>`, `1`], ans:1,
-  why:`Chia trước: (<span class="frac"><span>3</span><span>4</span></span>) : (<span class="frac"><span>1</span><span>2</span></span>) = <span class="frac"><span>3</span><span>2</span></span>; <span class="frac"><span>3</span><span>2</span></span> − <span class="frac"><span>1</span><span>4</span></span> = <span class="frac"><span>5</span><span>4</span></span>.`},
- {q:`Giá trị của biểu thức −5 + 2 · (−3) là:`,
+  why:`Trong ngoặc: \(\dfrac{1}{2}\) + \(\dfrac{1}{3}\) = \(\dfrac{5}{6}\); (\(\dfrac{5}{6}\)) \(\cdot\) 6 = 5.`},
+ {q:`Giá trị của biểu thức \(\dfrac{3}{4}\) : \(\dfrac{1}{2}\) − \(\dfrac{1}{4}\) là:`,
+  opts:[`\(\dfrac{-5}{4}\)`, `\(\dfrac{5}{4}\)`, `\(\dfrac{3}{2}\)`, `1`], ans:1,
+  why:`Chia trước: (\(\dfrac{3}{4}\)) : (\(\dfrac{1}{2}\)) = \(\dfrac{3}{2}\); \(\dfrac{3}{2}\) − \(\dfrac{1}{4}\) = \(\dfrac{5}{4}\).`},
+ {q:`Giá trị của biểu thức −5 + 2 \(\cdot\) (−3) là:`,
   opts:[`11`, `−9`, `−11`, `−13`], ans:2,
-  why:`Nhân trước: 2 · (−3) = −6; −5 + (−6) = −11.`},
- {q:`Giá trị của biểu thức 18 : 3 · 2 là:`,
+  why:`Nhân trước: 2 \(\cdot\) (−3) = −6; −5 + (−6) = −11.`},
+ {q:`Giá trị của biểu thức 18 : 3 \(\cdot\) 2 là:`,
   opts:[`−12`, `14`, `10`, `12`], ans:3,
-  why:`Nhân và chia cùng mức, làm từ trái sang phải: 18 : 3 · 2 = 6 · 2 = 12.`},
- {q:`Giá trị của biểu thức 10 − 2 · (3 + 1) là:`,
+  why:`Nhân và chia cùng mức, làm từ trái sang phải: 18 : 3 \(\cdot\) 2 = 6 \(\cdot\) 2 = 12.`},
+ {q:`Giá trị của biểu thức 10 − 2 \(\cdot\) (3 + 1) là:`,
   opts:[`2`, `−2`, `4`, `0`], ans:0,
-  why:`Ngoặc trước, nhân sau: 10 − 2 · 4 = 10 − 8 = 2.`},
- {q:`Giá trị của biểu thức 1,5 · 2 + 0,5 là:`,
+  why:`Ngoặc trước, nhân sau: 10 − 2 \(\cdot\) 4 = 10 − 8 = 2.`},
+ {q:`Giá trị của biểu thức 1,5 \(\cdot\) 2 + 0,5 là:`,
   opts:[`−3,5`, `3,5`, `4,5`, `2,5`], ans:1,
-  why:`Nhân trước: 1,5 · 2 = 3; 3 + 0,5 = 3,5.`},
+  why:`Nhân trước: 1,5 \(\cdot\) 2 = 3; 3 + 0,5 = 3,5.`},
  {q:`Giá trị của x thỏa mãn x + 5 = 12 là:`,
   opts:[`−7`, `9`, `7`, `5`], ans:2,
   why:`Chuyển 5 sang vế phải và đổi dấu: x = 12 − 5 = 7.`},
  {q:`Giá trị của x thỏa mãn x − 3 = −8 là:`,
   opts:[`5`, `−3`, `−7`, `−5`], ans:3,
   why:`Chuyển −3 sang vế phải và đổi dấu: x = −8 + 3 = −5.`},
- {q:`Giá trị của x thỏa mãn x + <span class="frac"><span>1</span><span>2</span></span> = <span class="frac"><span>3</span><span>4</span></span> là:`,
-  opts:[`<span class="frac"><span>1</span><span>4</span></span>`, `−<span class="frac"><span>1</span><span>4</span></span>`, `<span class="frac"><span>1</span><span>2</span></span>`, `0`], ans:0,
-  why:`x = <span class="frac"><span>3</span><span>4</span></span> − <span class="frac"><span>1</span><span>2</span></span> = <span class="frac"><span>1</span><span>4</span></span>.`},
- {q:`Giá trị của x thỏa mãn x − <span class="frac"><span>2</span><span>3</span></span> = <span class="frac"><span>1</span><span>6</span></span> là:`,
-  opts:[`−<span class="frac"><span>5</span><span>6</span></span>`, `<span class="frac"><span>5</span><span>6</span></span>`, `<span class="frac"><span>13</span><span>12</span></span>`, `<span class="frac"><span>7</span><span>12</span></span>`], ans:1,
-  why:`x = <span class="frac"><span>1</span><span>6</span></span> + <span class="frac"><span>2</span><span>3</span></span> = <span class="frac"><span>5</span><span>6</span></span>.`},
+ {q:`Giá trị của x thỏa mãn x + \(\dfrac{1}{2}\) = \(\dfrac{3}{4}\) là:`,
+  opts:[`\(\dfrac{1}{4}\)`, `\(\dfrac{-1}{4}\)`, `\(\dfrac{1}{2}\)`, `0`], ans:0,
+  why:`x = \(\dfrac{3}{4}\) − \(\dfrac{1}{2}\) = \(\dfrac{1}{4}\).`},
+ {q:`Giá trị của x thỏa mãn x − \(\dfrac{2}{3}\) = \(\dfrac{1}{6}\) là:`,
+  opts:[`\(\dfrac{-5}{6}\)`, `\(\dfrac{5}{6}\)`, `\(\dfrac{13}{12}\)`, `\(\dfrac{7}{12}\)`], ans:1,
+  why:`x = \(\dfrac{1}{6}\) + \(\dfrac{2}{3}\) = \(\dfrac{5}{6}\).`},
  {q:`Giá trị của x thỏa mãn 7 − x = 10 là:`,
   opts:[`3`, `−1`, `−3`, `−5`], ans:2,
   why:`Chuyển vế: −x = 10 − 7 = 3 nên x = −3.`},
  {q:`Giá trị của x thỏa mãn 2x = −14 là:`,
   opts:[`7`, `−5`, `−9`, `−7`], ans:3,
   why:`x = (−14) : 2 = −7.`},
- {q:`Giá trị của x thỏa mãn (<span class="frac"><span>3</span><span>5</span></span>)x = <span class="frac"><span>9</span><span>10</span></span> là:`,
-  opts:[`<span class="frac"><span>3</span><span>2</span></span>`, `−<span class="frac"><span>3</span><span>2</span></span>`, `<span class="frac"><span>7</span><span>4</span></span>`, `<span class="frac"><span>5</span><span>4</span></span>`], ans:0,
-  why:`x = (<span class="frac"><span>9</span><span>10</span></span>) : (<span class="frac"><span>3</span><span>5</span></span>) = (<span class="frac"><span>9</span><span>10</span></span>) · (<span class="frac"><span>5</span><span>3</span></span>) = <span class="frac"><span>3</span><span>2</span></span>.`},
+ {q:`Giá trị của x thỏa mãn (\(\dfrac{3}{5}\))x = \(\dfrac{9}{10}\) là:`,
+  opts:[`\(\dfrac{3}{2}\)`, `\(\dfrac{-3}{2}\)`, `\(\dfrac{7}{4}\)`, `\(\dfrac{5}{4}\)`], ans:0,
+  why:`x = (\(\dfrac{9}{10}\)) : (\(\dfrac{3}{5}\)) = (\(\dfrac{9}{10}\)) \(\cdot\) (\(\dfrac{5}{3}\)) = \(\dfrac{3}{2}\).`},
  {q:`Giá trị của x thỏa mãn x : 4 = −3 là:`,
   opts:[`12`, `−12`, `−10`, `−14`], ans:1,
-  why:`x = (−3) · 4 = −12.`},
+  why:`x = (−3) \(\cdot\) 4 = −12.`},
  {q:`Giá trị của x thỏa mãn 2x + 3 = 11 là:`,
   opts:[`−4`, `6`, `4`, `2`], ans:2,
   why:`2x = 11 − 3 = 8 nên x = 4.`},
@@ -270,7 +271,7 @@ const BANK = [
   opts:[`−4`, `6`, `2`, `4`], ans:3,
   why:`3x = 7 + 5 = 12 nên x = 4.`},
  {q:`Trong biểu thức không có dấu ngoặc, thứ tự thực hiện phép tính đúng là:`,
-  opts:[`Lũy thừa → nhân và chia → cộng và trừ`, `Cộng và trừ → nhân và chia → lũy thừa`, `Nhân và chia → lũy thừa → cộng và trừ`, `Từ trái sang phải, không phân biệt phép tính`], ans:0,
+  opts:[`Lũy thừa \(\to\) nhân và chia \(\to\) cộng và trừ`, `Cộng và trừ \(\to\) nhân và chia \(\to\) lũy thừa`, `Nhân và chia \(\to\) lũy thừa \(\to\) cộng và trừ`, `Từ trái sang phải, không phân biệt phép tính`], ans:0,
   why:`Thứ tự chuẩn: lũy thừa trước, rồi nhân/chia, cuối cùng cộng/trừ.`},
  {q:`Khi chuyển một số hạng từ vế này sang vế kia của một đẳng thức, ta phải:`,
   opts:[`Giữ nguyên dấu số hạng đó`, `Đổi dấu số hạng đó`, `Nhân số hạng đó với 2`, `Đổi số hạng đó thành số nghịch đảo`], ans:1,
@@ -281,24 +282,24 @@ const BANK = [
  {q:`Từ đẳng thức x + 7 = 2, giá trị của x là:`,
   opts:[`9`, `5`, `−9`, `−5`], ans:3,
   why:`x = 2 − 7 = −5.`},
- {q:`Biểu thức 6 · (<span class="frac"><span>1</span><span>2</span></span> − <span class="frac"><span>1</span><span>3</span></span>) có giá trị là:`,
-  opts:[`1`, `5`, `<span class="frac"><span>1</span><span>6</span></span>`, `2`], ans:0,
-  why:`Trong ngoặc: <span class="frac"><span>1</span><span>2</span></span> − <span class="frac"><span>1</span><span>3</span></span> = <span class="frac"><span>1</span><span>6</span></span>; 6 · (<span class="frac"><span>1</span><span>6</span></span>) = 1.`},
- {q:`Giá trị của biểu thức (−2)² + 3 · (−1) là:`,
+ {q:`Biểu thức 6 \(\cdot\) (\(\dfrac{1}{2}\) − \(\dfrac{1}{3}\)) có giá trị là:`,
+  opts:[`1`, `5`, `\(\dfrac{1}{6}\)`, `2`], ans:0,
+  why:`Trong ngoặc: \(\dfrac{1}{2}\) − \(\dfrac{1}{3}\) = \(\dfrac{1}{6}\); 6 \(\cdot\) (\(\dfrac{1}{6}\)) = 1.`},
+ {q:`Giá trị của biểu thức (−2\()^{2}\) + 3 \(\cdot\) (−1) là:`,
   opts:[`7`, `1`, `−7`, `−1`], ans:1,
-  why:`(−2)² + 3 · (−1) = 4 − 3 = 1.`},
+  why:`(−2\()^{2}\) + 3 \(\cdot\) (−1) = 4 − 3 = 1.`},
  {q:`Một bạn tính 8 − 4 : 2 = 2. Kết quả đúng phải là:`,
   opts:[`2`, `4`, `6`, `0`], ans:2,
   why:`Chia trước: 4 : 2 = 2; 8 − 2 = 6.`},
- {q:`Số x thỏa mãn x + (−<span class="frac"><span>3</span><span>4</span></span>) = <span class="frac"><span>1</span><span>4</span></span> là:`,
-  opts:[`−<span class="frac"><span>1</span><span>2</span></span>`, `<span class="frac"><span>1</span><span>2</span></span>`, `−1`, `1`], ans:3,
-  why:`x = <span class="frac"><span>1</span><span>4</span></span> − (−<span class="frac"><span>3</span><span>4</span></span>) = <span class="frac"><span>1</span><span>4</span></span> + <span class="frac"><span>3</span><span>4</span></span> = 1.`},
+ {q:`Số x thỏa mãn x + (\(\dfrac{-3}{4}\)) = \(\dfrac{1}{4}\) là:`,
+  opts:[`\(\dfrac{-1}{2}\)`, `\(\dfrac{1}{2}\)`, `−1`, `1`], ans:3,
+  why:`x = \(\dfrac{1}{4}\) − (\(\dfrac{-3}{4}\)) = \(\dfrac{1}{4}\) + \(\dfrac{3}{4}\) = 1.`},
  {q:`Giá trị của biểu thức 5 − [2 − (−3)] là:`,
   opts:[`0`, `6`, `10`, `−6`], ans:0,
   why:`Trong ngoặc vuông: 2 − (−3) = 5; 5 − 5 = 0.`},
  {q:`Mua 3 quyển vở giá 12 000 đồng/quyển và 1 cây bút giá 5 000 đồng. Tổng số tiền phải trả là:`,
   opts:[`36 000 đồng`, `41 000 đồng`, `17 000 đồng`, `51 000 đồng`], ans:1,
-  why:`Tổng tiền: 3 · 12 000 + 5 000 = 41 000 (đồng).`}
+  why:`Tổng tiền: 3 \(\cdot\) 12 000 + 5 000 = 41 000 (đồng).`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>

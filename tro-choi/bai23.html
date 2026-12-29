@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tên lửa vũ trụ — Toán 7 · Bài 23. Đại lượng tỉ lệ nghịch</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
   :root{
     --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
@@ -207,98 +208,98 @@
 
 <script>
 "use strict";
-const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const F = (a,b)=>`\\(\\dfrac{${a}}{${b}}\\)`;
 const BANK = [
- {q:`Đại lượng y tỉ lệ nghịch với x. Biết x = 2 thì y = 30. Hệ số tỉ lệ a = x·y là:`,
+ {q:`Đại lượng y tỉ lệ nghịch với x. Biết x = 2 thì y = 30. Hệ số tỉ lệ a = x\(\cdot\)y là:`,
   opts:[`60`, `62`, `58`, `32`], ans:0,
-  why:`a = x·y = 2·30 = 60.`},
- {q:`Đại lượng y tỉ lệ nghịch với x. Biết x = 3 thì y = 24. Hệ số tỉ lệ a = x·y là:`,
+  why:`a = x\(\cdot\)y = 2\(\cdot\)30 = 60.`},
+ {q:`Đại lượng y tỉ lệ nghịch với x. Biết x = 3 thì y = 24. Hệ số tỉ lệ a = x\(\cdot\)y là:`,
   opts:[`75`, `72`, `69`, `27`], ans:1,
-  why:`a = x·y = 3·24 = 72.`},
- {q:`Đại lượng y tỉ lệ nghịch với x. Biết x = 4 thì y = 20. Hệ số tỉ lệ a = x·y là:`,
+  why:`a = x\(\cdot\)y = 3\(\cdot\)24 = 72.`},
+ {q:`Đại lượng y tỉ lệ nghịch với x. Biết x = 4 thì y = 20. Hệ số tỉ lệ a = x\(\cdot\)y là:`,
   opts:[`84`, `76`, `80`, `24`], ans:2,
-  why:`a = x·y = 4·20 = 80.`},
- {q:`Đại lượng y tỉ lệ nghịch với x. Biết x = 5 thì y = 18. Hệ số tỉ lệ a = x·y là:`,
+  why:`a = x\(\cdot\)y = 4\(\cdot\)20 = 80.`},
+ {q:`Đại lượng y tỉ lệ nghịch với x. Biết x = 5 thì y = 18. Hệ số tỉ lệ a = x\(\cdot\)y là:`,
   opts:[`95`, `85`, `23`, `90`], ans:3,
-  why:`a = x·y = 5·18 = 90.`},
- {q:`Đại lượng y tỉ lệ nghịch với x. Biết x = 6 thì y = 15. Hệ số tỉ lệ a = x·y là:`,
+  why:`a = x\(\cdot\)y = 5\(\cdot\)18 = 90.`},
+ {q:`Đại lượng y tỉ lệ nghịch với x. Biết x = 6 thì y = 15. Hệ số tỉ lệ a = x\(\cdot\)y là:`,
   opts:[`90`, `96`, `84`, `21`], ans:0,
-  why:`a = x·y = 6·15 = 90.`},
+  why:`a = x\(\cdot\)y = 6\(\cdot\)15 = 90.`},
  {q:`Cho y tỉ lệ nghịch với x theo công thức y = 60/x. Khi x = 5, giá trị của y là:`,
   opts:[`13`, `12`, `11`, `55`], ans:1,
-  why:`y = <span class="frac"><span>60</span><span>5</span></span> = 12.`},
+  why:`y = \(\dfrac{60}{5}\) = 12.`},
  {q:`Cho y tỉ lệ nghịch với x theo công thức y = 72/x. Khi x = 8, giá trị của y là:`,
   opts:[`10`, `8`, `9`, `64`], ans:2,
-  why:`y = <span class="frac"><span>72</span><span>8</span></span> = 9.`},
+  why:`y = \(\dfrac{72}{8}\) = 9.`},
  {q:`Cho y tỉ lệ nghịch với x theo công thức y = 90/x. Khi x = 9, giá trị của y là:`,
   opts:[`11`, `9`, `81`, `10`], ans:3,
-  why:`y = <span class="frac"><span>90</span><span>9</span></span> = 10.`},
+  why:`y = \(\dfrac{90}{9}\) = 10.`},
  {q:`Cho y tỉ lệ nghịch với x theo công thức y = 120/x. Khi x = 10, giá trị của y là:`,
   opts:[`12`, `13`, `11`, `110`], ans:0,
-  why:`y = <span class="frac"><span>120</span><span>10</span></span> = 12.`},
+  why:`y = \(\dfrac{120}{10}\) = 12.`},
  {q:`Cho y tỉ lệ nghịch với x theo công thức y = 96/x. Khi x = 12, giá trị của y là:`,
   opts:[`9`, `8`, `7`, `84`], ans:1,
-  why:`y = <span class="frac"><span>96</span><span>12</span></span> = 8.`},
- {q:`Cho x·y = 48. Khi y = 8, giá trị của x là:`,
+  why:`y = \(\dfrac{96}{12}\) = 8.`},
+ {q:`Cho x\(\cdot\)y = 48. Khi y = 8, giá trị của x là:`,
   opts:[`7`, `5`, `6`, `40`], ans:2,
-  why:`x = 48/y = <span class="frac"><span>48</span><span>8</span></span> = 6.`},
- {q:`Cho x·y = 84. Khi y = 7, giá trị của x là:`,
+  why:`x = 48/y = \(\dfrac{48}{8}\) = 6.`},
+ {q:`Cho x\(\cdot\)y = 84. Khi y = 7, giá trị của x là:`,
   opts:[`13`, `11`, `77`, `12`], ans:3,
-  why:`x = 84/y = <span class="frac"><span>84</span><span>7</span></span> = 12.`},
- {q:`Cho x·y = 100. Khi y = 10, giá trị của x là:`,
+  why:`x = 84/y = \(\dfrac{84}{7}\) = 12.`},
+ {q:`Cho x\(\cdot\)y = 100. Khi y = 10, giá trị của x là:`,
   opts:[`10`, `11`, `9`, `90`], ans:0,
-  why:`x = 100/y = <span class="frac"><span>100</span><span>10</span></span> = 10.`},
- {q:`Cho x·y = 132. Khi y = 11, giá trị của x là:`,
+  why:`x = 100/y = \(\dfrac{100}{10}\) = 10.`},
+ {q:`Cho x\(\cdot\)y = 132. Khi y = 11, giá trị của x là:`,
   opts:[`13`, `12`, `11`, `121`], ans:1,
-  why:`x = 132/y = <span class="frac"><span>132</span><span>11</span></span> = 12.`},
- {q:`Cho x·y = 150. Khi y = 15, giá trị của x là:`,
+  why:`x = 132/y = \(\dfrac{132}{11}\) = 12.`},
+ {q:`Cho x\(\cdot\)y = 150. Khi y = 15, giá trị của x là:`,
   opts:[`11`, `9`, `10`, `135`], ans:2,
-  why:`x = 150/y = <span class="frac"><span>150</span><span>15</span></span> = 10.`},
+  why:`x = 150/y = \(\dfrac{150}{15}\) = 10.`},
  {q:`4 công nhân làm xong một công việc trong 12 ngày (năng suất như nhau). 6 công nhân làm công việc đó trong bao nhiêu ngày?`,
   opts:[`9 ngày`, `7 ngày`, `12 ngày`, `8 ngày`], ans:3,
-  why:`Số công nhân và thời gian tỉ lệ nghịch: thời gian = 4·<span class="frac"><span>12</span><span>6</span></span> = 8 ngày.`},
+  why:`Số công nhân và thời gian tỉ lệ nghịch: thời gian = 4\(\cdot\)\(\dfrac{12}{6}\) = 8 ngày.`},
  {q:`6 công nhân làm xong một công việc trong 10 ngày (năng suất như nhau). 12 công nhân làm công việc đó trong bao nhiêu ngày?`,
   opts:[`5 ngày`, `6 ngày`, `4 ngày`, `10 ngày`], ans:0,
-  why:`Số công nhân và thời gian tỉ lệ nghịch: thời gian = 6·<span class="frac"><span>10</span><span>12</span></span> = 5 ngày.`},
+  why:`Số công nhân và thời gian tỉ lệ nghịch: thời gian = 6\(\cdot\)\(\dfrac{10}{12}\) = 5 ngày.`},
  {q:`8 công nhân làm xong một công việc trong 15 ngày (năng suất như nhau). 10 công nhân làm công việc đó trong bao nhiêu ngày?`,
   opts:[`13 ngày`, `12 ngày`, `11 ngày`, `15 ngày`], ans:1,
-  why:`Số công nhân và thời gian tỉ lệ nghịch: thời gian = 8·<span class="frac"><span>15</span><span>10</span></span> = 12 ngày.`},
+  why:`Số công nhân và thời gian tỉ lệ nghịch: thời gian = 8\(\cdot\)\(\dfrac{15}{10}\) = 12 ngày.`},
  {q:`5 công nhân làm xong một công việc trong 18 ngày (năng suất như nhau). 9 công nhân làm công việc đó trong bao nhiêu ngày?`,
   opts:[`11 ngày`, `9 ngày`, `10 ngày`, `18 ngày`], ans:2,
-  why:`Số công nhân và thời gian tỉ lệ nghịch: thời gian = 5·<span class="frac"><span>18</span><span>9</span></span> = 10 ngày.`},
+  why:`Số công nhân và thời gian tỉ lệ nghịch: thời gian = 5\(\cdot\)\(\dfrac{18}{9}\) = 10 ngày.`},
  {q:`9 công nhân làm xong một công việc trong 20 ngày (năng suất như nhau). 12 công nhân làm công việc đó trong bao nhiêu ngày?`,
   opts:[`16 ngày`, `14 ngày`, `20 ngày`, `15 ngày`], ans:3,
-  why:`Số công nhân và thời gian tỉ lệ nghịch: thời gian = 9·<span class="frac"><span>20</span><span>12</span></span> = 15 ngày.`},
+  why:`Số công nhân và thời gian tỉ lệ nghịch: thời gian = 9\(\cdot\)\(\dfrac{20}{12}\) = 15 ngày.`},
  {q:`Một xe đi quãng đường với vận tốc 40 km/h hết 6 giờ. Nếu đi với vận tốc 60 km/h thì hết bao nhiêu giờ?`,
   opts:[`4 giờ`, `5 giờ`, `3 giờ`, `6 giờ`], ans:0,
-  why:`Vận tốc và thời gian tỉ lệ nghịch trên cùng quãng đường: thời gian = 40·<span class="frac"><span>6</span><span>60</span></span> = 4 giờ.`},
+  why:`Vận tốc và thời gian tỉ lệ nghịch trên cùng quãng đường: thời gian = 40\(\cdot\)\(\dfrac{6}{60}\) = 4 giờ.`},
  {q:`Một xe đi quãng đường với vận tốc 50 km/h hết 8 giờ. Nếu đi với vận tốc 80 km/h thì hết bao nhiêu giờ?`,
   opts:[`6 giờ`, `5 giờ`, `4 giờ`, `8 giờ`], ans:1,
-  why:`Vận tốc và thời gian tỉ lệ nghịch trên cùng quãng đường: thời gian = 50·<span class="frac"><span>8</span><span>80</span></span> = 5 giờ.`},
+  why:`Vận tốc và thời gian tỉ lệ nghịch trên cùng quãng đường: thời gian = 50\(\cdot\)\(\dfrac{8}{80}\) = 5 giờ.`},
  {q:`Một xe đi quãng đường với vận tốc 60 km/h hết 5 giờ. Nếu đi với vận tốc 100 km/h thì hết bao nhiêu giờ?`,
   opts:[`4 giờ`, `2 giờ`, `3 giờ`, `5 giờ`], ans:2,
-  why:`Vận tốc và thời gian tỉ lệ nghịch trên cùng quãng đường: thời gian = 60·<span class="frac"><span>5</span><span>100</span></span> = 3 giờ.`},
+  why:`Vận tốc và thời gian tỉ lệ nghịch trên cùng quãng đường: thời gian = 60\(\cdot\)\(\dfrac{5}{100}\) = 3 giờ.`},
  {q:`Một xe đi quãng đường với vận tốc 30 km/h hết 10 giờ. Nếu đi với vận tốc 50 km/h thì hết bao nhiêu giờ?`,
   opts:[`7 giờ`, `5 giờ`, `10 giờ`, `6 giờ`], ans:3,
-  why:`Vận tốc và thời gian tỉ lệ nghịch trên cùng quãng đường: thời gian = 30·<span class="frac"><span>10</span><span>50</span></span> = 6 giờ.`},
+  why:`Vận tốc và thời gian tỉ lệ nghịch trên cùng quãng đường: thời gian = 30\(\cdot\)\(\dfrac{10}{50}\) = 6 giờ.`},
  {q:`Một xe đi quãng đường với vận tốc 45 km/h hết 8 giờ. Nếu đi với vận tốc 60 km/h thì hết bao nhiêu giờ?`,
   opts:[`6 giờ`, `7 giờ`, `5 giờ`, `8 giờ`], ans:0,
-  why:`Vận tốc và thời gian tỉ lệ nghịch trên cùng quãng đường: thời gian = 45·<span class="frac"><span>8</span><span>60</span></span> = 6 giờ.`},
+  why:`Vận tốc và thời gian tỉ lệ nghịch trên cùng quãng đường: thời gian = 45\(\cdot\)\(\dfrac{8}{60}\) = 6 giờ.`},
  {q:`Biết y tỉ lệ nghịch với x; khi x = 3 thì y = 20. Khi x = 5 thì y bằng:`,
   opts:[`14`, `12`, `10`, `20`], ans:1,
-  why:`x·y = 3·20 = 60, nên y = <span class="frac"><span>60</span><span>5</span></span> = 12.`},
+  why:`x\(\cdot\)y = 3\(\cdot\)20 = 60, nên y = \(\dfrac{60}{5}\) = 12.`},
  {q:`Biết y tỉ lệ nghịch với x; khi x = 4 thì y = 18. Khi x = 6 thì y bằng:`,
   opts:[`14`, `10`, `12`, `18`], ans:2,
-  why:`x·y = 4·18 = 72, nên y = <span class="frac"><span>72</span><span>6</span></span> = 12.`},
+  why:`x\(\cdot\)y = 4\(\cdot\)18 = 72, nên y = \(\dfrac{72}{6}\) = 12.`},
  {q:`Biết y tỉ lệ nghịch với x; khi x = 5 thì y = 24. Khi x = 8 thì y bằng:`,
   opts:[`17`, `13`, `24`, `15`], ans:3,
-  why:`x·y = 5·24 = 120, nên y = <span class="frac"><span>120</span><span>8</span></span> = 15.`},
+  why:`x\(\cdot\)y = 5\(\cdot\)24 = 120, nên y = \(\dfrac{120}{8}\) = 15.`},
  {q:`Biết y tỉ lệ nghịch với x; khi x = 6 thì y = 35. Khi x = 10 thì y bằng:`,
   opts:[`21`, `23`, `19`, `35`], ans:0,
-  why:`x·y = 6·35 = 210, nên y = <span class="frac"><span>210</span><span>10</span></span> = 21.`},
+  why:`x\(\cdot\)y = 6\(\cdot\)35 = 210, nên y = \(\dfrac{210}{10}\) = 21.`},
  {q:`Biết y tỉ lệ nghịch với x; khi x = 8 thì y = 45. Khi x = 12 thì y bằng:`,
   opts:[`32`, `30`, `28`, `45`], ans:1,
-  why:`x·y = 8·45 = 360, nên y = <span class="frac"><span>360</span><span>12</span></span> = 30.`}
+  why:`x\(\cdot\)y = 8\(\cdot\)45 = 360, nên y = \(\dfrac{360}{12}\) = 30.`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
@@ -612,6 +613,21 @@ document.getElementById("btn-review").addEventListener("click",()=>{
       <span style="color:var(--muted)">${item.why}</span></div>`;
   }).join("");
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(function(){
+  let busy=false;
+  function renderMath(){
+    if(busy || !window.renderMathInElement) return;
+    busy=true;
+    try{ renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false}); }catch(e){}
+    busy=false;
+  }
+  window.addEventListener("load",renderMath);
+  new MutationObserver(function(){ setTimeout(renderMath,30); }).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
