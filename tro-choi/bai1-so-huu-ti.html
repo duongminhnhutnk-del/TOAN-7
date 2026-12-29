@@ -108,6 +108,7 @@
 <header>
   <div class="brand">⛰️ LEO NÚI <span>CHINH PHỤC</span></div>
   <div class="gv">GV Dương Minh Nhựt</div>
+  <button id="btn-sound" class="btn btn-ghost" style="padding:8px 14px;font-size:14px;">🔊 Âm thanh: Bật</button>
 </header>
 
 <div class="wrap">
@@ -135,7 +136,7 @@
       <div class="rule"><b>50 : 50</b>Một quyền trợ giúp</div>
     </div>
     <button class="btn btn-main" id="btn-start">🚩 Bắt đầu leo núi</button>
-    <p class="small">Chơi được trên điện thoại và máy tính. Bảng xếp hạng lưu trên máy đang chơi.</p>
+    <p class="small">Chơi được trên điện thoại và máy tính, có nhạc nền và tiếng vỗ tay (bấm nút Âm thanh ở trên để tắt/bật). Bảng xếp hạng lưu trên máy đang chơi.</p>
     <div id="board-start"></div>
   </section>
 
@@ -267,17 +268,103 @@ function moveClimber(step){
 }
 window.addEventListener("resize",()=>{ if(!document.getElementById("screen-game").classList.contains("hidden")) moveClimber(correctCount); });
 
-function beep(ok){
-  try{
-    const ctx=new (window.AudioContext||window.webkitAudioContext)();
-    const o=ctx.createOscillator(), g=ctx.createGain();
-    o.connect(g); g.connect(ctx.destination);
-    o.frequency.value=ok?880:220; o.type="sine";
-    g.gain.setValueAtTime(.15,ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);
-    o.start(); o.stop(ctx.currentTime+.35);
-  }catch(e){}
+/* ===== Âm thanh: nhạc nền, vỗ tay, hiệu ứng (WebAudio, không cần file ngoài) ===== */
+let audioCtx=null, masterGain=null, musicTimer=null, musicStep=0;
+let soundOn = true;
+try{ soundOn = localStorage.getItem("tro-choi-am-thanh") !== "off"; }catch(e){}
+function ensureAudio(){
+  if(!audioCtx){
+    try{
+      audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      masterGain = audioCtx.createGain(); masterGain.gain.value = 0.9;
+      masterGain.connect(audioCtx.destination);
+    }catch(e){ return false; }
+  }
+  if(audioCtx.state === "suspended") audioCtx.resume();
+  return true;
 }
+function tone(freq, dur, type, vol, delay, slideTo){
+  if(!soundOn || !ensureAudio()) return;
+  const t = audioCtx.currentTime + (delay||0);
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type||"sine"; o.frequency.setValueAtTime(freq, t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol||0.15, t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(masterGain); o.start(t); o.stop(t+dur+0.05);
+}
+function clap(delay, vol){
+  if(!soundOn || !ensureAudio()) return;
+  const t = audioCtx.currentTime + (delay||0);
+  const len = Math.floor(audioCtx.sampleRate*0.09);
+  const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/len, 1.6);
+  const src = audioCtx.createBufferSource(); src.buffer = buf;
+  const bp = audioCtx.createBiquadFilter(); bp.type="bandpass";
+  bp.frequency.value = 1100 + Math.random()*700; bp.Q.value = 1.1;
+  const g = audioCtx.createGain(); g.gain.value = vol||0.22;
+  let out = g;
+  if(audioCtx.createStereoPanner){
+    const pan = audioCtx.createStereoPanner(); pan.pan.value = Math.random()*1.4-0.7;
+    g.connect(pan); out = pan;
+  }
+  src.connect(bp); bp.connect(g); out.connect(masterGain); src.start(t);
+}
+function applause(seconds){
+  const n = Math.round((seconds||1)*16);
+  for(let i=0;i<n;i++) clap(Math.random()*(seconds||1), 0.13+Math.random()*0.16);
+}
+function sfxCorrect(){
+  [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,0.28,"triangle",0.16,i*0.09));
+  applause(0.9);
+}
+function sfxWrong(){ tone(220,0.25,"sine",0.13,0,174.61); tone(174.61,0.35,"sine",0.11,0.16); }
+function sfxStreak(){ [659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,0.3,"square",0.05,i*0.08)); applause(1.2); }
+function sfxClick(){ tone(700,0.07,"triangle",0.07); }
+function sfxTick(){ tone(950,0.06,"sine",0.06); }
+function sfxHelp(){ [880,1174.66,1567.98].forEach((f,i)=>tone(f,0.22,"sine",0.1,i*0.07)); }
+function sfxFinish(good){
+  stopMusic();
+  if(good){
+    [523.25,659.25,783.99,1046.5,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,0.42,"triangle",0.17,i*0.15));
+    applause(2.6);
+  }else{
+    [392,440,523.25].forEach((f,i)=>tone(f,0.4,"triangle",0.12,i*0.18));
+    applause(0.7);
+  }
+}
+/* Nhạc nền vui tươi: giai điệu ngũ cung lặp, âm lượng thấp */
+const MELODY=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,
+              440,523.25,587.33,659.25,587.33,523.25,440,0,
+              523.25,587.33,659.25,783.99,880,783.99,659.25,587.33,
+              659.25,587.33,523.25,587.33,523.25,0,0,0];
+const BASS=[130.81,196,220,196,174.61,196,130.81,196];
+function startMusic(){
+  if(!soundOn || musicTimer || !ensureAudio()) return;
+  musicStep=0;
+  musicTimer=setInterval(()=>{
+    if(!soundOn) return;
+    const f=MELODY[musicStep%MELODY.length];
+    if(f) tone(f,0.24,"triangle",0.045);
+    if(musicStep%4===0) tone(BASS[(musicStep/4)%BASS.length|0],0.5,"sine",0.05);
+    musicStep++;
+  },250);
+}
+function stopMusic(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } }
+function updateSoundBtn(){
+  const b=document.getElementById("btn-sound");
+  if(b) b.textContent = soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+}
+document.getElementById("btn-sound").addEventListener("click",function(){
+  soundOn=!soundOn;
+  try{ localStorage.setItem("tro-choi-am-thanh", soundOn?"on":"off"); }catch(e){}
+  updateSoundBtn();
+  if(soundOn){ ensureAudio(); sfxClick(); if(!document.getElementById("screen-game").classList.contains("hidden")) startMusic(); }
+  else stopMusic();
+});
+updateSoundBtn();
 function show(id){
   ["screen-start","screen-game","screen-end"].forEach(s=>
     document.getElementById(s).classList.toggle("hidden", s!==id));
@@ -310,7 +397,7 @@ document.getElementById("btn-start").addEventListener("click",()=>{
   document.getElementById("btn-5050").disabled=false;
   document.getElementById("btn-5050").textContent="💡 Trợ giúp 50 : 50";
   for(let i=0;i<10;i++) document.getElementById("flag-"+i).setAttribute("fill","#ffffff");
-  startAt=Date.now();
+  startAt=Date.now(); ensureAudio(); sfxClick(); startMusic();
   show("screen-game");
   requestAnimationFrame(()=>moveClimber(0));
   renderQuestion();
@@ -336,7 +423,7 @@ function renderQuestion(){
   updateTimer();
   clearInterval(timer);
   timer=setInterval(()=>{
-    timeLeft--; updateTimer();
+    timeLeft--; updateTimer(); if(timeLeft>0 && timeLeft<=5) sfxTick();
     if(timeLeft<=0){ clearInterval(timer); choose(-1); }
   },1000);
 }
@@ -364,7 +451,7 @@ function choose(i){
     streak=0;
     if(i>=0) btns[i].classList.add("wrong");
   }
-  beep(ok);
+  if(ok){ if(streak>=3) sfxStreak(); else sfxCorrect(); } else sfxWrong();
   history.push({i:idx, chosen:i, ok});
   document.getElementById("hud-score").textContent=score;
   document.getElementById("hud-streak").textContent=streak+" 🔥";
@@ -383,7 +470,7 @@ document.getElementById("btn-next").addEventListener("click",()=>{
 });
 document.getElementById("btn-5050").addEventListener("click",function(){
   if(used5050||answered) return;
-  used5050=true; this.disabled=true; this.textContent="💡 Đã dùng 50 : 50";
+  used5050=true; sfxHelp(); this.disabled=true; this.textContent="💡 Đã dùng 50 : 50";
   const item=QUESTIONS[idx];
   const wrongs=[0,1,2,3].filter(j=>j!==item.ans).sort(()=>Math.random()-.5).slice(0,2);
   const btns=[...document.querySelectorAll(".opt")];
@@ -412,7 +499,7 @@ function finish(){
   document.getElementById("board-end").innerHTML=boardHTML();
   document.getElementById("review-box").classList.add("hidden");
   show("screen-end");
-  if(correctCount>=8) confetti();
+  sfxFinish(correctCount>=6); if(correctCount>=8) confetti();
 }
 function confetti(){
   const colors=["#f5b301","#0e6ba8","#1d9e75","#e05252","#ff8a00"];
@@ -427,7 +514,7 @@ function confetti(){
     setTimeout(()=>d.remove(),5000);
   }
 }
-document.getElementById("btn-again").addEventListener("click",()=>{
+document.getElementById("btn-again").addEventListener("click",()=>{ sfxClick();
   document.getElementById("board-start").innerHTML=boardHTML();
   show("screen-start");
 });
