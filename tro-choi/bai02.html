@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đua xe tốc độ — Toán 7 · Bài 2. Cộng, trừ, nhân, chia số hữu tỉ</title>
+<style>
+  :root{
+    --navy:#0b3d66; --blue:#0e6ba8; --sky:#e8f4fc; --gold:#f5b301;
+    --green:#1d9e75; --red:#e05252; --ink:#16324a; --muted:#5b7a90;
+    --card:#ffffff; --line:#d7e7f2;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; color:var(--ink);
+       background:linear-gradient(180deg,#bfe3f7 0%,#e8f4fc 45%,#f4faf2 100%); min-height:100vh;}
+  header{background:linear-gradient(90deg,var(--navy),var(--blue)); color:#fff; padding:14px 18px;
+         display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;}
+  header .brand{font-weight:800; letter-spacing:.4px;}
+  header .brand span{color:var(--gold);}
+  header .gv{font-size:14px; opacity:.92;}
+  .wrap{max-width:980px; margin:0 auto; padding:18px 14px 30px;}
+  .hero{text-align:center; padding:10px 6px 4px;}
+  .hero h1{font-size:clamp(26px,5vw,42px); color:var(--navy); line-height:1.15;}
+  .hero h1 .gold{color:#d99300;}
+  .hero p{color:var(--muted); margin-top:8px; font-size:clamp(15px,2.6vw,18px);}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px;
+        box-shadow:0 10px 28px rgba(11,61,102,.12); padding:20px; margin-top:16px;}
+  .hidden{display:none !important;}
+  label{font-weight:700; display:block; margin:12px 0 6px;}
+  input[type=text]{width:100%; padding:13px 14px; font-size:17px; border:2px solid var(--line);
+                   border-radius:12px; outline:none;}
+  input[type=text]:focus{border-color:var(--blue);}
+  .row2{display:grid; grid-template-columns:2fr 1fr; gap:14px;}
+  @media(max-width:560px){.row2{grid-template-columns:1fr;}}
+  .btn{border:none; cursor:pointer; font-weight:800; border-radius:14px; padding:14px 22px;
+       font-size:17px; transition:transform .12s, box-shadow .12s;}
+  .btn:active{transform:scale(.98);}
+  .btn-main{background:linear-gradient(90deg,#f5b301,#ff8a00); color:#3a2400; width:100%; margin-top:18px;
+            box-shadow:0 8px 20px rgba(245,179,1,.45); font-size:19px;}
+  .btn-ghost{background:var(--sky); color:var(--navy); border:2px solid var(--line);}
+  .rules{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:16px;}
+  .rule{background:var(--sky); border-radius:14px; padding:12px; text-align:center; font-size:15px;}
+  .rule b{display:block; font-size:20px; color:var(--navy); margin-bottom:2px;}
+  /* Núi */
+  .mountain-box{position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--line);
+                background:linear-gradient(180deg,#a8dcf5 0%,#dff2fd 55%,#eaf7e6 100%);}
+  .mountain-box svg{display:block; width:100%; height:auto;}
+  #climber{position:absolute; font-size:34px; transform:translate(-50%,-100%);
+           transition:left .8s ease, top .8s ease; filter:drop-shadow(0 3px 3px rgba(0,0,0,.25)); z-index:3;}
+  .hud{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+  .hud .pill{flex:1; min-width:105px; background:#fff; border:1px solid var(--line); border-radius:14px;
+             padding:10px; text-align:center;}
+  .hud .pill small{display:block; color:var(--muted); font-weight:700; text-transform:uppercase; font-size:11px; letter-spacing:.6px;}
+  .hud .pill b{font-size:22px; color:var(--navy);}
+  .timerbar{height:12px; background:#e3eef6; border-radius:99px; margin-top:12px; overflow:hidden;}
+  .timerbar div{height:100%; width:100%; background:linear-gradient(90deg,var(--green),#7ed957);
+                border-radius:99px; transition:width 1s linear;}
+  .timerbar div.low{background:linear-gradient(90deg,var(--red),#ff8a5c);}
+  .qmeta{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;}
+  .qmeta .tag{background:var(--navy); color:#fff; font-weight:800; padding:6px 14px; border-radius:99px; font-size:15px;}
+  .qtext{font-size:clamp(19px,3.4vw,25px); font-weight:700; line-height:1.55; margin:14px 0 18px;}
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media(max-width:620px){.opts{grid-template-columns:1fr;}}
+  .opt{display:flex; align-items:center; gap:12px; text-align:left; background:#fff; cursor:pointer;
+       border:2px solid var(--line); border-radius:16px; padding:14px 16px; font-size:18px; color:var(--ink);
+       transition:border-color .12s, background .12s, transform .12s;}
+  .opt:hover:not(:disabled){border-color:var(--blue); transform:translateY(-2px);}
+  .opt .letter{flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:var(--sky);
+               color:var(--navy); font-weight:900; display:flex; align-items:center; justify-content:center;}
+  .opt.correct{background:#e5f7ee; border-color:var(--green);}
+  .opt.correct .letter{background:var(--green); color:#fff;}
+  .opt.wrong{background:#fdecec; border-color:var(--red);}
+  .opt.wrong .letter{background:var(--red); color:#fff;}
+  .opt:disabled{cursor:default; opacity:.95;}
+  .opt.eliminated{opacity:.32; pointer-events:none;}
+  .frac{display:inline-flex; flex-direction:column; text-align:center; vertical-align:middle; margin:0 3px; line-height:1.15; font-size:.92em;}
+  .frac>span:first-child{border-bottom:2px solid currentColor; padding:0 6px;}
+  .frac>span:last-child{padding:0 6px;}
+  .feedback{margin-top:16px; border-radius:14px; padding:14px 16px; font-size:17px; line-height:1.55;}
+  .feedback.ok{background:#e5f7ee; border:1px solid #a9e4c6;}
+  .feedback.no{background:#fdecec; border:1px solid #f3bcbc;}
+  .feedback b{color:var(--navy);}
+  .next-row{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
+  .next-row .btn{flex:1;}
+  .result{text-align:center;}
+  .result .trophy{font-size:64px;}
+  .result h2{font-size:clamp(24px,4.5vw,34px); color:var(--navy); margin:6px 0;}
+  .score-big{font-size:clamp(40px,8vw,60px); font-weight:900; color:#d99300; line-height:1.1;}
+  table{width:100%; border-collapse:collapse; margin-top:12px; font-size:16px;}
+  th,td{padding:10px 8px; border-bottom:1px solid var(--line); text-align:left;}
+  th{color:var(--muted); text-transform:uppercase; font-size:12px; letter-spacing:.6px;}
+  td.rank{font-weight:900; color:var(--navy); width:44px;}
+  .review-item{border:1px solid var(--line); border-radius:14px; padding:13px 15px; margin-top:10px; line-height:1.6;}
+  .review-item .st{font-weight:900;}
+  .st.ok{color:var(--green);} .st.no{color:var(--red);}
+  footer{background:var(--navy); color:#fff; text-align:center; padding:16px 12px; margin-top:26px; font-size:15px;}
+  .confetti{position:fixed; top:-12px; width:10px; height:16px; z-index:50; pointer-events:none;
+            animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);}}
+  .small{color:var(--muted); font-size:14px; margin-top:10px; text-align:center;}
+
+  /* Chuẩn LaTeX: nội dung toán dùng font Computer Modern / Latin Modern */
+  .qtext,.opt,.feedback,.review-item,table,.frac{font-family:"Latin Modern Math","STIX Two Math","Latin Modern Roman","Times New Roman",serif;}
+  .qtext{font-weight:600;}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🏎️ ĐUA XE TỐC ĐỘ</div>
+  <div class="gv">GV Dương Minh Nhựt</div>
+  <a href="../index.html" style="color:#fff;font-weight:800;text-decoration:none;">← Quay về trang chính</a>
+  <button id="btn-sound" title="Bật/tắt âm thanh" style="position:fixed;right:16px;bottom:16px;z-index:999;background:#f5b301;color:#3a2400;border:none;border-radius:99px;padding:14px 20px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);">🔊 Âm thanh: Bật</button>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Toán 7 · Bài 2. <span class="gold">Cộng, trừ, nhân, chia số hữu tỉ</span></h1>
+    <p>Trả lời đúng để leo lên từng chặng. Ngân hàng 30 câu — mỗi lượt bốc ngẫu nhiên 10 câu, làm lại sẽ gặp câu khác!</p>
+  </div>
+
+  <!-- Màn hình bắt đầu -->
+  <section id="screen-start" class="card">
+    <div class="row2">
+      <div>
+        <label for="inp-name">Họ và tên học sinh</label>
+        <input type="text" id="inp-name" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="off">
+      </div>
+      <div>
+        <label for="inp-class">Lớp</label>
+        <input type="text" id="inp-class" placeholder="Ví dụ: 7A1" autocomplete="off">
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>10 câu/lượt</b>Ngân hàng 30 câu, bốc ngẫu nhiên</div>
+      <div class="rule"><b>30 giây</b>Cho mỗi câu hỏi</div>
+      <div class="rule"><b>100 điểm</b>+ điểm thưởng trả lời nhanh</div>
+      <div class="rule"><b>50 : 50</b>Một quyền trợ giúp</div>
+    </div>
+    <button class="btn btn-main" id="btn-start">🚩 Bắt đầu chơi</button>
+    <button class="btn btn-ghost" id="btn-test-sound" style="width:100%;margin-top:10px;">🔊 Bấm để nghe thử nhạc và tiếng vỗ tay</button>
+    <p class="small">Chơi được trên điện thoại và máy tính, có nhạc nền và tiếng vỗ tay (bấm nút Âm thanh ở trên để tắt/bật). Bảng xếp hạng lưu trên máy đang chơi.</p>
+    <div id="board-start"></div>
+  </section>
+
+  <!-- Màn hình chơi -->
+  <section id="screen-game" class="hidden">
+    <div class="mountain-box">
+      <svg viewBox="0 0 900 300" aria-hidden="true">
+        <circle cx="800" cy="52" r="30" fill="#ffd94d"/>
+        <ellipse cx="150" cy="55" rx="70" ry="20" fill="#ffffff" opacity=".85"/>
+        <ellipse cx="430" cy="38" rx="55" ry="16" fill="#ffffff" opacity=".8"/>
+        <polygon points="60,300 470,55 880,300" fill="#7fb069"/>
+        <polygon points="470,55 545,140 505,128 470,150 435,128 398,140" fill="#ffffff"/>
+        <polygon points="60,300 470,55 620,300" fill="#5d9c59" opacity=".55"/>
+        <polyline id="trail" points="" fill="none" stroke="#ffffff" stroke-width="5"
+                  stroke-dasharray="2 12" stroke-linecap="round"/>
+        <g id="flags"></g>
+        <text x="470" y="42" text-anchor="middle" font-size="30">🚩</text>
+      </svg>
+      <div id="climber">🏎️</div>
+    </div>
+
+    <div class="hud">
+      <div class="pill"><small>Câu hỏi</small><b id="hud-q">1/10</b></div>
+      <div class="pill"><small>Điểm</small><b id="hud-score">0</b></div>
+      <div class="pill"><small>Đúng liên tiếp</small><b id="hud-streak">0 🔥</b></div>
+      <div class="pill"><small>Thời gian</small><b id="hud-time">30s</b></div>
+    </div>
+    <div class="timerbar"><div id="timer-fill"></div></div>
+
+    <div class="card">
+      <div class="qmeta">
+        <span class="tag" id="q-tag">Câu 1</span>
+        <button class="btn btn-ghost" id="btn-5050" style="padding:9px 16px; font-size:15px;">💡 Trợ giúp 50 : 50</button>
+      </div>
+      <div class="qtext" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div id="q-feedback"></div>
+      <div class="next-row hidden" id="next-row">
+        <button class="btn btn-main" id="btn-next" style="margin-top:0;">Câu tiếp theo ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Màn hình kết quả -->
+  <section id="screen-end" class="hidden">
+    <div class="card result">
+      <div class="trophy" id="end-trophy">🏆</div>
+      <h2 id="end-title">Chinh phục đỉnh núi!</h2>
+      <p id="end-who" style="color:var(--muted);"></p>
+      <div class="score-big" id="end-score">0 điểm</div>
+      <p id="end-detail" style="font-size:17px; margin-top:6px;"></p>
+      <div class="next-row">
+        <button class="btn btn-main" id="btn-again" style="margin-top:0;">🔁 Chơi lại</button>
+        <button class="btn btn-ghost" id="btn-review">📖 Xem lại bài làm</button>
+      </div>
+    </div>
+    <div class="card" id="board-end"></div>
+    <div class="card hidden" id="review-box">
+      <h3 style="color:var(--navy);">Xem lại bài làm và lời giải</h3>
+      <div id="review-list"></div>
+    </div>
+  </section>
+</div>
+
+<footer>Giáo viên Dương Minh Nhựt - Trường THPT Nguyễn Hiền - An Giang</footer>
+
+<script>
+"use strict";
+const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const BANK = [
+ {q:`Kết quả của phép tính <span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span> là:`,
+  opts:[`<span class="frac"><span>5</span><span>6</span></span>`, `−<span class="frac"><span>5</span><span>6</span></span>`, `1`, `<span class="frac"><span>2</span><span>3</span></span>`], ans:0,
+  why:`Quy đồng mẫu rồi cộng tử: <span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span> = <span class="frac"><span>5</span><span>6</span></span>.`},
+ {q:`Kết quả của phép tính −<span class="frac"><span>3</span><span>4</span></span> + <span class="frac"><span>5</span><span>6</span></span> là:`,
+  opts:[`−<span class="frac"><span>1</span><span>12</span></span>`, `<span class="frac"><span>1</span><span>12</span></span>`, `<span class="frac"><span>1</span><span>4</span></span>`, `<span class="frac"><span>13</span><span>12</span></span>`], ans:1,
+  why:`Quy đồng mẫu rồi cộng tử: −<span class="frac"><span>3</span><span>4</span></span> + <span class="frac"><span>5</span><span>6</span></span> = <span class="frac"><span>1</span><span>12</span></span>.`},
+ {q:`Kết quả của phép tính <span class="frac"><span>2</span><span>5</span></span> + −<span class="frac"><span>7</span><span>10</span></span> là:`,
+  opts:[`<span class="frac"><span>3</span><span>10</span></span>`, `−<span class="frac"><span>2</span><span>15</span></span>`, `−<span class="frac"><span>3</span><span>10</span></span>`, `−<span class="frac"><span>7</span><span>15</span></span>`], ans:2,
+  why:`Quy đồng mẫu rồi cộng tử: <span class="frac"><span>2</span><span>5</span></span> + −<span class="frac"><span>7</span><span>10</span></span> = −<span class="frac"><span>3</span><span>10</span></span>.`},
+ {q:`Kết quả của phép tính −<span class="frac"><span>1</span><span>6</span></span> + −<span class="frac"><span>1</span><span>3</span></span> là:`,
+  opts:[`<span class="frac"><span>1</span><span>2</span></span>`, `−<span class="frac"><span>1</span><span>3</span></span>`, `−<span class="frac"><span>2</span><span>3</span></span>`, `−<span class="frac"><span>1</span><span>2</span></span>`], ans:3,
+  why:`Quy đồng mẫu rồi cộng tử: −<span class="frac"><span>1</span><span>6</span></span> + −<span class="frac"><span>1</span><span>3</span></span> = −<span class="frac"><span>1</span><span>2</span></span>.`},
+ {q:`Kết quả của phép tính <span class="frac"><span>5</span><span>8</span></span> + −<span class="frac"><span>1</span><span>4</span></span> là:`,
+  opts:[`<span class="frac"><span>3</span><span>8</span></span>`, `−<span class="frac"><span>3</span><span>8</span></span>`, `<span class="frac"><span>13</span><span>24</span></span>`, `<span class="frac"><span>5</span><span>24</span></span>`], ans:0,
+  why:`Quy đồng mẫu rồi cộng tử: <span class="frac"><span>5</span><span>8</span></span> + −<span class="frac"><span>1</span><span>4</span></span> = <span class="frac"><span>3</span><span>8</span></span>.`},
+ {q:`Kết quả của phép tính <span class="frac"><span>3</span><span>4</span></span> − (<span class="frac"><span>5</span><span>8</span></span>) là:`,
+  opts:[`−<span class="frac"><span>1</span><span>8</span></span>`, `<span class="frac"><span>1</span><span>8</span></span>`, `<span class="frac"><span>7</span><span>24</span></span>`, `−<span class="frac"><span>1</span><span>24</span></span>`], ans:1,
+  why:`Trừ một số là cộng số đối: <span class="frac"><span>3</span><span>4</span></span> − (<span class="frac"><span>5</span><span>8</span></span>) = <span class="frac"><span>1</span><span>8</span></span>.`},
+ {q:`Kết quả của phép tính −<span class="frac"><span>2</span><span>3</span></span> − (<span class="frac"><span>1</span><span>6</span></span>) là:`,
+  opts:[`<span class="frac"><span>5</span><span>6</span></span>`, `−<span class="frac"><span>2</span><span>3</span></span>`, `−<span class="frac"><span>5</span><span>6</span></span>`, `−1`], ans:2,
+  why:`Trừ một số là cộng số đối: −<span class="frac"><span>2</span><span>3</span></span> − (<span class="frac"><span>1</span><span>6</span></span>) = −<span class="frac"><span>5</span><span>6</span></span>.`},
+ {q:`Kết quả của phép tính <span class="frac"><span>1</span><span>5</span></span> − (−<span class="frac"><span>3</span><span>10</span></span>) là:`,
+  opts:[`−<span class="frac"><span>1</span><span>2</span></span>`, `<span class="frac"><span>2</span><span>3</span></span>`, `<span class="frac"><span>1</span><span>3</span></span>`, `<span class="frac"><span>1</span><span>2</span></span>`], ans:3,
+  why:`Trừ một số là cộng số đối: <span class="frac"><span>1</span><span>5</span></span> − (−<span class="frac"><span>3</span><span>10</span></span>) = <span class="frac"><span>1</span><span>2</span></span>.`},
+ {q:`Kết quả của phép tính (−<span class="frac"><span>2</span><span>3</span></span>) · (<span class="frac"><span>9</span><span>10</span></span>) là:`,
+  opts:[`−<span class="frac"><span>3</span><span>5</span></span>`, `<span class="frac"><span>3</span><span>5</span></span>`, `−<span class="frac"><span>13</span><span>30</span></span>`, `−<span class="frac"><span>23</span><span>30</span></span>`], ans:0,
+  why:`Nhân tử với tử, mẫu với mẫu rồi rút gọn: (−<span class="frac"><span>2</span><span>3</span></span>) · (<span class="frac"><span>9</span><span>10</span></span>) = −<span class="frac"><span>3</span><span>5</span></span>.`},
+ {q:`Kết quả của phép tính (<span class="frac"><span>5</span><span>6</span></span>) · (−<span class="frac"><span>12</span><span>5</span></span>) là:`,
+  opts:[`2`, `−2`, `−<span class="frac"><span>11</span><span>6</span></span>`, `−<span class="frac"><span>13</span><span>6</span></span>`], ans:1,
+  why:`Nhân tử với tử, mẫu với mẫu rồi rút gọn: (<span class="frac"><span>5</span><span>6</span></span>) · (−<span class="frac"><span>12</span><span>5</span></span>) = −2.`},
+ {q:`Kết quả của phép tính (−<span class="frac"><span>3</span><span>7</span></span>) · (−<span class="frac"><span>14</span><span>9</span></span>) là:`,
+  opts:[`−<span class="frac"><span>2</span><span>3</span></span>`, `<span class="frac"><span>5</span><span>6</span></span>`, `<span class="frac"><span>2</span><span>3</span></span>`, `<span class="frac"><span>1</span><span>2</span></span>`], ans:2,
+  why:`Nhân tử với tử, mẫu với mẫu rồi rút gọn: (−<span class="frac"><span>3</span><span>7</span></span>) · (−<span class="frac"><span>14</span><span>9</span></span>) = <span class="frac"><span>2</span><span>3</span></span>.`},
+ {q:`Kết quả của phép tính (<span class="frac"><span>4</span><span>5</span></span>) : (−<span class="frac"><span>8</span><span>15</span></span>) là:`,
+  opts:[`<span class="frac"><span>3</span><span>2</span></span>`, `−<span class="frac"><span>4</span><span>3</span></span>`, `−<span class="frac"><span>5</span><span>3</span></span>`, `−<span class="frac"><span>3</span><span>2</span></span>`], ans:3,
+  why:`Chia cho một số là nhân với số nghịch đảo của nó: (<span class="frac"><span>4</span><span>5</span></span>) : (−<span class="frac"><span>8</span><span>15</span></span>) = −<span class="frac"><span>3</span><span>2</span></span>.`},
+ {q:`Kết quả của phép tính (−<span class="frac"><span>9</span><span>10</span></span>) : (<span class="frac"><span>3</span><span>5</span></span>) là:`,
+  opts:[`−<span class="frac"><span>3</span><span>2</span></span>`, `<span class="frac"><span>3</span><span>2</span></span>`, `−<span class="frac"><span>4</span><span>3</span></span>`, `−<span class="frac"><span>5</span><span>3</span></span>`], ans:0,
+  why:`Chia cho một số là nhân với số nghịch đảo của nó: (−<span class="frac"><span>9</span><span>10</span></span>) : (<span class="frac"><span>3</span><span>5</span></span>) = −<span class="frac"><span>3</span><span>2</span></span>.`},
+ {q:`Kết quả của phép tính (−<span class="frac"><span>7</span><span>12</span></span>) : (−<span class="frac"><span>14</span><span>3</span></span>) là:`,
+  opts:[`−<span class="frac"><span>1</span><span>8</span></span>`, `<span class="frac"><span>1</span><span>8</span></span>`, `<span class="frac"><span>7</span><span>24</span></span>`, `−<span class="frac"><span>1</span><span>24</span></span>`], ans:1,
+  why:`Chia cho một số là nhân với số nghịch đảo của nó: (−<span class="frac"><span>7</span><span>12</span></span>) : (−<span class="frac"><span>14</span><span>3</span></span>) = <span class="frac"><span>1</span><span>8</span></span>.`},
+ {q:`Kết quả của phép tính −1,25 + 2,5 là:`,
+  opts:[`−1,25`, `1,75`, `1,25`, `0,75`], ans:2,
+  why:`Thực hiện phép tính với số thập phân, chú ý dấu: −1,25 + 2,5 = 1,25.`},
+ {q:`Kết quả của phép tính 3,6 − 5,2 là:`,
+  opts:[`1,6`, `−1,1`, `−2,1`, `−1,6`], ans:3,
+  why:`Thực hiện phép tính với số thập phân, chú ý dấu: 3,6 − 5,2 = −1,6.`},
+ {q:`Kết quả của phép tính (−0,8) · 1,5 là:`,
+  opts:[`−1,2`, `1,2`, `−0,7`, `−1,7`], ans:0,
+  why:`Thực hiện phép tính với số thập phân, chú ý dấu: (−0,8) · 1,5 = −1,2.`},
+ {q:`Kết quả của phép tính 4,5 : (−0,9) là:`,
+  opts:[`5`, `−5`, `−4,5`, `−5,5`], ans:1,
+  why:`Thực hiện phép tính với số thập phân, chú ý dấu: 4,5 : (−0,9) = −5.`},
+ {q:`Số nghịch đảo của −<span class="frac"><span>3</span><span>7</span></span> là:`,
+  opts:[`<span class="frac"><span>7</span><span>3</span></span>`, `<span class="frac"><span>3</span><span>7</span></span>`, `−<span class="frac"><span>7</span><span>3</span></span>`, `−<span class="frac"><span>3</span><span>7</span></span>`], ans:2,
+  why:`Hai số nghịch đảo có tích bằng 1, nên số nghịch đảo của −<span class="frac"><span>3</span><span>7</span></span> là −<span class="frac"><span>7</span><span>3</span></span>.`},
+ {q:`Số đối của −2,75 là:`,
+  opts:[`−2,75`, `−<span class="frac"><span>4</span><span>11</span></span>`, `27,5`, `2,75`], ans:3,
+  why:`Hai số đối nhau có tổng bằng 0, nên số đối của −2,75 là 2,75.`},
+ {q:`Tích của hai số hữu tỉ âm là:`,
+  opts:[`Một số hữu tỉ dương`, `Một số hữu tỉ âm`, `Số 0`, `Không xác định được dấu`], ans:0,
+  why:`Âm nhân âm cho kết quả dương.`},
+ {q:`Thương của một số hữu tỉ dương và một số hữu tỉ âm là:`,
+  opts:[`Một số hữu tỉ dương`, `Một số hữu tỉ âm`, `Số 0`, `Số 1`], ans:1,
+  why:`Dương chia âm cho kết quả âm.`},
+ {q:`Khẳng định nào sau đây đúng với mọi số hữu tỉ a, b, c?`,
+  opts:[`a · (b + c) = a · b + c`, `a − (b + c) = a − b + c`, `a · (b + c) = a · b + a · c`, `a : (b + c) = a : b + a : c`], ans:2,
+  why:`Đây là tính chất phân phối của phép nhân đối với phép cộng.`},
+ {q:`Với số hữu tỉ a khác 0, kết quả của a : a là:`,
+  opts:[`0`, `a`, `−1`, `1`], ans:3,
+  why:`Một số khác 0 chia cho chính nó bằng 1.`},
+ {q:`Kết quả của phép tính (−<span class="frac"><span>5</span><span>6</span></span>) + 0 là:`,
+  opts:[`−<span class="frac"><span>5</span><span>6</span></span>`, `0`, `<span class="frac"><span>5</span><span>6</span></span>`, `−<span class="frac"><span>6</span><span>5</span></span>`], ans:0,
+  why:`Cộng với 0 không làm thay đổi số đó.`},
+ {q:`Nhiệt độ buổi sáng là −2,5 °C, buổi trưa tăng thêm 6 °C. Nhiệt độ buổi trưa là:`,
+  opts:[`−8,5 °C`, `3,5 °C`, `8,5 °C`, `−3,5 °C`], ans:1,
+  why:`Nhiệt độ buổi trưa là −2,5 + 6 = 3,5 (°C).`},
+ {q:`Một sợi dây dài <span class="frac"><span>7</span><span>8</span></span> m được cắt thành 7 đoạn bằng nhau. Mỗi đoạn dài:`,
+  opts:[`<span class="frac"><span>7</span><span>8</span></span> m`, `<span class="frac"><span>1</span><span>7</span></span> m`, `<span class="frac"><span>1</span><span>8</span></span> m`, `7 m`], ans:2,
+  why:`Mỗi đoạn dài (<span class="frac"><span>7</span><span>8</span></span>) : 7 = <span class="frac"><span>1</span><span>8</span></span> (m).`},
+ {q:`Một hình chữ nhật có chiều dài <span class="frac"><span>3</span><span>4</span></span> m và chiều rộng <span class="frac"><span>2</span><span>5</span></span> m. Diện tích của nó là:`,
+  opts:[`<span class="frac"><span>5</span><span>9</span></span> m²`, `<span class="frac"><span>6</span><span>9</span></span> m²`, `<span class="frac"><span>3</span><span>20</span></span> m²`, `<span class="frac"><span>3</span><span>10</span></span> m²`], ans:3,
+  why:`Diện tích bằng (<span class="frac"><span>3</span><span>4</span></span>) · (<span class="frac"><span>2</span><span>5</span></span>) = <span class="frac"><span>6</span><span>20</span></span> = <span class="frac"><span>3</span><span>10</span></span> (m²).`},
+ {q:`Giá trị của biểu thức <span class="frac"><span>1</span><span>2</span></span> − <span class="frac"><span>1</span><span>3</span></span> + <span class="frac"><span>1</span><span>6</span></span> là:`,
+  opts:[`<span class="frac"><span>1</span><span>3</span></span>`, `0`, `1`, `<span class="frac"><span>1</span><span>6</span></span>`], ans:0,
+  why:`<span class="frac"><span>1</span><span>2</span></span> − <span class="frac"><span>1</span><span>3</span></span> + <span class="frac"><span>1</span><span>6</span></span> = <span class="frac"><span>3</span><span>6</span></span> − <span class="frac"><span>2</span><span>6</span></span> + <span class="frac"><span>1</span><span>6</span></span> = <span class="frac"><span>2</span><span>6</span></span> = <span class="frac"><span>1</span><span>3</span></span>.`},
+ {q:`Số hữu tỉ x thỏa mãn x + <span class="frac"><span>3</span><span>5</span></span> = 1 là:`,
+  opts:[`<span class="frac"><span>8</span><span>5</span></span>`, `<span class="frac"><span>2</span><span>5</span></span>`, `−<span class="frac"><span>2</span><span>5</span></span>`, `<span class="frac"><span>3</span><span>5</span></span>`], ans:1,
+  why:`x = 1 − <span class="frac"><span>3</span><span>5</span></span> = <span class="frac"><span>2</span><span>5</span></span>.`}
+];
+const LETTERS = ["A","B","C","D"];
+const TIME_PER_Q = 30;
+/* Ngân hàng 30 câu: mỗi lượt bốc ngẫu nhiên 10 câu, tránh trùng lượt trước, xáo trộn đáp án */
+let QUESTIONS=[];
+function shuffleArr(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function pickQuestions(){
+  let last=[];
+  try{ last=JSON.parse(localStorage.getItem("tro-choi-bai02-lan-truoc")||"[]"); }catch(e){}
+  const fresh=shuffleArr(BANK.map((_,i)=>i).filter(i=>!last.includes(i)));
+  const old=shuffleArr(BANK.map((_,i)=>i).filter(i=>last.includes(i)));
+  const chosen=fresh.concat(old).slice(0,10);
+  try{ localStorage.setItem("tro-choi-bai02-lan-truoc", JSON.stringify(chosen)); }catch(e){}
+  QUESTIONS=chosen.map(i=>{
+    const item=BANK[i];
+    const opts=shuffleArr(item.opts.map((o,j)=>({o, ok:j===item.ans})));
+    return {q:item.q, why:item.why, opts:opts.map(x=>x.o), ans:opts.findIndex(x=>x.ok)};
+  });
+}
+let idx=0, score=0, streak=0, bestStreak=0, correctCount=0, timeLeft=TIME_PER_Q,
+    timer=null, answered=false, used5050=false, startAt=0, player={name:"",cls:""}, history=[];
+
+/* Đường leo núi: 11 mốc (chân núi + 10 chặng) */
+const TRAIL = [];
+for(let i=0;i<=10;i++){ TRAIL.push([110 + i*34, 288 - i*21.5]); }
+document.getElementById("trail").setAttribute("points", TRAIL.map(p=>p.join(",")).join(" "));
+const flagsG = document.getElementById("flags");
+TRAIL.slice(1).forEach((p,i)=>{
+  const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+  t.setAttribute("x",p[0]); t.setAttribute("y",p[1]-8);
+  t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","17");
+  t.textContent="⚑"; t.setAttribute("fill","#ffffff"); t.id="flag-"+i;
+  flagsG.appendChild(t);
+});
+function moveClimber(step){
+  const box=document.querySelector(".mountain-box").getBoundingClientRect();
+  const [x,y]=TRAIL[step];
+  const c=document.getElementById("climber");
+  c.style.left=(x/900*box.width)+"px";
+  c.style.top=(y/300*box.height)+"px";
+}
+window.addEventListener("resize",()=>{ if(!document.getElementById("screen-game").classList.contains("hidden")) moveClimber(correctCount); });
+
+/* ===== Âm thanh: nhạc nền, vỗ tay, hiệu ứng (WebAudio, không cần file ngoài) ===== */
+let audioCtx=null, masterGain=null, musicTimer=null, musicStep=0;
+let soundOn = true;
+try{ soundOn = localStorage.getItem("tro-choi-am-thanh") !== "off"; }catch(e){}
+function ensureAudio(){
+  if(!audioCtx){
+    try{
+      audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      masterGain = audioCtx.createGain(); masterGain.gain.value = 0.9;
+      masterGain.connect(audioCtx.destination);
+    }catch(e){ return false; }
+  }
+  if(audioCtx.state === "suspended") audioCtx.resume();
+  return true;
+}
+function tone(freq, dur, type, vol, delay, slideTo){
+  if(!soundOn || !ensureAudio()) return;
+  const t = audioCtx.currentTime + (delay||0);
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type||"sine"; o.frequency.setValueAtTime(freq, t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol||0.15, t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(masterGain); o.start(t); o.stop(t+dur+0.05);
+}
+function clap(delay, vol){
+  if(!soundOn || !ensureAudio()) return;
+  const t = audioCtx.currentTime + (delay||0);
+  const len = Math.floor(audioCtx.sampleRate*0.09);
+  const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  const d = buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/len, 1.6);
+  const src = audioCtx.createBufferSource(); src.buffer = buf;
+  const bp = audioCtx.createBiquadFilter(); bp.type="bandpass";
+  bp.frequency.value = 1100 + Math.random()*700; bp.Q.value = 1.1;
+  const g = audioCtx.createGain(); g.gain.value = vol||0.22;
+  let out = g;
+  if(audioCtx.createStereoPanner){
+    const pan = audioCtx.createStereoPanner(); pan.pan.value = Math.random()*1.4-0.7;
+    g.connect(pan); out = pan;
+  }
+  src.connect(bp); bp.connect(g); out.connect(masterGain); src.start(t);
+}
+function applause(seconds){
+  const n = Math.round((seconds||1)*16);
+  for(let i=0;i<n;i++) clap(Math.random()*(seconds||1), 0.13+Math.random()*0.16);
+}
+function sfxCorrect(){
+  [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,0.28,"triangle",0.16,i*0.09));
+  applause(0.9);
+}
+function sfxWrong(){ tone(220,0.25,"sine",0.13,0,174.61); tone(174.61,0.35,"sine",0.11,0.16); }
+function sfxStreak(){ [659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,0.3,"square",0.05,i*0.08)); applause(1.2); }
+function sfxClick(){ tone(700,0.07,"triangle",0.07); }
+function sfxTick(){ tone(950,0.06,"sine",0.06); }
+function sfxHelp(){ [880,1174.66,1567.98].forEach((f,i)=>tone(f,0.22,"sine",0.1,i*0.07)); }
+function sfxFinish(good){
+  stopMusic();
+  if(good){
+    [523.25,659.25,783.99,1046.5,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,0.42,"triangle",0.17,i*0.15));
+    applause(2.6);
+  }else{
+    [392,440,523.25].forEach((f,i)=>tone(f,0.4,"triangle",0.12,i*0.18));
+    applause(0.7);
+  }
+}
+/* Nhạc nền vui tươi: giai điệu ngũ cung lặp, âm lượng thấp */
+const MELODY=[523.25,587.33,659.25,783.99,659.25,587.33,523.25,587.33,
+              440,523.25,587.33,659.25,587.33,523.25,440,0,
+              523.25,587.33,659.25,783.99,880,783.99,659.25,587.33,
+              659.25,587.33,523.25,587.33,523.25,0,0,0];
+const BASS=[130.81,196,220,196,174.61,196,130.81,196];
+function startMusic(){
+  if(!soundOn || musicTimer || !ensureAudio()) return;
+  musicStep=0;
+  musicTimer=setInterval(()=>{
+    if(!soundOn) return;
+    const f=MELODY[musicStep%MELODY.length];
+    if(f) tone(f,0.24,"triangle",0.1);
+    if(musicStep%4===0) tone(BASS[(musicStep/4)%BASS.length|0],0.5,"sine",0.09);
+    musicStep++;
+  },250);
+}
+function stopMusic(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } }
+function updateSoundBtn(){
+  const b=document.getElementById("btn-sound");
+  if(b) b.textContent = soundOn ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+}
+document.getElementById("btn-sound").addEventListener("click",function(){
+  soundOn=!soundOn;
+  try{ localStorage.setItem("tro-choi-am-thanh", soundOn?"on":"off"); }catch(e){}
+  updateSoundBtn();
+document.getElementById("btn-test-sound").addEventListener("click",function(){
+  if(!soundOn){ soundOn=true; try{localStorage.setItem("tro-choi-am-thanh","on");}catch(e){} updateSoundBtn(); }
+  ensureAudio(); sfxCorrect(); startMusic();
+  this.textContent="🎵 Đang phát nhạc nền + vỗ tay — bấm nút 🔊 góc dưới để tắt/bật";
+});
+  if(soundOn){ ensureAudio(); sfxClick(); if(!document.getElementById("screen-game").classList.contains("hidden")) startMusic(); }
+  else stopMusic();
+});
+updateSoundBtn();
+function show(id){
+  ["screen-start","screen-game","screen-end"].forEach(s=>
+    document.getElementById(s).classList.toggle("hidden", s!==id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function loadBoard(){
+  try{ return JSON.parse(localStorage.getItem("tro-choi-toan7-bai02")||"[]"); }catch(e){ return []; }
+}
+function boardHTML(){
+  const b=loadBoard();
+  if(!b.length) return "";
+  const medals=["🥇","🥈","🥉"];
+  let h=`<h3 style="color:var(--navy); margin-top:18px;">🏅 Bảng xếp hạng (trên máy này)</h3><table>
+         <tr><th>Hạng</th><th>Học sinh</th><th>Lớp</th><th>Đúng</th><th>Điểm</th></tr>`;
+  b.slice(0,10).forEach((r,i)=>{
+    h+=`<tr><td class="rank">${medals[i]||(i+1)}</td><td>${r.name}</td><td>${r.cls||"—"}</td>
+        <td>${r.correct}/10</td><td><b>${r.score}</b></td></tr>`;
+  });
+  return h+"</table>";
+}
+function esc(s){ const d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+
+document.getElementById("board-start").innerHTML=boardHTML();
+
+document.getElementById("btn-start").addEventListener("click",()=>{
+  const name=document.getElementById("inp-name").value.trim();
+  if(!name){ alert("Em hãy nhập họ và tên trước khi bắt đầu nhé!"); document.getElementById("inp-name").focus(); return; }
+  player={name:esc(name), cls:esc(document.getElementById("inp-class").value.trim())};
+  pickQuestions(); idx=0; score=0; streak=0; bestStreak=0; correctCount=0; used5050=false; history=[];
+  document.getElementById("btn-5050").disabled=false;
+  document.getElementById("btn-5050").textContent="💡 Trợ giúp 50 : 50";
+  for(let i=0;i<10;i++) document.getElementById("flag-"+i).setAttribute("fill","#ffffff");
+  startAt=Date.now(); ensureAudio(); sfxClick(); startMusic();
+  show("screen-game");
+  requestAnimationFrame(()=>moveClimber(0));
+  renderQuestion();
+});
+
+function renderQuestion(){
+  answered=false; timeLeft=TIME_PER_Q;
+  const item=QUESTIONS[idx];
+  document.getElementById("hud-q").textContent=(idx+1)+"/10";
+  document.getElementById("hud-score").textContent=score;
+  document.getElementById("hud-streak").textContent=streak+" 🔥";
+  document.getElementById("q-tag").textContent="Câu "+(idx+1)+" / 10";
+  document.getElementById("q-text").innerHTML=item.q;
+  document.getElementById("q-feedback").innerHTML="";
+  document.getElementById("next-row").classList.add("hidden");
+  const box=document.getElementById("q-opts"); box.innerHTML="";
+  item.opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="opt"; b.innerHTML=`<span class="letter">${LETTERS[i]}</span><span>${o}</span>`;
+    b.addEventListener("click",()=>choose(i));
+    box.appendChild(b);
+  });
+  updateTimer();
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    timeLeft--; updateTimer(); if(timeLeft>0 && timeLeft<=5) sfxTick();
+    if(timeLeft<=0){ clearInterval(timer); choose(-1); }
+  },1000);
+}
+function updateTimer(){
+  document.getElementById("hud-time").textContent=Math.max(timeLeft,0)+"s";
+  const f=document.getElementById("timer-fill");
+  f.style.width=(Math.max(timeLeft,0)/TIME_PER_Q*100)+"%";
+  f.classList.toggle("low", timeLeft<=8);
+}
+function choose(i){
+  if(answered) return;
+  answered=true; clearInterval(timer);
+  const item=QUESTIONS[idx];
+  const ok=i===item.ans;
+  const btns=[...document.querySelectorAll(".opt")];
+  btns.forEach((b,j)=>{ b.disabled=true; if(j===item.ans) b.classList.add("correct"); });
+  let gained=0;
+  if(ok){
+    gained=100+Math.max(timeLeft,0)*2+(streak>=2?20:0);
+    score+=gained; streak++; correctCount++;
+    bestStreak=Math.max(bestStreak,streak);
+    document.getElementById("flag-"+(correctCount-1)).setAttribute("fill","#f5b301");
+    moveClimber(correctCount);
+  }else{
+    streak=0;
+    if(i>=0) btns[i].classList.add("wrong");
+  }
+  if(ok){ if(streak>=3) sfxStreak(); else sfxCorrect(); } else sfxWrong();
+  history.push({i:idx, chosen:i, ok});
+  document.getElementById("hud-score").textContent=score;
+  document.getElementById("hud-streak").textContent=streak+" 🔥";
+  const head = ok ? `🎉 Đúng rồi! +${gained} điểm. Tiến lên chặng ${correctCount}/10.`
+             : (i<0 ? `⏰ Hết giờ! Đáp án đúng là ${LETTERS[item.ans]}.`
+                    : `😅 Chưa đúng. Đáp án đúng là ${LETTERS[item.ans]}.`);
+  document.getElementById("q-feedback").innerHTML=
+    `<div class="feedback ${ok?"ok":"no"}"><b>${head}</b><br>${item.why}</div>`;
+  document.getElementById("btn-next").textContent =
+    idx===QUESTIONS.length-1 ? "🏁 Xem kết quả" : "Câu tiếp theo ➜";
+  document.getElementById("next-row").classList.remove("hidden");
+}
+document.getElementById("btn-next").addEventListener("click",()=>{
+  if(idx<QUESTIONS.length-1){ idx++; renderQuestion(); }
+  else finish();
+});
+document.getElementById("btn-5050").addEventListener("click",function(){
+  if(used5050||answered) return;
+  used5050=true; sfxHelp(); this.disabled=true; this.textContent="💡 Đã dùng 50 : 50";
+  const item=QUESTIONS[idx];
+  const wrongs=[0,1,2,3].filter(j=>j!==item.ans).sort(()=>Math.random()-.5).slice(0,2);
+  const btns=[...document.querySelectorAll(".opt")];
+  wrongs.forEach(j=>btns[j].classList.add("eliminated"));
+});
+
+function finish(){
+  const secs=Math.round((Date.now()-startAt)/1000);
+  const mm=Math.floor(secs/60), ss=String(secs%60).padStart(2,"0");
+  let trophy,title;
+  if(correctCount===10){ trophy="🏆"; title="Về đích xuất sắc!"; }
+  else if(correctCount>=8){ trophy="🥇"; title="Gần về đích rồi, rất giỏi!"; }
+  else if(correctCount>=6){ trophy="🥈"; title="Đi được hơn nửa đường!"; }
+  else if(correctCount>=4){ trophy="🥉"; title="Đã đi được nửa đường!"; }
+  else { trophy="🌱"; title="Cố lên, luyện thêm rồi chơi lại nhé!"; }
+  document.getElementById("end-trophy").textContent=trophy;
+  document.getElementById("end-title").textContent=title;
+  document.getElementById("end-who").textContent=player.name+(player.cls?" · Lớp "+player.cls:"");
+  document.getElementById("end-score").textContent=score+" điểm";
+  document.getElementById("end-detail").innerHTML=
+    `Đúng <b>${correctCount}/10</b> câu · Chuỗi đúng dài nhất: <b>${bestStreak}</b> 🔥 · Thời gian: <b>${mm}:${ss}</b>`;
+  const board=loadBoard();
+  board.push({name:player.name, cls:player.cls, correct:correctCount, score, at:Date.now()});
+  board.sort((a,b)=>b.score-a.score||b.correct-a.correct);
+  try{ localStorage.setItem("tro-choi-toan7-bai02", JSON.stringify(board.slice(0,30))); }catch(e){}
+  document.getElementById("board-end").innerHTML=boardHTML();
+  document.getElementById("review-box").classList.add("hidden");
+  show("screen-end");
+  sfxFinish(correctCount>=6); if(correctCount>=8) confetti();
+}
+function confetti(){
+  const colors=["#f5b301","#0e6ba8","#1d9e75","#e05252","#ff8a00"];
+  for(let i=0;i<70;i++){
+    const d=document.createElement("div");
+    d.className="confetti";
+    d.style.left=Math.random()*100+"vw";
+    d.style.background=colors[i%colors.length];
+    d.style.animationDuration=(2.2+Math.random()*1.8)+"s";
+    d.style.animationDelay=(Math.random()*.6)+"s";
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),5000);
+  }
+}
+document.getElementById("btn-again").addEventListener("click",()=>{ sfxClick();
+  document.getElementById("board-start").innerHTML=boardHTML();
+  show("screen-start");
+});
+document.getElementById("btn-review").addEventListener("click",()=>{
+  const box=document.getElementById("review-box");
+  box.classList.toggle("hidden");
+  if(box.classList.contains("hidden")) return;
+  document.getElementById("review-list").innerHTML=history.map(h=>{
+    const item=QUESTIONS[h.i];
+    const chosen=h.chosen<0?"(hết giờ)":LETTERS[h.chosen]+". "+item.opts[h.chosen];
+    return `<div class="review-item">
+      <span class="st ${h.ok?"ok":"no"}">${h.ok?"✔ Đúng":"✘ Sai"}</span>
+      <b>Câu ${h.i+1}.</b> ${item.q}<br>
+      Em chọn: ${chosen}<br>
+      Đáp án đúng: <b>${LETTERS[item.ans]}. ${item.opts[item.ans]}</b><br>
+      <span style="color:var(--muted)">${item.why}</span></div>`;
+  }).join("");
+});
+</script>
+</body>
+</html>
