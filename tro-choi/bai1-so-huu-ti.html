@@ -108,7 +108,7 @@
 <header>
   <div class="brand">⛰️ LEO NÚI <span>CHINH PHỤC</span></div>
   <div class="gv">GV Dương Minh Nhựt</div>
-  <button id="btn-sound" class="btn btn-ghost" style="padding:8px 14px;font-size:14px;">🔊 Âm thanh: Bật</button>
+  <button id="btn-sound" title="Bật/tắt âm thanh" style="position:fixed;right:16px;bottom:16px;z-index:999;background:#f5b301;color:#3a2400;border:none;border-radius:99px;padding:14px 20px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);">🔊 Âm thanh: Bật</button>
 </header>
 
 <div class="wrap">
@@ -136,6 +136,7 @@
       <div class="rule"><b>50 : 50</b>Một quyền trợ giúp</div>
     </div>
     <button class="btn btn-main" id="btn-start">🚩 Bắt đầu leo núi</button>
+    <button class="btn btn-ghost" id="btn-test-sound" style="width:100%;margin-top:10px;">🔊 Bấm để nghe thử nhạc và tiếng vỗ tay</button>
     <p class="small">Chơi được trên điện thoại và máy tính, có nhạc nền và tiếng vỗ tay (bấm nút Âm thanh ở trên để tắt/bật). Bảng xếp hạng lưu trên máy đang chơi.</p>
     <div id="board-start"></div>
   </section>
@@ -347,8 +348,8 @@ function startMusic(){
   musicTimer=setInterval(()=>{
     if(!soundOn) return;
     const f=MELODY[musicStep%MELODY.length];
-    if(f) tone(f,0.24,"triangle",0.045);
-    if(musicStep%4===0) tone(BASS[(musicStep/4)%BASS.length|0],0.5,"sine",0.05);
+    if(f) tone(f,0.24,"triangle",0.1);
+    if(musicStep%4===0) tone(BASS[(musicStep/4)%BASS.length|0],0.5,"sine",0.09);
     musicStep++;
   },250);
 }
@@ -361,6 +362,11 @@ document.getElementById("btn-sound").addEventListener("click",function(){
   soundOn=!soundOn;
   try{ localStorage.setItem("tro-choi-am-thanh", soundOn?"on":"off"); }catch(e){}
   updateSoundBtn();
+document.getElementById("btn-test-sound").addEventListener("click",function(){
+  if(!soundOn){ soundOn=true; try{localStorage.setItem("tro-choi-am-thanh","on");}catch(e){} updateSoundBtn(); }
+  ensureAudio(); sfxCorrect(); startMusic();
+  this.textContent="🎵 Đang phát nhạc nền + vỗ tay — bấm nút 🔊 góc dưới để tắt/bật";
+});
   if(soundOn){ ensureAudio(); sfxClick(); if(!document.getElementById("screen-game").classList.contains("hidden")) startMusic(); }
   else stopMusic();
 });
