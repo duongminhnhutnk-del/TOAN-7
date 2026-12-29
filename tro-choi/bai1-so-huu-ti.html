@@ -114,7 +114,7 @@
 <div class="wrap">
   <div class="hero">
     <h1>Toán 7 · Bài 1. <span class="gold">Tập hợp các số hữu tỉ</span></h1>
-    <p>Trả lời đúng để leo lên từng chặng. Chinh phục đỉnh núi với 10 câu hỏi!</p>
+    <p>Trả lời đúng để leo lên từng chặng. Ngân hàng 30 câu — mỗi lượt bốc ngẫu nhiên 10 câu, làm lại sẽ gặp câu khác!</p>
   </div>
 
   <!-- Màn hình bắt đầu -->
@@ -130,7 +130,7 @@
       </div>
     </div>
     <div class="rules">
-      <div class="rule"><b>10 câu</b>Trắc nghiệm 4 lựa chọn</div>
+      <div class="rule"><b>10 câu/lượt</b>Ngân hàng 30 câu, bốc ngẫu nhiên</div>
       <div class="rule"><b>30 giây</b>Cho mỗi câu hỏi</div>
       <div class="rule"><b>100 điểm</b>+ điểm thưởng trả lời nhanh</div>
       <div class="rule"><b>50 : 50</b>Một quyền trợ giúp</div>
@@ -207,7 +207,7 @@
 <script>
 "use strict";
 const F = (a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
-const QUESTIONS = [
+const BANK = [
  {q:`Số nào sau đây <b>không</b> phải là số hữu tỉ?`,
   opts:[F("-3","4"), "-0,75", F("5","0"), "2"], ans:2,
   why:`Số hữu tỉ viết được dưới dạng ${F("a","b")} với a, b là số nguyên và b ≠ 0. Phân số ${F("5","0")} không có nghĩa vì mẫu bằng 0.`},
@@ -242,9 +242,92 @@ const QUESTIONS = [
  {q:`Số hữu tỉ nào sau đây là số hữu tỉ <b>dương</b>?`,
   opts:[F("-2","7"), F("5","-8"), "0", F("-3","-4")], ans:3,
   why:`${F("-3","-4")} = ${F("3","4")} &gt; 0 nên là số hữu tỉ dương. Số 0 không phải số dương cũng không phải số âm.`}
+,
+ {q:`Trong các số sau, số nào là số hữu tỉ <b>âm</b>?`,
+  opts:["0", F("2","3"), F("-4","5"), F("-2","-7")], ans:2,
+  why:`${F("-4","5")} &lt; 0 nên là số hữu tỉ âm. Số 0 không âm không dương, còn ${F("-2","-7")} = ${F("2","7")} &gt; 0.`},
+ {q:`Số đối của số hữu tỉ ${F("-5","8")} là:`,
+  opts:[F("-5","8"), F("5","8"), F("8","5"), F("-8","5")], ans:1,
+  why:`Số đối của ${F("-5","8")} là ${F("5","8")} vì hai số này có tổng bằng 0.`},
+ {q:`Số thập phân 1,25 được viết dưới dạng phân số tối giản là:`,
+  opts:[F("125","10"), F("25","4"), F("5","4"), F("4","5")], ans:2,
+  why:`1,25 = ${F("125","100")} = ${F("5","4")} (rút gọn cho 25).`},
+ {q:`Số thập phân −0,75 được viết dưới dạng phân số tối giản là:`,
+  opts:[F("-75","10"), F("-3","4"), F("3","4"), F("-4","3")], ans:1,
+  why:`−0,75 = ${F("-75","100")} = ${F("-3","4")} (rút gọn cho 25).`},
+ {q:`Khẳng định nào sau đây là <b>sai</b>?`,
+  opts:["−3 ∈ ℚ", "0 ∈ ℚ", `${F("1","2")} ∉ ℚ`, "5 ∈ ℚ"], ans:2,
+  why:`${F("1","2")} là số hữu tỉ nên ${F("1","2")} ∈ ℚ. Khẳng định ${F("1","2")} ∉ ℚ là sai.`},
+ {q:`Phân số nào sau đây bằng phân số ${F("3","5")}?`,
+  opts:[F("6","15"), F("9","15"), F("3","10"), F("-9","15")], ans:1,
+  why:`${F("9","15")} = ${F("3","5")} (rút gọn cho 3).`},
+ {q:`Số hữu tỉ nào sau đây lớn hơn 0?`,
+  opts:[F("-1","4"), "0", `−(${F("-2","3")})`, "−5"], ans:2,
+  why:`−(${F("-2","3")}) = ${F("2","3")} &gt; 0. Các số còn lại đều âm hoặc bằng 0.`},
+ {q:`So sánh hai số hữu tỉ ${F("2","3")} và ${F("3","4")}, ta được:`,
+  opts:[`${F("2","3")} &gt; ${F("3","4")}`, `${F("2","3")} = ${F("3","4")}`,
+        `${F("2","3")} &lt; ${F("3","4")}`, `Không so sánh được`], ans:2,
+  why:`Quy đồng mẫu 12: ${F("2","3")} = ${F("8","12")} và ${F("3","4")} = ${F("9","12")}. Vì 8 &lt; 9 nên ${F("2","3")} &lt; ${F("3","4")}.`},
+ {q:`So sánh hai số hữu tỉ −0,5 và ${F("-1","4")}, ta được:`,
+  opts:[`−0,5 &gt; ${F("-1","4")}`, `−0,5 = ${F("-1","4")}`,
+        `−0,5 &lt; ${F("-1","4")}`, `Không so sánh được`], ans:2,
+  why:`${F("-1","4")} = −0,25. Vì −0,5 &lt; −0,25 nên −0,5 &lt; ${F("-1","4")}.`},
+ {q:`Các số ${F("1","2")}; 0; ${F("-1","3")}; −1 được sắp xếp theo thứ tự giảm dần là:`,
+  opts:[`−1; ${F("-1","3")}; 0; ${F("1","2")}`,
+        `${F("1","2")}; 0; ${F("-1","3")}; −1`,
+        `0; ${F("1","2")}; −1; ${F("-1","3")}`,
+        `${F("1","2")}; ${F("-1","3")}; 0; −1`], ans:1,
+  why:`Số dương lớn hơn 0, số âm càng xa 0 càng nhỏ: ${F("1","2")} &gt; 0 &gt; ${F("-1","3")} &gt; −1.`},
+ {q:`Trên trục số, điểm biểu diễn số ${F("-3","2")} nằm ở vị trí nào?`,
+  opts:[`Bên phải điểm 0`, `Giữa điểm −2 và điểm −1`, `Giữa điểm −1 và điểm 0`, `Trùng với điểm −1`], ans:1,
+  why:`${F("-3","2")} = −1,5, nằm giữa −2 và −1 trên trục số.`},
+ {q:`Số hữu tỉ nào nằm giữa 0 và 1?`,
+  opts:[F("-2","3"), F("3","2"), F("2","3"), "1,5"], ans:2,
+  why:`0 &lt; ${F("2","3")} &lt; 1. Các số còn lại đều âm hoặc lớn hơn 1.`},
+ {q:`Số nguyên −7 được viết dưới dạng phân số là:`,
+  opts:[F("-7","0"), F("7","-1"), F("-7","1"), F("1","-7")], ans:2,
+  why:`Mọi số nguyên a đều viết được dưới dạng ${F("a","1")}, nên −7 = ${F("-7","1")}.`},
+ {q:`Trong phân số ${F("-5","9")}, tử số và mẫu số lần lượt là:`,
+  opts:["5 và 9", "−5 và 9", "9 và −5", "−9 và 5"], ans:1,
+  why:`Phân số ${F("-5","9")} có tử số là −5 (số ở trên) và mẫu số là 9 (số ở dưới).`},
+ {q:`Số nào sau đây <b>không</b> phải là số hữu tỉ?`,
+  opts:[F("0","5"), "−2", "3,5", F("4","0")], ans:3,
+  why:`Phân số ${F("4","0")} không có nghĩa vì mẫu bằng 0, nên không phải số hữu tỉ. Các số còn lại đều viết được dưới dạng phân số với mẫu khác 0.`},
+ {q:`Số đối của 0 là:`,
+  opts:["1", "−1", "0", "Không có số đối"], ans:2,
+  why:`Số đối của 0 là chính số 0 vì 0 + 0 = 0.`},
+ {q:`Phân số ${F("12","18")} rút gọn thành phân số tối giản là:`,
+  opts:[F("6","9"), F("2","3"), F("3","2"), F("4","6")], ans:1,
+  why:`${F("12","18")} = ${F("2","3")} (rút gọn cho 6). ${F("6","9")} và ${F("4","6")} bằng ${F("2","3")} nhưng chưa tối giản.`},
+ {q:`Số thập phân −2,5 được viết dưới dạng phân số là:`,
+  opts:[F("-25","10"), F("5","2"), F("-5","2"), F("-2","5")], ans:2,
+  why:`−2,5 = ${F("-25","10")} = ${F("-5","2")}.`},
+ {q:`Khẳng định nào sau đây là <b>đúng</b>?`,
+  opts:[`Mọi số hữu tỉ đều là số nguyên`, `Mọi số nguyên đều là số hữu tỉ`,
+        `Số 0 không phải số hữu tỉ`, `Số hữu tỉ âm lớn hơn số hữu tỉ dương`], ans:1,
+  why:`Mọi số nguyên a đều viết được dưới dạng ${F("a","1")} nên đều là số hữu tỉ.`},
+ {q:`Số hữu tỉ nào sau đây bằng −1?`,
+  opts:[F("-5","-5"), F("5","-5"), F("-1","-1"), F("0","-1")], ans:1,
+  why:`${F("5","-5")} = −1. Các phân số còn lại bằng 1 hoặc bằng 0.`}
 ];
 const LETTERS = ["A","B","C","D"];
 const TIME_PER_Q = 30;
+/* Ngân hàng 30 câu: mỗi lượt bốc ngẫu nhiên 10 câu, tránh trùng lượt trước, xáo trộn đáp án */
+let QUESTIONS=[];
+function shuffleArr(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function pickQuestions(){
+  let last=[];
+  try{ last=JSON.parse(localStorage.getItem("leo-nui-bai1-lan-truoc")||"[]"); }catch(e){}
+  const fresh=shuffleArr(BANK.map((_,i)=>i).filter(i=>!last.includes(i)));
+  const old=shuffleArr(BANK.map((_,i)=>i).filter(i=>last.includes(i)));
+  const chosen=fresh.concat(old).slice(0,10);
+  try{ localStorage.setItem("leo-nui-bai1-lan-truoc", JSON.stringify(chosen)); }catch(e){}
+  QUESTIONS=chosen.map(i=>{
+    const item=BANK[i];
+    const opts=shuffleArr(item.opts.map((o,j)=>({o, ok:j===item.ans})));
+    return {q:item.q, why:item.why, opts:opts.map(x=>x.o), ans:opts.findIndex(x=>x.ok)};
+  });
+}
 let idx=0, score=0, streak=0, bestStreak=0, correctCount=0, timeLeft=TIME_PER_Q,
     timer=null, answered=false, used5050=false, startAt=0, player={name:"",cls:""}, history=[];
 
@@ -399,7 +482,7 @@ document.getElementById("btn-start").addEventListener("click",()=>{
   const name=document.getElementById("inp-name").value.trim();
   if(!name){ alert("Em hãy nhập họ và tên trước khi bắt đầu nhé!"); document.getElementById("inp-name").focus(); return; }
   player={name:esc(name), cls:esc(document.getElementById("inp-class").value.trim())};
-  idx=0; score=0; streak=0; bestStreak=0; correctCount=0; used5050=false; history=[];
+  pickQuestions(); idx=0; score=0; streak=0; bestStreak=0; correctCount=0; used5050=false; history=[];
   document.getElementById("btn-5050").disabled=false;
   document.getElementById("btn-5050").textContent="💡 Trợ giúp 50 : 50";
   for(let i=0;i<10;i++) document.getElementById("flag-"+i).setAttribute("fill","#ffffff");
