@@ -104,7 +104,7 @@
   .qtext,.opt,.feedback,.review-item,table,.frac{font-family:"Latin Modern Math","STIX Two Math","Latin Modern Roman","Times New Roman",serif;}
   .qtext{font-weight:600;}
 </style>
-</head>
+<style>:root{--navy:#7c2d12;--blue:#ea580c;--sky:#ffedd5}body{background:linear-gradient(180deg,#ffedd5,#ffffff 70%)}.mountain-box{background:#ffedd5}</style></head>
 <body>
 <header>
   <div class="brand">🏠 XẾP KHỐI THẦN KỲ</div>
@@ -146,18 +146,7 @@
   <!-- Màn hình chơi -->
   <section id="screen-game" class="hidden">
     <div class="mountain-box">
-      <svg viewBox="0 0 900 300" aria-hidden="true">
-        <circle cx="800" cy="52" r="30" fill="#ffd94d"/>
-        <ellipse cx="150" cy="55" rx="70" ry="20" fill="#ffffff" opacity=".85"/>
-        <ellipse cx="430" cy="38" rx="55" ry="16" fill="#ffffff" opacity=".8"/>
-        <polygon points="60,300 470,55 880,300" fill="#7fb069"/>
-        <polygon points="470,55 545,140 505,128 470,150 435,128 398,140" fill="#ffffff"/>
-        <polygon points="60,300 470,55 620,300" fill="#5d9c59" opacity=".55"/>
-        <polyline id="trail" points="" fill="none" stroke="#ffffff" stroke-width="5"
-                  stroke-dasharray="2 12" stroke-linecap="round"/>
-        <g id="flags"></g>
-        <text x="470" y="42" text-anchor="middle" font-size="30">🚩</text>
-      </svg>
+      <svg viewBox="0 0 900 300" aria-hidden="true"><rect width="900" height="300" fill="#ffedd5"/><g><polygon points="95,262 121,247 147,262 121,277" fill="#fdba74"/><polygon points="95,262 121,277 121,307 95,292" fill="#ea580c"/><polygon points="147,262 121,277 121,307 147,292" fill="#c2410c"/></g><g><polygon points="169,241 195,226 221,241 195,256" fill="#fdba74"/><polygon points="169,241 195,256 195,286 169,271" fill="#ea580c"/><polygon points="221,241 195,256 195,286 221,271" fill="#c2410c"/></g><g><polygon points="243,220 269,205 295,220 269,235" fill="#fdba74"/><polygon points="243,220 269,235 269,265 243,250" fill="#ea580c"/><polygon points="295,220 269,235 269,265 295,250" fill="#c2410c"/></g><g><polygon points="317,199 343,184 369,199 343,214" fill="#fdba74"/><polygon points="317,199 343,214 343,244 317,229" fill="#ea580c"/><polygon points="369,199 343,214 343,244 369,229" fill="#c2410c"/></g><g><polygon points="391,178 417,163 443,178 417,193" fill="#fdba74"/><polygon points="391,178 417,193 417,223 391,208" fill="#ea580c"/><polygon points="443,178 417,193 417,223 443,208" fill="#c2410c"/></g><g><polygon points="465,157 491,142 517,157 491,172" fill="#fdba74"/><polygon points="465,157 491,172 491,202 465,187" fill="#ea580c"/><polygon points="517,157 491,172 491,202 517,187" fill="#c2410c"/></g><g><polygon points="539,136 565,121 591,136 565,151" fill="#fdba74"/><polygon points="539,136 565,151 565,181 539,166" fill="#ea580c"/><polygon points="591,136 565,151 565,181 591,166" fill="#c2410c"/></g><g><polygon points="613,115 639,100 665,115 639,130" fill="#fdba74"/><polygon points="613,115 639,130 639,160 613,145" fill="#ea580c"/><polygon points="665,115 639,130 639,160 665,145" fill="#c2410c"/></g><g><polygon points="687,94 713,79 739,94 713,109" fill="#fdba74"/><polygon points="687,94 713,109 713,139 687,124" fill="#ea580c"/><polygon points="739,94 713,109 713,139 739,124" fill="#c2410c"/></g><g><polygon points="761,73 787,58 813,73 787,88" fill="#fdba74"/><polygon points="761,73 787,88 787,118 761,103" fill="#ea580c"/><polygon points="813,73 787,88 787,118 813,103" fill="#c2410c"/></g><text x="825" y="58" text-anchor="middle" font-size="40">🏠</text><polyline id="trail" points="" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/><g id="flags"></g></svg>
       <div id="climber">🏠</div>
     </div>
 
@@ -324,7 +313,7 @@ let idx=0, score=0, streak=0, bestStreak=0, correctCount=0, timeLeft=TIME_PER_Q,
 
 /* Đường leo núi: 11 mốc (chân núi + 10 chặng) */
 const TRAIL = [];
-for(let i=0;i<=10;i++){ TRAIL.push([110 + i*34, 288 - i*21.5]); }
+TRAIL.push(...[[92, 258], [166, 237], [240, 216], [314, 195], [388, 174], [462, 153], [536, 132], [610, 111], [684, 90], [758, 69], [832, 48]]);
 document.getElementById("trail").setAttribute("points", TRAIL.map(p=>p.join(",")).join(" "));
 const flagsG = document.getElementById("flags");
 TRAIL.slice(1).forEach((p,i)=>{

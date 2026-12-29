@@ -104,7 +104,7 @@
   .qtext,.opt,.feedback,.review-item,table,.frac{font-family:"Latin Modern Math","STIX Two Math","Latin Modern Roman","Times New Roman",serif;}
   .qtext{font-weight:600;}
 </style>
-</head>
+<style>:root{--navy:#713f12;--blue:#ca8a04;--sky:#fef9c3}body{background:linear-gradient(180deg,#fef9c3,#ffffff 70%)}.mountain-box{background:#fef9c3}</style></head>
 <body>
 <header>
   <div class="brand">⚖️ CÂN BẰNG HOÀN HẢO</div>
@@ -146,18 +146,7 @@
   <!-- Màn hình chơi -->
   <section id="screen-game" class="hidden">
     <div class="mountain-box">
-      <svg viewBox="0 0 900 300" aria-hidden="true">
-        <circle cx="800" cy="52" r="30" fill="#ffd94d"/>
-        <ellipse cx="150" cy="55" rx="70" ry="20" fill="#ffffff" opacity=".85"/>
-        <ellipse cx="430" cy="38" rx="55" ry="16" fill="#ffffff" opacity=".8"/>
-        <polygon points="60,300 470,55 880,300" fill="#7fb069"/>
-        <polygon points="470,55 545,140 505,128 470,150 435,128 398,140" fill="#ffffff"/>
-        <polygon points="60,300 470,55 620,300" fill="#5d9c59" opacity=".55"/>
-        <polyline id="trail" points="" fill="none" stroke="#ffffff" stroke-width="5"
-                  stroke-dasharray="2 12" stroke-linecap="round"/>
-        <g id="flags"></g>
-        <text x="470" y="42" text-anchor="middle" font-size="30">🚩</text>
-      </svg>
+      <svg viewBox="0 0 900 300" aria-hidden="true"><rect width="900" height="300" fill="#fef9c3"/><rect x="150" y="88" width="600" height="12" rx="6" fill="#92400e"/><polygon points="450,100 415,255 485,255" fill="#b45309"/><line x1="190" y1="100" x2="130" y2="185" stroke="#92400e" stroke-width="4"/><line x1="190" y1="100" x2="250" y2="185" stroke="#92400e" stroke-width="4"/><path d="M105 185 A85 40 0 0 0 275 185 Z" fill="#f5b301"/><line x1="710" y1="100" x2="650" y2="185" stroke="#92400e" stroke-width="4"/><line x1="710" y1="100" x2="770" y2="185" stroke="#92400e" stroke-width="4"/><path d="M625 185 A85 40 0 0 0 795 185 Z" fill="#f5b301"/><text x="190" y="175" text-anchor="middle" font-size="36">🍎</text><text x="710" y="175" text-anchor="middle" font-size="36">🍐</text><text x="450" y="62" text-anchor="middle" font-size="38">⚖️</text><polyline id="trail" points="" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/><g id="flags"></g></svg>
       <div id="climber">⚖️</div>
     </div>
 
@@ -324,7 +313,7 @@ let idx=0, score=0, streak=0, bestStreak=0, correctCount=0, timeLeft=TIME_PER_Q,
 
 /* Đường leo núi: 11 mốc (chân núi + 10 chặng) */
 const TRAIL = [];
-for(let i=0;i<=10;i++){ TRAIL.push([110 + i*34, 288 - i*21.5]); }
+TRAIL.push(...[[70, 228], [146, 228], [222, 228], [298, 228], [374, 228], [450, 228], [526, 228], [602, 228], [678, 228], [754, 228], [830, 228]]);
 document.getElementById("trail").setAttribute("points", TRAIL.map(p=>p.join(",")).join(" "));
 const flagsG = document.getElementById("flags");
 TRAIL.slice(1).forEach((p,i)=>{
